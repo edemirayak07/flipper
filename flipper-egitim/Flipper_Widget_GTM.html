@@ -1,0 +1,687 @@
+<style>
+  #delphin-ai-whatsapp {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    z-index: 999999;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #ffffff 0%, #eef6fb 35%, #ffffff 65%, #e4f0f7 100%);
+    background-size: 300% 300%;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+      0 14px 40px rgba(15, 50, 80, 0.22),
+      0 4px 12px rgba(15, 50, 80, 0.10),
+      inset 0 1px 0 #ffffff;
+    font-family: Arial, sans-serif;
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(0.4);
+    transition: scale 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  /* Dışa yayılan yeşil halka */
+  #delphin-ai-whatsapp::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  #delphin-ai-whatsapp.show::before {
+    animation: ringPulse 2.5s ease-out 1.6s infinite;
+  }
+
+  @keyframes ringPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+    70%  { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+  }
+
+  #delphin-ai-whatsapp.show {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    animation:
+      cardIn 1.1s cubic-bezier(0.34, 1.4, 0.5, 1),
+      gradientShift 8s ease-in-out infinite,
+      cardAttention 5s ease-in-out 3.5s infinite;
+  }
+
+  #delphin-ai-whatsapp:hover {
+    scale: 1.05;
+    box-shadow:
+      0 18px 48px rgba(15, 50, 80, 0.28),
+      0 6px 16px rgba(15, 50, 80, 0.12),
+      inset 0 1px 0 #ffffff;
+  }
+
+  /* Kart bulutların içinden bulanıktan netleşerek çıkar */
+  @keyframes cardIn {
+    0%, 25% { opacity: 0; transform: scale(0.4); filter: blur(12px); }
+    65%     { opacity: 1; transform: scale(1.06); filter: blur(0); }
+    100%    { opacity: 1; transform: none; filter: blur(0); }
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+  }
+
+  @keyframes cardAttention {
+    0%, 75%, 100% { transform: translateY(0) rotate(0deg); }
+    80% { transform: translateY(-4px) rotate(-2deg); }
+    85% { transform: translateY(-4px) rotate(2deg); }
+    90% { transform: translateY(-1px) rotate(-1deg); }
+    95% { transform: translateY(0) rotate(0deg); }
+  }
+
+  /* ===== Bulut patlaması ===== */
+  .delphin-poof {
+    position: fixed;
+    width: 0;
+    height: 0;
+    z-index: 1000000;
+    pointer-events: none;
+  }
+
+  .delphin-poof .poof-cloud {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f4f9fd 50%, #dce9f3 100%);
+    box-shadow:
+      0 6px 18px rgba(15, 50, 80, 0.14),
+      inset -4px -6px 12px rgba(160, 190, 215, 0.35);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+    animation: cloudBurst 1.3s cubic-bezier(0.2, 0.75, 0.3, 1) forwards;
+  }
+
+  @keyframes cloudBurst {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.2);
+    }
+    12% {
+      opacity: 1;
+    }
+    45% {
+      opacity: 1;
+      transform:
+        translate(calc(-50% + var(--x)), calc(-50% + var(--y)))
+        scale(var(--s));
+    }
+    100% {
+      opacity: 0;
+      transform:
+        translate(calc(-50% + var(--x) * 1.5), calc(-50% + var(--y) * 1.5))
+        scale(calc(var(--s) * 1.25));
+    }
+  }
+
+  .delphin-poof .poof-spark {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow:
+      0 0 6px 2px rgba(120, 190, 255, 0.9),
+      0 0 12px 4px rgba(37, 211, 102, 0.35);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+    animation: sparkOut 1s ease-out forwards;
+  }
+
+  @keyframes sparkOut {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+    15%  { opacity: 1; }
+    100% {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.2);
+    }
+  }
+
+  /* Tıklanabilir alan */
+  #delphin-ai-whatsapp .ai-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 30px 18px 14px;
+    border-radius: inherit;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Kenara alma butonu (sağ üst) */
+  #delphin-ai-whatsapp .ai-close {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    z-index: 2;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #dde6ec;
+    background: #ffffff;
+    color: #6b7c88;
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(15, 50, 80, 0.22);
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  #delphin-ai-whatsapp .ai-close:hover {
+    background: #1d2b36;
+    color: #ffffff;
+    transform: scale(1.1);
+  }
+
+  /* Kenara alınmış (küçük) hal */
+  #delphin-ai-whatsapp.minimized {
+    border-radius: 50%;
+  }
+
+  #delphin-ai-whatsapp.minimized.show {
+    animation:
+      minPop 0.5s cubic-bezier(0.34, 1.8, 0.5, 1),
+      gradientShift 8s ease-in-out infinite;
+  }
+
+  #delphin-ai-whatsapp.minimized .ai-link {
+    padding: 8px;
+  }
+
+  #delphin-ai-whatsapp.minimized .ai-content,
+  #delphin-ai-whatsapp.minimized .ai-close {
+    display: none;
+  }
+
+  #delphin-ai-whatsapp.minimized img {
+    width: 78px;
+    margin: 0;
+  }
+
+  @keyframes minPop {
+    from { opacity: 0; transform: scale(0.5); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* Metin alanı */
+  #delphin-ai-whatsapp .ai-content {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    text-align: left;
+  }
+
+  #delphin-ai-whatsapp .ai-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a9e4f;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+
+  /* İki satırlı mesaj */
+  #delphin-ai-whatsapp .ai-msg {
+    display: grid;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #0f2a3d;
+    white-space: pre;
+  }
+
+  /* Hayalet metin kartın boyutunu sabit tutar */
+  #delphin-ai-whatsapp .ai-msg > * {
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+
+  #delphin-ai-whatsapp .ai-text {
+    align-self: start;
+  }
+
+  /* İkinci satır biraz daha küçük */
+  #delphin-ai-whatsapp .ai-l1,
+  #delphin-ai-whatsapp .ai-l2 {
+    display: block;
+  }
+
+  #delphin-ai-whatsapp .ai-l2 {
+    font-size: 15px;
+  }
+
+  #delphin-ai-whatsapp .ai-l3 {
+    display: block;
+  }
+
+  #delphin-ai-whatsapp .ai-ghost {
+    visibility: hidden;
+  }
+
+  /* Online noktası */
+  #delphin-ai-whatsapp .ai-online {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #25D366;
+    animation: onlinePulse 1.6s ease-out infinite;
+  }
+
+  @keyframes onlinePulse {
+    0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    100% { box-shadow: 0 0 0 8px rgba(37, 211, 102, 0); }
+  }
+
+  /* Yazıyor... noktaları */
+  #delphin-ai-whatsapp .ai-dots {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  #delphin-ai-whatsapp .ai-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #9aa8b2;
+    animation: dotBounce 1s ease-in-out infinite;
+  }
+
+  #delphin-ai-whatsapp .ai-dots span:nth-child(2) { animation-delay: 0.15s; }
+  #delphin-ai-whatsapp .ai-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes dotBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+    30%           { transform: translateY(-5px); opacity: 1; }
+  }
+
+  /* Yunus (solda, büyük, sakin animasyon) */
+  #delphin-ai-whatsapp img {
+    display: block;
+    width: 120px;
+    height: auto;
+    margin: -8px 0;
+    flex-shrink: 0;
+    animation:
+      delphinFloat 4.5s ease-in-out infinite,
+      delphinGlow 4.5s ease-in-out infinite;
+  }
+
+  @keyframes delphinFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-3px) rotate(-1deg); }
+  }
+
+  @keyframes delphinGlow {
+    0%, 100% { filter: drop-shadow(0 0 0 rgba(37, 211, 102, 0)); }
+    50%      { filter: drop-shadow(0 0 6px rgba(37, 211, 102, 0.45)); }
+  }
+
+  @media (max-width: 768px) {
+    #delphin-ai-whatsapp {
+      top: 80px;
+      right: 10px;
+      border-radius: 30px;
+    }
+
+    #delphin-ai-whatsapp .ai-link {
+      gap: 10px;
+      padding: 14px 16px 14px 10px;
+    }
+
+    #delphin-ai-whatsapp img {
+      width: 78px;
+      margin: -6px 0;
+    }
+
+    #delphin-ai-whatsapp.minimized img { width: 60px; }
+    #delphin-ai-whatsapp .ai-title { font-size: 11px; }
+    #delphin-ai-whatsapp .ai-msg { font-size: 13px; }
+    #delphin-ai-whatsapp .ai-l2 { font-size: 11.5px; }
+
+    @keyframes ringPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      70%  { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #delphin-ai-whatsapp,
+    #delphin-ai-whatsapp.show,
+    #delphin-ai-whatsapp.show::before,
+    #delphin-ai-whatsapp.minimized.show,
+    #delphin-ai-whatsapp img,
+    #delphin-ai-whatsapp .ai-online {
+      animation: none !important;
+    }
+
+    .delphin-poof {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+(function() {
+
+  var lang = document.documentElement.lang.toLowerCase().substring(0, 2);
+
+  // \n = alt satıra geçiş
+  var languages = {
+    en: {
+      bubble: "Hi, I'm Flipper!\nExclusive offers, limited time!\nHurry, don't miss out!",
+      status: "Online",
+      minimize: "Minimize",
+      message: "Hello, I would like to get information about Delphin Hotels."
+    },
+    de: {
+      bubble: "Hallo, ich bin Flipper!\nIhre Angebote gelten nur kurz,\nschnell zugreifen!",
+      status: "Online",
+      minimize: "Minimieren",
+      message: "Hallo, ich möchte gerne Informationen über Delphin Hotels erhalten."
+    },
+    tr: {
+      bubble: "Selam, ben Flipper!\nKısa süreli fırsatlar sizi bekliyor,\nhadi, kaçırmadan yakalayın!",
+      status: "Çevrimiçi",
+      minimize: "Kenara al",
+      message: "Merhaba, Delphin Otelleri hakkında bilgi almak istiyorum."
+    },
+    ru: {
+      bubble: "Привет, я Flipper!\nОсобые предложения ненадолго,\nскорее, не упустите!",
+      status: "В сети",
+      minimize: "Свернуть",
+      message: "Здравствуйте, я хотел(а) бы получить информацию об отелях Delphin."
+    }
+  };
+
+  var content = languages[lang] || languages.en;
+  var STORAGE_KEY = "delphinAiMinimized";
+
+  // ===== Yönlendirme adresleri =====
+  // Mobil: WhatsApp
+  var whatsappUrl =
+    "https://wa.me/17117740081?text=" +
+    encodeURIComponent(content.message);
+
+  // Masaüstü: Flipper web
+  var flipperUrl = "https://flipper.delphinhotel.com";
+
+  // Telefon / tablet mi?
+  function isMobileDevice() {
+    var ua = navigator.userAgent || "";
+
+    // Telefonlar ve tabletler
+    if (/Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile|webOS|BlackBerry/i.test(ua)) {
+      return true;
+    }
+
+    // iPadOS kendini Mac olarak tanıtır, dokunmatik ekrandan yakalanır
+    if (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) {
+      return true;
+    }
+
+    // Yedek kontrol: dar ekran
+    return !!(window.matchMedia && window.matchMedia("(max-width: 768px)").matches);
+  }
+
+  // O anki cihaza göre hedef
+  function getTarget() {
+    return isMobileDevice()
+      ? { url: whatsappUrl, channel: "whatsapp" }
+      : { url: flipperUrl, channel: "web" };
+  }
+
+  // Dış kutu
+  var widget = document.createElement("div");
+  widget.id = "delphin-ai-whatsapp";
+
+  widget.innerHTML =
+    '<a class="ai-link" href="' + getTarget().url + '" target="_blank" rel="noopener noreferrer">' +
+      '<img src="https://www.delphinhotel.com/panel_pics/images/Kulakl%c4%b1kl%c4%b1%20Parlak%20Mavi%20Yunus%20Maskotu.png" ' +
+      'alt="Flipper - Delphin AI Assistant">' +
+      '<div class="ai-content">' +
+        '<div class="ai-title"><span class="ai-online"></span>Flipper · ' + content.status + '</div>' +
+        '<div class="ai-msg">' +
+          '<span class="ai-ghost"></span>' +
+          '<span class="ai-dots"><span></span><span></span><span></span></span>' +
+          '<span class="ai-text"></span>' +
+        '</div>' +
+      '</div>' +
+    '</a>' +
+    '<button type="button" class="ai-close" aria-label="' + content.minimize + '" title="' + content.minimize + '">&times;</button>';
+
+  document.body.appendChild(widget);
+
+  var link = widget.querySelector(".ai-link");
+  var closeBtn = widget.querySelector(".ai-close");
+  var ghost = widget.querySelector(".ai-ghost");
+  var dots = widget.querySelector(".ai-dots");
+  var textEl = widget.querySelector(".ai-text");
+
+  // Hayalet metin: kartın son boyutunu baştan ayarlar
+  // Mesajı iki satıra böler: ilk satır normal, ikinci satır küçük
+  function setMsg(el, text) {
+    var parts = text.split("\n");
+    el.textContent = "";
+    var l1 = document.createElement("span");
+    l1.className = "ai-l1";
+    l1.textContent = parts[0];
+    el.appendChild(l1);
+    if (parts.length > 1) {
+      var l2 = document.createElement("span");
+      l2.className = "ai-l2";
+      l2.textContent = parts[1];
+      // Üçüncü parça: alt satırda, aynı küçük yazıyla
+      if (parts.length > 2) {
+        var l3 = document.createElement("span");
+        l3.className = "ai-l3";
+        l3.textContent = parts.slice(2).join(" ");
+        l2.appendChild(l3);
+      }
+      el.appendChild(l2);
+    }
+  }
+
+  setMsg(ghost, content.bubble);
+
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var typingStarted = false;
+
+  function pushEvent(eventName, channel) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: eventName,
+      language: lang,
+      channel: channel,
+      assistant_name: "Delphin AI Assistant"
+    });
+  }
+
+  // ===== Bulut patlaması =====
+  function addParticle(parent, cls, x, y, size, scale, delay) {
+    var el = document.createElement("span");
+    el.className = cls;
+    if (size) {
+      el.style.width = size + "px";
+      el.style.height = size + "px";
+    }
+    el.style.setProperty("--x", x + "px");
+    el.style.setProperty("--y", y + "px");
+    if (scale) el.style.setProperty("--s", scale);
+    el.style.animationDelay = delay + "s";
+    parent.appendChild(el);
+  }
+
+  function playPoof() {
+    if (reduceMotion) return;
+
+    // Kartın gerçek (ölçeklenmemiş) boyutu ve ekrandaki merkezi
+    var w = widget.offsetWidth;
+    var h = widget.offsetHeight;
+    var rect = widget.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+
+    var poof = document.createElement("div");
+    poof.className = "delphin-poof";
+    poof.style.left = cx + "px";
+    poof.style.top = cy + "px";
+
+    var i, angle, dist;
+
+    // Kartı örten merkez bulutlar
+    for (i = 0; i < 4; i++) {
+      addParticle(
+        poof, "poof-cloud",
+        (i - 1.5) * w * 0.2 + (Math.random() - 0.5) * 10,
+        (Math.random() - 0.5) * h * 0.2,
+        h * (0.8 + Math.random() * 0.3),
+        1 + Math.random() * 0.3,
+        Math.random() * 0.06
+      );
+    }
+
+    // Etrafa dağılan bulutlar (kartın şekline göre elips)
+    var ring = 12;
+    for (i = 0; i < ring; i++) {
+      angle = (i / ring) * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
+      dist = 0.75 + Math.random() * 0.35;
+      addParticle(
+        poof, "poof-cloud",
+        Math.cos(angle) * w * 0.45 * dist,
+        Math.sin(angle) * h * 0.65 * dist,
+        h * (0.45 + Math.random() * 0.35),
+        1 + Math.random() * 0.5,
+        0.04 + Math.random() * 0.12
+      );
+    }
+
+    // Kıvılcımlar
+    var sparks = 10;
+    for (i = 0; i < sparks; i++) {
+      angle = (i / sparks) * Math.PI * 2 + Math.random() * 0.5;
+      dist = 1.1 + Math.random() * 0.4;
+      addParticle(
+        poof, "poof-spark",
+        Math.cos(angle) * w * 0.55 * dist,
+        Math.sin(angle) * h * 0.9 * dist,
+        0, 0,
+        0.1 + Math.random() * 0.15
+      );
+    }
+
+    document.body.appendChild(poof);
+
+    setTimeout(function() {
+      if (poof.parentNode) poof.parentNode.removeChild(poof);
+    }, 1900);
+  }
+
+  // Harf harf yazar
+  function typeText(text) {
+    var i = 0;
+    (function step() {
+      i++;
+      setMsg(textEl, text.slice(0, i));
+      if (i < text.length) setTimeout(step, 45);
+    })();
+  }
+
+  // "Yazıyor..." noktaları, ardından harf harf metin (sadece bir kez)
+  function startTyping() {
+    if (typingStarted) return;
+    typingStarted = true;
+
+    if (reduceMotion) {
+      dots.style.display = "none";
+      setMsg(textEl, content.bubble);
+      return;
+    }
+
+    setTimeout(function() {
+      dots.style.display = "none";
+      typeText(content.bubble);
+    }, 1600);
+  }
+
+  function setMinimized(state) {
+    if (state) {
+      widget.classList.add("minimized");
+    } else {
+      widget.classList.remove("minimized");
+      playPoof();
+      startTyping();
+    }
+
+    try {
+      if (state) {
+        sessionStorage.setItem(STORAGE_KEY, "1");
+      } else {
+        sessionStorage.removeItem(STORAGE_KEY);
+      }
+    } catch (e) {}
+  }
+
+  // Karta tıklama: küçükse aç, büyükse cihaza göre yönlendir
+  link.addEventListener("click", function(e) {
+    if (widget.classList.contains("minimized")) {
+      e.preventDefault();
+      setMinimized(false);
+      return;
+    }
+
+    // Tıklama anında cihazı kontrol edip doğru adrese yönlendir
+    var target = getTarget();
+    link.href = target.url;
+    pushEvent("delphin_ai_whatsapp_click", target.channel);
+  });
+
+  // Kenara alma butonu
+  closeBtn.addEventListener("click", function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    setMinimized(true);
+    pushEvent("delphin_ai_whatsapp_minimize", getTarget().channel);
+  });
+
+  // Bu oturumda daha önce kenara alındıysa: direkt küçük halde göster
+  var wasMinimized = false;
+  try {
+    wasMinimized = sessionStorage.getItem(STORAGE_KEY) === "1";
+  } catch (e) {}
+
+  if (wasMinimized) {
+    widget.classList.add("minimized", "show");
+    return;
+  }
+
+  // 1 sn sonra bulut patlamasıyla kart belirir, "yazıyor..." gösterir, sonra metin yazılır
+  setTimeout(function() {
+    playPoof();
+    widget.classList.add("show");
+    startTyping();
+  }, 1000);
+
+})();
+</script>

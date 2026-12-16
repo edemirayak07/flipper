@@ -1,0 +1,21 @@
+/* Ocean theme taken from the Flipper mascot: glossy aqua blue on deep sea navy. */
+:root {
+  --bg: #f3f9fd; --sidebar: #0b2a4a; --side-text: #dcecf8; --side-muted: #8fb3cf; --side-hover: #ffffff14;
+  --panel: #ffffff; --text: #10273d; --muted: #5d7489;
+  --border: #d5e6f2; --bubble: linear-gradient(135deg, #1e9be0, #0d6fb8); --bubble-text: #fff;
+  --accent: #0d6fb8; --accent-2: #1e9be0; --glow: #46c3ff; --hover: #e6f2fa;
+  --code: #e9f3fa; --shadow: 0 6px 24px rgba(13,111,184,.12);
+  --sea: linear-gradient(180deg, #eef9ff 0%, #cdeefd 40%, #8fd3f4 100%);
+  --ray: #ffffffaa; --bubble-edge: #ffffffcc; --wave-1: #4fb3e670; --wave-2: #1e8fd070; --hint: #0b3d63;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #071a2e; --sidebar: #04111f; --side-text: #dcecf8; --side-muted: #7fa2bf; --side-hover: #ffffff10;
+    --panel: #0d2640; --text: #e4f1fb; --muted: #8aa9c2;
+    --border: #183a5a; --bubble: linear-gradient(135deg, #1e9be0, #0d5f9e);
+    --accent: #2aa7ee; --accent-2: #5cc4ff; --hover: #12304f;
+    --code: #04111f; --shadow: 0 6px 24px rgba(0,0,0,.45);
+    --sea: linear-gradient(180deg, #0c2e50 0%, #082140 45%, #03101f 100%);
+    --ray: #7fd0ff33; --bubble-edge: #7fd0ff88; --wave-1: #0f4f8a80; --wave-2: #1e9be040; --hint: #8aa9c2;
+  }
+}

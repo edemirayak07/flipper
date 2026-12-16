@@ -1,0 +1,10 @@
+# Secrets, guest data and local tooling stay on this computer / the server.
+.claude/
+delphin-web-chat/.env
+delphin-web-chat/.env.*
+delphin-web-chat/data/
+delphin-web-chat/node_modules/
+delphin-web-chat/pearl-*.json
+# Training material (offer workbook, PDF, Pearl prompt) is internal; only the site pop-up is published.
+flipper-egitim/*
+!flipper-egitim/Flipper_Widget_GTM.html

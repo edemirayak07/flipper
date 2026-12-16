@@ -1,0 +1,2266 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<!-- Google Tag Manager -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // Consent Mode v2: analytics / ad tags may not set cookies until the visitor agrees in the
+  // cookie banner. A stored choice is applied right away so returning visitors are not asked again.
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted',
+    wait_for_update: 500
+  });
+  gtag('set', 'ads_data_redaction', true);
+  try {
+    var savedConsent = JSON.parse(localStorage.getItem('delphin.consent'));
+    if (savedConsent) {
+      var m = savedConsent.marketing ? 'granted' : 'denied';
+      gtag('consent', 'update', { analytics_storage: savedConsent.analytics ? 'granted' : 'denied', ad_storage: m, ad_user_data: m, ad_personalization: m });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+  var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+  j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5VWSFRCH');
+</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b2a4a" />
+<title>Flipper · Delphin Hotels</title>
+<link rel="icon" type="image/png" href="flipper-icon.png" />
+<link rel="stylesheet" href="/flipper-theme.css" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { height: 100dvh; background: var(--bg); color: var(--text); font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; overflow: hidden; }
+  button, select, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+
+  /* Sidebar */
+  aside { width: 260px; background: var(--sidebar); color: var(--side-text); display: flex; flex-direction: column; padding: 10px; gap: 6px; flex-shrink: 0; transition: margin .2s, transform .2s; }
+  aside.hidden { margin-left: -260px; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 8px 8px 14px; font-weight: 600; }
+  .brand small { display: block; font-weight: 400; font-size: 12px; color: var(--side-muted); }
+  .logo { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; background: radial-gradient(circle at 50% 35%, #bfe8ff, #1e9be0 70%) center / cover; box-shadow: 0 0 0 2px #46c3ff55; object-fit: cover; }
+  .new-chat { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 0; background: linear-gradient(135deg, #1e9be0, #0d6fb8); color: #fff; text-align: left; font-weight: 500; box-shadow: 0 4px 14px #1e9be055; }
+  .new-chat:hover { filter: brightness(1.08); }
+  .offers-link { display: block; padding: 7px 12px; border-radius: 8px; color: var(--side-text); font-weight: 600; text-decoration: none; }
+  .offers-link:hover { background: var(--side-hover); }
+  .welcome .offers-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .history-label { font-size: 12px; color: var(--side-muted); padding: 14px 10px 4px; text-transform: uppercase; letter-spacing: .06em; }
+  .history { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+  .conv { display: flex; align-items: center; border-radius: 8px; padding: 0 4px 0 10px; }
+  .conv:hover, .conv.active { background: var(--side-hover); }
+  .conv.active { box-shadow: inset 3px 0 0 #46c3ff; }
+  .conv button.title { flex: 1; background: none; border: 0; text-align: left; padding: 8px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+  .conv button.del { background: none; border: 0; opacity: 0; color: var(--side-muted); padding: 4px 6px; border-radius: 6px; }
+  .conv:hover button.del { opacity: 1; }
+  @media (hover: none) { .conv button.del { opacity: .7; } }
+  .conv button.del:hover { color: #ff7b7b; }
+  .side-foot { font-size: 12px; color: var(--side-muted); padding: 10px 6px 4px 10px; border-top: 1px solid #ffffff14; display: flex; align-items: center; gap: 8px; }
+  .side-foot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #46c3ff; }
+  .side-foot a { color: var(--side-text); text-decoration: none; } .side-foot a:hover { text-decoration: underline; }
+  .side-foot select { margin-left: auto; background: transparent; color: var(--side-text); border: 1px solid #ffffff2a; border-radius: 6px; padding: 3px 6px; font-size: 12px; }
+  .side-foot select option { color: #10273d; }
+  .scrim { display: none; }
+
+  /* Main */
+  main { flex: 1; display: flex; flex-direction: column; min-width: 0; position: relative; overflow: hidden; }
+  main > :not(.ocean) { position: relative; z-index: 1; }
+
+  /* Living sea behind the chat: sun rays, rising bubbles, rolling waves. Purely decorative. */
+  .ocean { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: var(--sea); }
+  .rays { position: absolute; inset: -30% -20% 20%; background: repeating-conic-gradient(from 160deg at 50% 0%, transparent 0deg, var(--ray) 3deg, transparent 7deg, transparent 13deg);
+    -webkit-mask: linear-gradient(#000 10%, transparent 75%); mask: linear-gradient(#000 10%, transparent 75%); opacity: .55; transform-origin: 50% 0; animation: sway 14s ease-in-out infinite alternate; }
+  @keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+  .bubble { position: absolute; bottom: -24px; border-radius: 50%; border: 1px solid var(--bubble-edge);
+    background: radial-gradient(circle at 30% 30%, #ffffffdd 0 12%, #ffffff22 40%, transparent 70%); animation: rise linear infinite; }
+  @keyframes rise { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(var(--dx), -55vh); }
+    90% { opacity: 1; } 100% { transform: translate(0, -110vh); opacity: 0; } }
+  .waves { position: absolute; left: 0; bottom: 0; width: 200%; height: 120px; }
+  .waves path { animation: roll 18s linear infinite; }
+  .waves path:nth-child(1) { fill: var(--wave-1); }
+  .waves path:nth-child(2) { fill: var(--wave-2); animation-duration: 11s; animation-direction: reverse; }
+  @keyframes roll { to { transform: translateX(-1440px); } }
+  @media (prefers-reduced-motion: reduce) { .rays, .bubble, .waves path { animation: none; } .bubble { display: none; } }
+  header { height: 58px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--panel) 70%, transparent); backdrop-filter: blur(8px); flex-shrink: 0; }
+  header .logo { width: 32px; height: 32px; }
+  .icon-btn { background: none; border: 0; padding: 6px 8px; border-radius: 8px; color: var(--muted); display: grid; place-items: center; }
+  .icon-btn:hover { background: var(--hover); color: var(--text); }
+  header .name { font-weight: 600; line-height: 1.2; min-width: 0; }
+  header .name small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #f59e0b22; color: #b45309; display: none; }
+  .badge.show { display: inline-block; }
+  .status { margin-left: auto; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; }
+  .dot.on { background: #22c55e; }
+  #newChatTop { display: none; }
+
+  #scroll { flex: 1; overflow-y: auto; }
+  .thread { max-width: 780px; margin: 0 auto; padding: 24px 20px 12px; display: flex; flex-direction: column; gap: 22px; }
+  .row { display: flex; gap: 12px; align-items: flex-start; }
+  .row.user { justify-content: flex-end; }
+  .row.user .msg { background: var(--bubble); color: #fff; padding: 10px 16px; border-radius: 20px 20px 6px 20px; max-width: 75%; white-space: pre-wrap; word-wrap: break-word; box-shadow: 0 4px 14px #0d6fb833; }
+  .row.bot::before { content: ""; width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; background: url(flipper-head.png) center / cover, #bfe8ff; box-shadow: 0 0 0 2px #46c3ff55; }
+  .row.bot .msg { min-width: 0; padding: 10px 16px; word-wrap: break-word; overflow-wrap: anywhere; background: var(--panel); border: 1px solid var(--border); border-radius: 6px 20px 20px 20px; box-shadow: var(--shadow); max-width: 85%; flex: 0 1 auto; }
+  .row.bot .msg p { margin: 0 0 .7em; } .row.bot .msg p:last-child { margin-bottom: 0; }
+  .row.bot .msg ul, .row.bot .msg ol { margin: .3em 0 .7em; padding-left: 1.4em; }
+  .row.bot .msg a { color: var(--accent-2); }
+  .row.bot .msg code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+  .row.bot .msg img.md-img { display: block; max-width: 100%; max-height: 260px; border-radius: 12px; margin: .4em 0; }
+  .row.bot .msg a.cta { display: inline-flex; align-items: center; gap: 6px; margin: .3em 0; padding: 9px 16px; border-radius: 999px; background: linear-gradient(135deg, #1e9be0, #0d6fb8); color: #fff; text-decoration: none; font-weight: 600; box-shadow: 0 4px 14px #1e9be044; }
+  .row.bot .msg a.cta::after { content: "→"; }
+  .row.bot .msg a.cta:hover { filter: brightness(1.08); }
+  .row.system { justify-content: center; font-size: 13px; color: var(--muted); text-align: center; }
+  .row.system::before { display: none; }
+  .typing span { display: inline-block; width: 7px; height: 7px; margin-right: 4px; border-radius: 50%; background: var(--accent-2); animation: blink 1.2s infinite; }
+  .typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+  /* Rich replies: tap-to-answer options, date and guest pickers under the latest answer */
+  .suggest { margin: -10px 0 0 46px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .suggest > button { border: 1px solid var(--accent-2); background: var(--panel); color: var(--accent); border-radius: 999px; padding: 6px 14px; font-size: 14px; box-shadow: var(--shadow); text-align: left; }
+  .suggest > button:hover { background: var(--hover); }
+  .suggest > button.tool { background: linear-gradient(135deg, #1e9be0, #0d6fb8); color: #fff; border-color: transparent; }
+
+  /* Hotel cards (shown when an answer names two or more Delphin hotels) */
+  .cards { flex-basis: 100%; min-width: 0; display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 10px; scroll-snap-type: x mandatory; }
+  .card { flex: 0 0 214px; scroll-snap-align: start; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+  .card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0d3a5c; }
+  .card .body { flex: 1; display: flex; flex-direction: column; gap: 3px; padding: 10px 12px 12px; }
+  .card b { font-size: 15px; }
+  .card .meta { font-size: 12.5px; color: var(--muted); }
+  .card .stars { color: #f5b400; letter-spacing: 1px; font-size: 12px; }
+  .card .acts { display: flex; gap: 6px; margin-top: auto; padding-top: 8px; }
+  .card .acts button, .card .acts a { flex: 1; border-radius: 10px; padding: 7px 8px; font-size: 13px; font-weight: 600; text-align: center; text-decoration: none; }
+  .card .acts button { border: 0; background: linear-gradient(135deg, #1e9be0, #0d6fb8); color: #fff; }
+  .card .acts a { border: 1px solid var(--border); color: var(--accent-2); }
+
+  /* Voice dictation */
+  .mic { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--panel); color: var(--accent); display: grid; place-items: center; flex-shrink: 0; position: relative; }
+  .mic:hover { background: var(--hover); }
+  .mic.on { background: #e5484d; border-color: #e5484d; color: #fff; }
+  .mic.on::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid #e5484d; animation: micPulse 1.2s ease-out infinite; }
+  @keyframes micPulse { from { transform: scale(.85); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
+  .welcome .speaks { margin: 8px 0 0; font-size: 14px; color: var(--accent); }
+
+  /* 2027 Early Booking announcement: flat hotel scene + plain card, themed by the visitor's time of day */
+  .eb-dlg { overflow: visible; background: transparent; box-shadow: none; max-width: min(400px, calc(100vw - 32px)); width: 100%; }
+  .eb-dlg[open] { animation: ebIn .4s cubic-bezier(.2, .8, .2, 1) both; }
+  .eb-dlg::backdrop { background: #08121db3; }
+  @keyframes ebIn { from { transform: translateY(16px); opacity: 0; } }
+  .eb { position: relative; overflow: hidden; background: var(--e-panel); color: var(--e-text); border-radius: var(--e-r); box-shadow: 0 24px 60px #0008; }
+  .eb-photo { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; background: var(--e-line); }
+  .eb-x { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: #ffffffd9; color: #1d2a3b; font-size: 13px; line-height: 1; }
+  .eb-main { padding: 20px 22px 22px; }
+  .eb-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .eb-title { margin: 0; font-family: var(--e-font); font-weight: var(--e-weight); font-size: 30px; line-height: 1.05; letter-spacing: -.02em; }
+  .eb-tag { flex-shrink: 0; font-size: 12.5px; font-weight: 600; color: var(--e-tag); }
+  .eb-tag { border: 1px solid var(--e-tag); border-radius: 999px; padding: 3px 9px; }
+  .eb-stats { display: grid; grid-template-columns: 1.4fr 1fr 1fr; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--e-line); }
+  .eb-stats div + div { padding-left: 12px; border-left: 1px solid var(--e-line); }
+  .eb-stats small { display: block; font-size: 11.5px; color: var(--e-muted); }
+  .eb-stats b { display: block; margin-top: 2px; font-size: 17px; font-weight: 500; white-space: nowrap; }
+  .eb-note { margin: 16px 0 0; font-size: 14px; line-height: 1.45; color: var(--e-muted); }
+  .eb-acts { display: grid; grid-template-columns: 1.6fr 1fr; gap: 8px; margin-top: 20px; }
+  .eb-acts button { border-radius: var(--e-btn-r); padding: 12px 8px; font-size: 14.5px; font-weight: 700; }
+  .eb-cta { border: 0; background: var(--e-btn); color: var(--e-btn-text); }
+  .eb-later { background: transparent; color: var(--e-text); border: 1px solid var(--e-outline); font-weight: 500 !important; font-size: 13.5px !important; }
+  .eb-cta:hover { filter: brightness(1.06); }
+  .eb, .eb-mini { --e-panel: var(--panel); --e-text: var(--text); --e-muted: var(--muted); --e-tag: var(--accent-2); --e-line: var(--border);
+    --e-btn: linear-gradient(135deg, #1e9be0, #0d6fb8); --e-btn-text: #fff; --e-outline: var(--accent-2); --e-r: 18px; --e-btn-r: 12px; --e-font: inherit; --e-weight: 800; }
+  .eb .eb-later { color: var(--accent); }
+  .eb-pill { border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 12.5px; font-weight: 700; color: var(--accent); background: var(--panel); white-space: nowrap; }
+  .eb-pill:hover { background: var(--hover); }
+  .eb-mini { margin-top: 18px; width: min(400px, 100%); text-align: left; display: flex; align-items: stretch; border-radius: var(--e-r); overflow: hidden; cursor: pointer;
+    background: var(--e-panel); color: var(--e-text); box-shadow: var(--shadow); border: 1px solid var(--e-line); }
+  .eb-mini .eb-photo { width: 104px; aspect-ratio: auto; flex-shrink: 0; }
+  .eb-mini .txt { padding: 11px 14px; display: flex; flex-direction: column; justify-content: center; gap: 1px; min-width: 0; }
+  .eb-mini small { font-size: 12px; color: var(--e-tag); font-weight: 600; }
+  .eb-mini strong { font-family: var(--e-font); font-size: 18px; font-weight: var(--e-weight); line-height: 1.2; }
+  .eb-mini span { font-size: 12.5px; color: var(--e-muted); }
+  @media (max-width: 760px) { .eb-title { font-size: 26px; } .eb-stats b { font-size: 15px; } .eb-pill .l { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .eb-dlg[open] { animation: none; } }
+  /* Weather: quiet line on the welcome screen and a minimal window */
+  .wx-line { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 4px 2px; border: 0; background: none; color: var(--muted); font-size: 13px; letter-spacing: .01em; }
+  .wx-line .wi { width: 16px; height: 16px; }
+  .wx-line .sep { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .5; }
+  .wx-line:hover { color: var(--text); }
+  .wi { width: 22px; height: 22px; display: block; }
+  .wx-dlg { max-width: min(420px, calc(100vw - 32px)); width: 100%; border-radius: 20px; }
+  .wx { position: relative; padding: 22px 24px 18px; }
+  .wx-x { position: absolute; top: 14px; inset-inline-end: 14px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 13px; }
+  .wx-x:hover { background: var(--hover); color: var(--text); }
+  .wx-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-inline-end: 30px; }
+  .wx-head h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .01em; }
+  .wx-tabs { display: flex; gap: 14px; }
+  .wx-tabs button { border: 0; background: none; padding: 2px 0; color: var(--muted); font-size: 13px; border-bottom: 1px solid transparent; }
+  .wx-tabs button.on { color: var(--text); border-bottom-color: var(--text); }
+  .wx-now { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+  .wx-now .wi { width: 40px; height: 40px; color: var(--accent-2); }
+  .wx-now b { font-size: 54px; font-weight: 200; line-height: 1; letter-spacing: -.03em; }
+  .wx-now dl { margin: 0 0 0 auto; margin-inline-start: auto; margin-inline-end: 0; text-align: end; }
+  .wx dt { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .wx dd { margin: 2px 0 0; font-size: 20px; font-weight: 300; }
+  .wx-days { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 18px; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); text-align: center; }
+  .wx-days div { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 13px; }
+  .wx-days .wi { width: 18px; height: 18px; color: var(--muted); }
+  .wx-days b { font-weight: 500; }
+  .wx-days small { color: var(--muted); font-size: 11px; }
+  .wx-chart { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; height: 92px; align-items: end; margin-top: 22px; }
+  .wx-chart .m { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; border: 0; background: none; padding: 0; color: var(--muted); }
+  .wx-chart .bar { width: 2px; border-radius: 2px; background: var(--border); transition: width .15s; }
+  .wx-chart .beach .bar { background: var(--accent-2); }
+  .wx-chart .m:hover .bar { width: 4px; }
+  .wx-chart .on .bar { width: 6px; background: var(--text); }
+  .wx-chart .n { font-size: 11px; }
+  .wx-chart .on .n { color: var(--text); font-weight: 700; }
+  .wx-month { margin-top: 16px; }
+  .wx-month .name { font-size: 13px; font-weight: 600; }
+  .wx-month dl { display: grid; grid-template-columns: repeat(4, 1fr); margin: 8px 0 0; }
+  .wx-cta { margin-top: 14px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 14px; font-weight: 600; }
+  .wx-cta:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .wx-src { display: flex; align-items: center; gap: 6px; margin: 16px 0 0; font-size: 11px; color: var(--muted); }
+  .wx-src i { width: 2px; height: 10px; background: var(--accent-2); }
+  [dir="rtl"] .wx-cta { unicode-bidi: plaintext; }
+  /* In-stay mode: room pill in the header, starter questions, birth-date window */
+  .stay-pill { border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 12.5px; font-weight: 600; color: var(--text); background: var(--panel); white-space: nowrap; }
+  .stay-pill:hover { background: var(--hover); }
+  .stay-login { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 12.5px; font-weight: 600; color: var(--text); background: var(--panel); white-space: nowrap; }
+  .stay-login:hover { background: var(--hover); border-color: var(--accent-2); }
+  .stay-login svg { color: var(--accent-2); flex: none; }
+  body.in-stay .stay-login, body.in-stay .stay-welcome { display: none; }
+  .stay-welcome { margin-top: 10px; border: 0; background: none; padding: 4px 2px; color: var(--accent-2); font-size: 13.5px; font-weight: 600; }
+  .stay-welcome:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px) { .stay-login span { display: none; } .stay-login { padding: 5px 7px; } }
+  body.in-stay .eb-pill, body.in-stay .eb-mini { display: none; }
+  .stay-sug { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 560px; margin-top: 18px; }
+  .stay-sug:empty { display: none; }
+  .stay-sug button { border: 1px solid var(--border); background: var(--panel); color: var(--text); border-radius: 999px; padding: 8px 14px; font-size: 13.5px; }
+  .stay-sug button:hover { border-color: var(--accent-2); }
+  .stay-dlg { max-width: min(400px, calc(100vw - 32px)); width: 100%; padding: 0; border-radius: 18px; overflow: hidden; }
+  .stay-photo { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+  .stay-in { padding: 20px 22px 18px; }
+  .stay-in h2 { margin: 0; font-size: 19px; font-weight: 800; }
+  .stay-sub { margin: 6px 0 16px; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+  .stay-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .stay-row label { min-width: 0; }
+  .stay-row select, .stay-row input { width: 100%; box-sizing: border-box; padding: 11px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; font-size: 15px; }
+  .stay-row select:focus, .stay-row input:focus { outline: none; border-color: var(--accent-2); }
+  .stay-lbl { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+  .stay-date { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 8px; }
+  .stay-date input { width: 100%; box-sizing: border-box; padding: 11px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; text-align: center; }
+  .stay-date input:focus { outline: none; border-color: var(--accent-2); }
+  .stay-hint { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+  .stay-err { margin: 10px 0 0; font-size: 13px; color: #d14343; }
+  .stay-go { display: block; width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 12px; background: linear-gradient(135deg, #1e9be0, #0d6fb8); color: #fff; font-weight: 700; font-size: 15px; }
+  .stay-go:disabled { opacity: .6; }
+  .stay-skip { display: block; width: 100%; margin-top: 6px; padding: 9px; border: 0; background: none; color: var(--muted); font-size: 13.5px; }
+  .stay-skip:hover { color: var(--text); }
+  .stay-priv { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); text-align: center; }
+  /* Arabic: right-to-left mirror of the direction-specific rules above */
+  [dir="rtl"] aside.hidden { margin-left: 0; margin-right: -260px; }
+  [dir="rtl"] .new-chat, [dir="rtl"] .conv button.title, [dir="rtl"] .eb-mini, [dir="rtl"] .suggest > button { text-align: right; }
+  [dir="rtl"] .conv { padding: 0 10px 0 4px; }
+  [dir="rtl"] .side-foot { padding: 10px 10px 4px 6px; }
+  [dir="rtl"] .side-foot select, [dir="rtl"] .status { margin-left: 0; margin-right: auto; }
+  [dir="rtl"] .row.bot .msg ul, [dir="rtl"] .row.bot .msg ol, [dir="rtl"] dialog ul { padding-left: 0; padding-right: 1.4em; }
+  [dir="rtl"] .typing span { margin-right: 0; margin-left: 4px; }
+  [dir="rtl"] .typing em, [dir="rtl"] .fb .time, [dir="rtl"] .fb .why { margin-left: 0; margin-right: 6px; }
+  [dir="rtl"] .row.user .time { margin-right: 0; margin-left: 6px; }
+  [dir="rtl"] .suggest { margin: -10px 46px 0 0; }
+  [dir="rtl"] .help-card { margin-left: 0; margin-right: 46px; }
+  [dir="rtl"] .fb { margin: 4px 4px 0 0; }
+  [dir="rtl"] .count { right: auto; left: 34px; }
+  [dir="rtl"] .eb-x { right: auto; left: 10px; }
+  [dir="rtl"] .composer { padding: 8px 18px 8px 8px; }
+  [dir="rtl"] .eb-stats div + div { padding-left: 0; padding-right: 12px; border-left: 0; border-right: 1px solid var(--e-line); }
+  [dir="rtl"] .eb-mini .go { unicode-bidi: plaintext; }
+  @media (max-width: 760px) {
+    [dir="rtl"] .suggest { margin-left: 0; margin-right: 36px; }
+    [dir="rtl"] .help-card { margin-left: 0; margin-right: 36px; }
+    [dir="rtl"] aside { inset: 0 0 0 auto; transform: translateX(100%); }
+  }
+  /* Price card ([[offer]] blocks in the Pearl's answer) */
+  .row.bot .msg .offer { margin: .5em 0; padding: 14px 16px; border-radius: 16px; background: linear-gradient(160deg, #1e9be014, #0d6fb80a); border: 1px solid var(--border); }
+  .offer .o-img { display: block; width: calc(100% + 32px); margin: -14px -16px 12px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 15px 15px 0 0; background: #0d3a5c; }
+  .row.bot .msg .offer:has(.o-img) { overflow: hidden; }
+  .offer .o-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .offer .o-head b { font-size: 16px; }
+  .offer .o-rate { font-size: 12px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #1e9be0, #0d6fb8); border-radius: 999px; padding: 3px 10px; }
+  .offer .o-hotel { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+  .row.bot .msg .offer ul.o-meta { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 4px; font-size: 13.5px; }
+  .offer .o-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding-top: 10px; border-top: 1px dashed var(--border); }
+  .offer .o-price span { color: var(--muted); font-size: 13px; }
+  .offer .o-price b { font-size: 22px; color: var(--accent); }
+  .offer .o-price small { color: var(--muted); font-size: 12.5px; }
+  .offer .o-dep, .offer .o-cancel { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .row.bot .msg .offer a.cta, .offer .o-pick { display: flex; justify-content: center; width: 100%; margin-top: 12px; box-sizing: border-box; }
+  .offer .o-pick { border: 1px solid var(--accent-2); background: var(--panel); color: var(--accent); border-radius: 999px; padding: 9px 16px; font-weight: 600; }
+  .offer .o-pick:hover { background: var(--hover); }
+
+  /* Talk to a person */
+  .help-card { align-self: stretch; margin-left: 46px; padding: 14px 16px; border-radius: 16px; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .help-card b { display: block; margin-bottom: 2px; }
+  .help-card p { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; }
+  .help-card .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .help-card .acts a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; text-decoration: none; border: 1px solid var(--border); color: var(--text); }
+  .help-card .acts a.wa { background: #25d366; border-color: #25d366; color: #fff; }
+
+  /* Small touches: message entrance, times, typing label, jump-to-latest, date groups */
+  .row { animation: rise .22s ease-out both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .row { animation: none; } }
+  .row.user { flex-direction: column; align-items: flex-end; gap: 3px; }
+  .time { font-size: 11.5px; color: var(--hint); }
+  .row.user .time { margin-right: 6px; }
+  .fb .time { margin-left: 6px; }
+  .typing em { font-style: normal; font-size: 12.5px; color: var(--muted); margin-left: 6px; }
+  #toBottom { position: absolute; left: 50%; transform: translateX(-50%); bottom: 96px; z-index: 5; display: none; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--panel); color: var(--text); border-radius: 999px; padding: 6px 14px; font-size: 13px; box-shadow: var(--shadow); }
+  #toBottom.show { display: inline-flex; }
+  .history .group { font-size: 11.5px; color: var(--side-muted); padding: 10px 10px 2px; }
+  .composer-wrap { position: relative; }
+  .count { position: absolute; right: 34px; top: -10px; font-size: 11.5px; color: var(--hint); background: var(--panel); border-radius: 8px; padding: 1px 6px; }
+
+  /* 👍 / 👎 under each answer */
+  .row.bot .col { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; max-width: 85%; }
+  .row.bot .col .msg { max-width: 100%; }
+  .fb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 4px 0 0 4px; font-size: 12.5px; color: var(--muted); }
+  .fb > button { border: 0; background: none; padding: 2px 6px; border-radius: 8px; font-size: 14px; opacity: .45; filter: grayscale(1); }
+  .fb > button:hover, .fb > button.on { opacity: 1; filter: none; background: var(--hover); }
+  .fb .why { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: 4px; }
+  .fb .why button { border: 1px solid var(--border); background: var(--panel); color: var(--text); border-radius: 999px; padding: 3px 10px; font-size: 12.5px; }
+  .fb .why button:hover { border-color: var(--accent-2); }
+  .picker { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 16px; background: var(--panel); box-shadow: var(--shadow); }
+  .picker label { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); gap: 4px; }
+  .picker input, .picker select { border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; background: var(--bg); color: var(--text); min-width: 0; }
+  .picker button { border: 0; border-radius: 10px; padding: 8px 16px; background: linear-gradient(135deg, #1e9be0, #0d6fb8); color: #fff; font-weight: 600; }
+  .picker button:disabled { opacity: .4; cursor: default; }
+
+  .welcome { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+  .mascot { height: 200px; aspect-ratio: 524 / 480; object-fit: contain; background: none; margin-bottom: 10px; filter: drop-shadow(0 12px 28px #1e9be066); animation: bob 4s ease-in-out infinite; cursor: pointer; }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+  @media (prefers-reduced-motion: reduce) { .mascot { animation: none; } }
+  @media (max-height: 640px) { .mascot { height: 120px; } }
+  .welcome h1 { font-size: 28px; font-weight: 700; margin: 0 0 6px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .welcome p { color: var(--muted); margin: 0 0 28px; max-width: 520px; }
+
+  .composer-wrap { padding: 8px 20px 14px; flex-shrink: 0; }
+  .composer { max-width: 780px; margin: 0 auto; display: flex; align-items: flex-end; gap: 8px; background: var(--panel); border: 1px solid var(--border); border-radius: 26px; padding: 8px 8px 8px 18px; box-shadow: var(--shadow); }
+  .composer textarea { flex: 1; resize: none; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; max-height: 200px; padding: 6px 0; }
+  .composer:focus-within { border-color: var(--accent-2); box-shadow: 0 0 0 3px #1e9be026, var(--shadow); }
+  .send { width: 38px; height: 38px; border-radius: 50%; border: 0; background: linear-gradient(135deg, #1e9be0, #0d6fb8); color: #fff; display: grid; place-items: center; flex-shrink: 0; }
+  .send:disabled { opacity: .3; cursor: default; }
+  .hint { max-width: 780px; margin: 8px auto 0; text-align: center; font-size: 12px; color: var(--hint); }
+  .hint a { color: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; }
+  #soundBtn[aria-pressed="false"] .on, #soundBtn[aria-pressed="true"] .off { display: none; }
+  .hidden-el { display: none !important; }
+
+  /* KVKK / GDPR notice */
+  dialog { border: 0; border-radius: 18px; padding: 0; max-width: min(560px, calc(100vw - 32px)); background: var(--panel); color: var(--text); box-shadow: 0 20px 60px #0006; }
+  dialog::backdrop { background: #04111fa0; }
+  dialog .dlg { padding: 22px 24px 18px; }
+  dialog h2 { margin: 0 0 10px; font-size: 18px; }
+  dialog ul { padding-left: 1.2em; margin: 0 0 14px; }
+  dialog li { margin-bottom: 6px; }
+  dialog .actions { display: flex; justify-content: flex-end; gap: 12px; align-items: center; }
+  dialog .actions a { color: var(--accent-2); font-size: 14px; }
+  dialog .actions button { border: 0; border-radius: 10px; padding: 8px 18px; background: linear-gradient(135deg, #1e9be0, #0d6fb8); color: #fff; font-weight: 600; }
+
+  /* Cookie consent banner: accept and reject get equal weight (GDPR) */
+  .cookie { position: fixed; z-index: 40; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(620px, calc(100vw - 24px)); max-height: calc(100vh - 32px); overflow: auto;
+    background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 20px 60px #0007; padding: 18px 20px 16px; }
+  .cookie h2 { margin: 0 0 6px; font-size: 16px; }
+  .cookie p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .cookie p a { color: var(--accent-2); cursor: pointer; text-decoration: underline; }
+  .cookie .opts { display: grid; gap: 10px; margin: 0 0 14px; }
+  .cookie .opt { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; }
+  .cookie .opt input { margin-top: 3px; width: 18px; height: 18px; accent-color: #1e9be0; flex-shrink: 0; }
+  .cookie .opt small { display: block; color: var(--muted); font-size: 12.5px; }
+  .cookie .btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  .cookie .btns button { flex: 1 1 140px; border-radius: 10px; padding: 9px 14px; font-weight: 600; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+  .cookie .btns button.main { border: 0; background: linear-gradient(135deg, #1e9be0, #0d6fb8); color: #fff; }
+
+  /* Phones: the sidebar becomes a drawer, everything gets a little tighter */
+  @media (max-width: 760px) {
+    aside { position: fixed; inset: 0 auto 0 0; z-index: 30; width: 82vw; max-width: 300px; transform: translateX(-100%); margin-left: 0 !important; padding-top: max(10px, env(safe-area-inset-top)); }
+    body.drawer aside { transform: none; box-shadow: 0 0 40px #0008; }
+    body.drawer .scrim { display: block; position: fixed; inset: 0; z-index: 25; background: #04111f88; }
+    header { height: 54px; padding: 0 6px; gap: 6px; padding-top: env(safe-area-inset-top); height: calc(54px + env(safe-area-inset-top)); }
+    #statusText { display: none; }
+    #newChatTop { display: grid; }
+    .thread { padding: 16px 12px 8px; gap: 16px; }
+    .row { gap: 8px; }
+    .row.bot::before { width: 28px; height: 28px; }
+    .row.bot .msg { max-width: calc(100% - 36px); padding: 9px 13px; }
+    .row.bot .col { max-width: calc(100% - 36px); }
+    .card { flex-basis: 190px; }
+    .row.user .msg { max-width: 85%; }
+    .suggest { margin-left: 36px; }
+    .help-card { margin-left: 36px; }
+    #toBottom { bottom: calc(84px + env(safe-area-inset-bottom)); }
+    .welcome h1 { font-size: 22px; }
+    .mascot { height: 150px; }
+    .composer-wrap { padding: 6px 10px calc(8px + env(safe-area-inset-bottom)); }
+    .composer textarea { font-size: 16px; }   /* below 16px iOS zooms into the field */
+    .hint .keys { display: none; }
+  }
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VWSFRCH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <aside id="sidebar">
+    <div class="brand"><img class="logo" src="flipper-head.png" alt="" /><span>Flipper<small>Delphin Hotels</small></span></div>
+    <button class="new-chat" id="newChat">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      <span data-i18n="newChat"></span>
+    </button>
+    <a class="offers-link" href="/fırsatlar">Fırsatlar</a>
+    <div class="history-label" data-i18n="recent"></div>
+    <div class="history" id="history"></div>
+    <div class="side-foot"><span>Delphin Hotels · <a id="aboutLink" href="/about"></a></span>
+      <select id="langSel" aria-label="Language">
+        <option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option>
+        <option value="ru">Русский</option><option value="pl">Polski</option><option value="ro">Română</option><option value="ar">العربية</option>
+      </select>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main>
+    <div class="ocean" aria-hidden="true">
+      <div class="rays"></div>
+      <div id="bubbles"></div>
+      <!-- two wave periods (1440 each) so translating by one period loops seamlessly -->
+      <svg class="waves" viewBox="0 0 2880 120" preserveAspectRatio="none">
+        <path d="M0 50 Q360 10 720 50 T1440 50 T2160 50 T2880 50 V120 H0Z" />
+        <path d="M0 75 Q360 40 720 75 T1440 75 T2160 75 T2880 75 V120 H0Z" />
+      </svg>
+    </div>
+    <header>
+      <button class="icon-btn" id="toggleSide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+      </button>
+      <img class="logo" src="flipper-head.png" alt="" />
+      <span class="name">Flipper<small data-i18n="tagline"></small></span>
+      <span class="badge" id="demoBadge">DEMO</span>
+      <span class="status"><span class="dot" id="dot"></span><span id="statusText"></span></span>
+      <button class="icon-btn" id="newChatTop">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+      </button>
+      <button class="eb-pill hidden-el" id="ebPill" type="button"></button>
+      <button class="stay-login" id="stayLoginBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16"/><path d="M2 21h20"/><path d="M13 12h.01"/></svg><span id="stayLoginLbl"></span></button>
+      <button class="stay-pill hidden-el" id="stayPill" type="button"></button>
+      <button class="icon-btn" id="helpBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/><path d="M19.5 19a4 4 0 0 1-4 3H13"/></svg>
+      </button>
+      <button class="icon-btn" id="soundBtn" aria-pressed="true">
+        <svg class="on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <svg class="off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>
+      </button>
+    </header>
+
+    <div class="welcome" id="welcome">
+      <img class="mascot" src="flipper-spin-poster.webp" alt="Flipper" />
+      <h1 data-i18n="welcomeTitle"></h1>
+      <p data-i18n="welcomeSub"></p>
+      <div class="stay-sug" id="staySug"></div>
+      <button class="stay-welcome" id="stayWelcome" type="button"></button>
+      <a class="offers-link" href="/fırsatlar">Fırsatlar</a>
+      <p class="speaks hidden-el" id="speaks"></p>
+      <button class="wx-line hidden-el" id="wxLine" type="button"></button>
+      <div class="eb-mini hidden-el" id="ebMini"></div>
+    </div>
+
+    <div id="scroll" class="hidden-el"><div class="thread" id="thread"></div></div>
+    <button id="toBottom" type="button">↓ <span data-i18n="toBottom"></span></button>
+
+    <div class="composer-wrap">
+      <span class="count hidden-el" id="count"></span>
+      <form class="composer" id="form">
+        <textarea id="input" rows="1" maxlength="2000" autofocus></textarea>
+        <button class="mic" id="micBtn" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <button class="send" id="send" type="submit" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </form>
+      <div class="hint"><span class="keys" data-i18n="hint"></span><span class="keys"> · </span><span data-i18n="privacyShort"></span> <a id="privacyOpen" data-i18n="privacyLink"></a> · <a id="cookieOpen" data-i18n="cookieLink"></a></div>
+    </div>
+  </main>
+
+  <dialog id="stayDlg" class="stay-dlg"><div id="stayBody"></div></dialog>
+<dialog id="wxDlg" class="wx-dlg">
+    <div class="wx" id="wxBody"></div>
+  </dialog>
+
+  <dialog id="ebDlg" class="eb-dlg">
+    <div class="eb" id="ebBody"></div>
+  </dialog>
+
+  <dialog id="privacy">
+    <div class="dlg">
+      <h2 data-i18n="privacyTitle"></h2>
+      <ul id="privacyList"></ul>
+      <div class="actions"><a id="privacyMore" target="_blank" rel="noopener" data-i18n="privacyMore"></a><button id="privacyClose" data-i18n="close"></button></div>
+    </div>
+  </dialog>
+
+  <section class="cookie hidden-el" id="cookie" role="dialog" aria-labelledby="cookieTitle">
+    <h2 id="cookieTitle" data-i18n="cookieTitle"></h2>
+    <p><span data-i18n="cookieText"></span> <a id="cookiePrivacy" data-i18n="privacyLink"></a></p>
+    <div class="opts hidden-el" id="cookieOpts">
+      <label class="opt"><input type="checkbox" checked disabled /><span><b data-i18n="cookieNecessary"></b><small data-i18n="cookieNecessaryDesc"></small></span></label>
+      <label class="opt"><input type="checkbox" id="cookieAnalytics" /><span><b data-i18n="cookieAnalytics"></b><small data-i18n="cookieAnalyticsDesc"></small></span></label>
+      <label class="opt"><input type="checkbox" id="cookieMarketing" /><span><b data-i18n="cookieMarketing"></b><small data-i18n="cookieMarketingDesc"></small></span></label>
+    </div>
+    <div class="btns">
+      <button id="cookieSettings" data-i18n="cookieSettings"></button>
+      <button id="cookieSave" class="hidden-el" data-i18n="cookieSave"></button>
+      <button id="cookieReject" class="main" data-i18n="cookieReject"></button>
+      <button id="cookieAccept" class="main" data-i18n="cookieAccept"></button>
+    </div>
+  </section>
+
+<!-- WINTER_OFFER -->
+<script>
+// Full KVKK / GDPR policy page of Delphin Hotels. Leave empty to hide the "read more" link.
+// The short notice below is a draft: have it checked by the legal / data protection team.
+const PRIVACY_URL = "";
+
+// Hotels shown as cards when an answer names two or more of them. Photos and pages are from
+// delphinhotel.com. `rating` is optional, e.g. "4,6 Google" (shown next to the stars).
+const HOTELS = [
+  { name: "Delphin Imperial", match: /imperial/i, area: "Lara, Antalya", stars: 5, slug: "delphin-imperial", banner: "https://www.delphinhotel.com/uploads/e2/e2f5382a0373e3ea86e42eae3be5173b3246dd30f8f58f9252dde669bae320a0/1823-1920.jpg", img: "https://www.delphinhotel.com/img/hotels/delphin-imperial-thumb.m7p77erqtl.jpg" },
+  { name: "Delphin Be Grand Resort", match: /be\s*grand/i, area: "Lara, Antalya", stars: 5, slug: "delphin-be-grand-resort", banner: "https://www.delphinhotel.com/uploads/3e/3e83c1c40a4b3a072b571b5d6fc8a6c35b70884502f3f8dbec53c8ad18edd387/1829-1920.jpg", img: "https://www.delphinhotel.com/img/hotels/delphin-be-grand-resort-thumb.r8anilhwh2.jpg" },
+  { name: "Delphin Palace", match: /palace/i, area: "Lara, Antalya", stars: 5, slug: "delphin-palace", banner: "https://www.delphinhotel.com/uploads/31/314e43afcdda917c519ad12e4d8f6378fa5c8450a7d829d8eb8ee33d6ad2a3ed/1818-1920.jpg", img: "https://www.delphinhotel.com/img/hotels/delphin-palace-thumb.h8h0c6pn9q.jpg" },
+  { name: "Delphin Diva", match: /diva/i, area: "Lara, Antalya", stars: 5, slug: "delphin-diva", banner: "https://www.delphinhotel.com/uploads/bd/bd66187d903075a9d333103a35a799b0c9e1dcbba5e5c9fd143da919075b0ada/1828-1440.jpg", img: "https://www.delphinhotel.com/img/hotels/delphin-diva-thumb.85kdx4kwdo.jpg" },
+  { name: "Delphin Botanik Hotel & Resort", match: /botanik(?!\s*platinum)/i, area: "Okurcalar, Alanya", stars: 5, slug: "botanik-hotel-resort", banner: "https://www.delphinhotel.com/uploads/41/411e9f230c84e80856d4f429c8aa046d34fae011768b210b1b4ca8e5b7144a83/1844-1920.jpg", img: "https://www.delphinhotel.com/img/hotels/botanik-hotel-resort-thumb.1z00rvqngk.jpg" },
+  { name: "Delphin Botanik Platinum", match: /platinum/i, area: "Okurcalar, Alanya", stars: 5, slug: "botanik-platinum", banner: "https://www.delphinhotel.com/uploads/f1/f1b3da421558b4f3a690fc1f63746cc69bf2ff21ab23d4e846ac3ce90e03f878/1843-1920.jpg", img: "https://www.delphinhotel.com/img/hotels/botanik-platinum-thumb.pclcvrknhx.jpg" },
+];
+
+// Rooms: [photo, Turkish name, English name, page slugs per language, other names (de, ru)].
+// photo: a booking-engine image id (images.flowotech.com, the rooms the Pearl offers) or a delphinhotel.com path.
+// Built by scripts from delphinhotel.com and the booking engine (11/2026).
+const ROOMS = {
+  "delphin-imperial": [
+    ["b0e1a71b-56d6-4704-9350-56728540c46d", "Superior Kara Tarafı Oda", "Superior Land Side Room", {"tr": "superior-kara-tarafi-oda", "en": "superior-land-side-room", "de": "superior-zimmer-landseite", "ru": "uluchshennyy-nomer-so-storony-sushi"}, ["Superior-Zimmer Landseite", "Номер Superior со стороны суши"]],
+    ["35ba53f3-58f1-4ceb-8ed3-813348aac26d", "Superior Deniz Tarafı Oda", "Superior Sea Side Room", {"tr": "superior-deniz-tarafi-oda", "en": "superior-sea-side-room", "de": "superior-zimmer-meerseite", "ru": "uluchshennyy-nomer-so-storony-morya"}, ["Superior-Zimmer Meerseite", "Номер Superior со стороны моря"]],
+    ["b265a8b4-f862-4426-b47b-524c9d25e2d6", "Junior Suit", "Junior Suite", {"tr": "junior-suit", "en": "junior-suite", "de": "junior-suite", "ru": "polulyuks"}, ["Junior Suite", "Полулюкс"]],
+    ["a6971f69-1434-421e-898e-a1ab6db1e582", "Lagoon Oda", "Lagoon Room", {"tr": "lagoon-oda", "en": "lagoon-room", "de": "lagoon-zimmer", "ru": "nomer-lagoon"}, ["Lagoon-Zimmer", "Номер «Лагун»"]],
+    ["04d3d030-b598-44b1-abfe-8fa3f3e72123", "Aile Odası", "Family Room", {"tr": "aile-odasi", "en": "family-room", "de": "familienzimmer", "ru": "semeynyy-nomer"}, ["Familienzimmer", "Семейный номер"]],
+    ["/uploads/30/3029aceff2fcf598279319e31ada015bf7a3db09eb4d0e4cd010b1b7875f0f7c/771-960.jpg", "Superior Engelli Odası", "Accessible Superior Room", {"tr": "superior-engelli-odasi", "en": "superior-accessible-room", "de": "barrierefreies-superior-zimmer", "ru": "uluchshennyy-nomer-dlya-gostey-s-ogranichennymi-vozmozhnostyami"}, ["Barrierefreies Superior-Zimmer", "Номер Superior для маломобильных гостей"]],
+    ["/uploads/13/13407e1de1fe5336130c8bb389a84c2766ae60b0ad7059471728e16b64071124/774-960.jpg", "Connection Oda", "Connecting Room", {"tr": "connection-oda", "en": "connecting-room", "de": "zimmer-mit-verbindungstuer", "ru": "smezhnyy-nomer"}, ["Connection-Zimmer", "Номер Connection"]],
+    ["/uploads/11/11ee0f6235aac7534084b1ebd74e97c94e2d0dc91b14411d580525025215edf1/1303-960.jpg", "Suit Oda", "Suite Room", {"tr": "suit-oda", "en": "suite", "de": "suite", "ru": "lyuks"}, ["Suite", "Люкс"]],
+    ["/uploads/82/82a6c37f94fa0673aaf327f29f4fa1587fdb4c81f376090c871d0269627d7157/1861-960.jpg", "Deluxe Aile Odası", "Deluxe Family Room", {"tr": "deluxe-aile-suiti", "en": "deluxe-family-suite", "de": "deluxe-familiensuite", "ru": "semeynyy-lyuks-delyuks"}, ["Deluxe Familienzimmer", "Делюкс Семейный номер"]],
+  ],
+  "delphin-be-grand-resort": [
+    ["e511f128-1505-4166-81eb-507951ab6d5a", "Be Trendy Kara Manzaralı Oda", "", {"tr": "standart-be-trendy-oda", "en": "standard-be-trendy-room", "de": "standard-be-trendy-zimmer", "ru": "standartnyy-nomer-be-trendy"}, []],
+    ["129d6dc1-eb8a-4a68-b8df-90ad20049325", "Be Trendy Yandan Deniz Manzaralı Oda", "", {"tr": "standart-be-trendy-oda", "en": "standard-be-trendy-room", "de": "standard-be-trendy-zimmer", "ru": "standartnyy-nomer-be-trendy"}, []],
+    ["b5f92bdf-923f-4798-8b20-3f49e17b8f8a", "Be Large Kara Manzaralı Oda", "", {"tr": "standart-be-large-oda", "en": "standard-be-large-room", "de": "standard-be-large-zimmer", "ru": "standartnyy-nomer-be-large"}, []],
+    ["13dc1696-798c-4c6f-ac85-45c68dc47b4d", "Be Trendy Direk Deniz Manzaralı Oda", "", {"tr": "standart-be-trendy-oda", "en": "standard-be-trendy-room", "de": "standard-be-trendy-zimmer", "ru": "standartnyy-nomer-be-trendy"}, []],
+    ["a2982eef-6d7f-4368-b357-f5c83b29563f", "Be Large Yandan Deniz Manzaralı Oda", "", {"tr": "standart-be-large-oda", "en": "standard-be-large-room", "de": "standard-be-large-zimmer", "ru": "standartnyy-nomer-be-large"}, []],
+    ["9c6a571e-6e32-46e3-be05-5059b80044c6", "Be Large Direkt Deniz Manzaralı Oda", "", {"tr": "standart-be-large-oda", "en": "standard-be-large-room", "de": "standard-be-large-zimmer", "ru": "standartnyy-nomer-be-large"}, []],
+    ["9a56ec3d-39be-4bc9-994e-38e298441630", "Be Romantic Kara Manzaralı Oda", "", {"tr": "be-romantic-oda", "en": "be-romantic-room", "de": "be-romantic-zimmer", "ru": "nomer-be-romantic"}, []],
+    ["cdb4ab61-1681-4ab7-8237-c992f2d2b432", "Be Romantic Yandan Deniz Manzaralı Oda", "", {"tr": "be-romantic-oda", "en": "be-romantic-room", "de": "be-romantic-zimmer", "ru": "nomer-be-romantic"}, []],
+    ["6a1dae2c-f2a2-4927-9df3-5eb3a420e83a", "Be Family A", "Be Family A (Family Room)", {"tr": "be-family-a-aile-odasi", "en": "be-family-a-family-room", "de": "be-family-a-familienzimmer", "ru": "semeynyy-nomer-be-family-a"}, ["Be Family A (Familienzimmer)", "Be Family A (Семейный номер)"]],
+    ["2f41bd7a-1fd7-47fd-9e0d-3550325bac84", "Be Family Loft", "", {"tr": "be-family-loft-dublex-aile-odasi", "en": "be-family-loft-duplex-family-room", "de": "be-family-loft-duplex-familienzimmer", "ru": "dvukhurovnevyy-semeynyy-nomer-be-family-loft"}, []],
+    ["32f1bdeb-0b60-44a9-a3b9-f18bc323f0a6", "Be Suit", "Be Suite", {"tr": "be-suit", "en": "be-suite", "de": "be-suite", "ru": "lyuks-be"}, ["Be Suite", "Be Suit"]],
+    ["/uploads/05/05536550ba784ffceef516e53e4bd242d1f5ef5c2025b5c9771fd87e2fc37c52/3478-960.jpg", "Standart Be Trendy Oda", "Standard Be Trendy Room", {"tr": "standart-be-trendy-oda", "en": "standard-be-trendy-room", "de": "standard-be-trendy-zimmer", "ru": "standartnyy-nomer-be-trendy"}, ["Standart Be Trendy Zimmer", "Be Trendy Стандартный Номер"]],
+    ["/uploads/22/22d150fd0c7f15f4061ae00c9d2fa134494123da30df3357bb6ca59eee90ab2f/3483-960.jpg", "Standart Be Trendy Engelli Odası", "Standard Be Trendy Handicapped Room", {"tr": "standart-be-trendy-engelli-odasi", "en": "standard-be-trendy-accessible-room", "de": "barrierefreies-standard-be-trendy-zimmer", "ru": "standartnyy-nomer-be-trendy-dlya-gostey-s-ogranichennymi-vozmozhnostyami"}, ["Be Trendy Behindertengerechtes Zimmer", "Be Trendy Номер для людей с ограниченными"]],
+    ["/uploads/88/88a328a0bd8e99e6c22114d845954d9db04cd43e785071b0b85a87f5f8f1b61c/3489-960.jpg", "Standart Be Large Oda", "Standard Be Large Room", {"tr": "standart-be-large-oda", "en": "standard-be-large-room", "de": "standard-be-large-zimmer", "ru": "standartnyy-nomer-be-large"}, ["Standart Be Large Zimmer", "Be Large номер"]],
+    ["/uploads/64/641239eeaa6c55cab8e0036829bed5aa0013bfac763641d84b59842ea697bf49/3497-960.jpg", "Be Romantic Oda", "Be Romantic Room", {"tr": "be-romantic-oda", "en": "be-romantic-room", "de": "be-romantic-zimmer", "ru": "nomer-be-romantic"}, ["Be Romantic Zimmer", "Be Romantic номер"]],
+    ["/uploads/9a/9a8f9c1d113df3dc4bc641b7d929397e0f39c816215daad2ee78a0f1f359eeb9/3481-960.jpg", "Be Deluxe Loft Oda", "Be Deluxe Loft Room", {"tr": "be-deluxe-loft-oda", "en": "be-deluxe-loft-room", "de": "be-deluxe-loft-zimmer", "ru": "nomer-be-deluxe-loft"}, ["Be Deluxe Loft Zimmer", "Be Deluxe Loft номер"]],
+    ["/uploads/fc/fc208ea0e16b6a43062d27cdc92fac1a2281f3db83ca8faa80013d97121e20c4/4237-960.jpg", "Be Trendy Connection Oda", "Be Trendy Connection Room", {"tr": "be-trendy-connection-oda", "en": "be-trendy-connecting-room", "de": "be-trendy-zimmer-mit-verbindungstuer", "ru": "smezhnyy-nomer-be-trendy"}, ["Be Trendy Connection Zimmer", "Be Trendy Connection номер"]],
+    ["/uploads/2a/2af05b5df27b4d447849b955cd61456d56f4fbded385cc17b1c7161956db3478/3510-960.jpg", "Be Family Loft (Dublex Aile Odası)", "Be Family Loft (Dublex Family Room)", {"tr": "be-family-loft-dublex-aile-odasi", "en": "be-family-loft-duplex-family-room", "de": "be-family-loft-duplex-familienzimmer", "ru": "dvukhurovnevyy-semeynyy-nomer-be-family-loft"}, ["Be Family Loft (Duplex Familienzimmer)", "Be Family Loft (Дуплекс Семейный номер)"]],
+    ["/uploads/b1/b19513a754ac72b184084b5423fa8e50074d293e342db4a1bae548bfbeebab39/3514-960.jpg", "Be Family B (Aile Suiti)", "Be Family B (Family Suite)", {"tr": "be-family-b-aile-suiti", "en": "be-family-b-family-suite", "de": "be-family-b-familiensuite", "ru": "semeynyy-lyuks-be-family-b"}, ["Be Family B (Familien Suite)", "Be Family B (Семейный Сьют)"]],
+    ["/uploads/26/26cc3627a7f11b3ffd403349dd386bc7d9fdf71fd81ad0663e4ce11e8532adc7/3527-960.jpg", "Be Royal (Dublex)", "Be Royal (Dublex)", {"tr": "be-royal-dublex", "en": "be-royal-duplex", "de": "be-royal-duplex", "ru": "dvukhurovnevyy-nomer-be-royal"}, ["Be Royal (Duplex)", "Be Royal (Дуплекс)"]],
+  ],
+  "delphin-palace": [
+    ["fab64f39-3402-486b-83aa-03726c49d1cc", "Standart Kara Manzaralı Oda", "Standard Land View Room", {"tr": "standart-kara-manzarali-oda", "en": "standard-land-view-room", "de": "standardzimmer-mit-landblick", "ru": "standartnyy-nomer-s-vidom-na-sushu"}, ["Standard Landblick Zimmer", "Стандартный номер с видом на окрестности"]],
+    ["6bd0c7bb-0cd7-456d-924d-5ceb338b13cf", "Standart Yandan Deniz Manzaralı Oda", "Standart Side Sea View Room", {"tr": "standart-yandan-deniz-manzarali-oda", "en": "standard-side-sea-view-room", "de": "standardzimmer-mit-seitlichem-meerblick", "ru": "standartnyy-nomer-s-bokovym-vidom-na-more"}, ["Standard Seitlicher Meerblick Zimmer", "Стандартный номер с частичным видом на море"]],
+    ["d1b0b9ee-cffb-4a3f-a971-5218a03416c0", "Standart Direkt Deniz Manzaralı Oda", "Standard Direct Sea View Room", {"tr": "standart-direkt-deniz-manzarali-oda", "en": "standard-direct-sea-view-room", "de": "standardzimmer-mit-direktem-meerblick", "ru": "standartnyy-nomer-s-pryamym-vidom-na-more"}, ["Standard Meerblick Zimmer", "Стандартный номер с прямым видом на море"]],
+    ["98a84257-50d2-4708-8461-3547f16b9378", "Junior Suit", "Junior Suite", {"tr": "junior-suite", "en": "junior-suite", "de": "junior-suite", "ru": "polulyuks"}, ["Junior Suite", "Junior Suite"]],
+    ["7ede388d-e977-43a7-b42d-9a2da5e60c4e", "Aile Odası", "Family Room", {"tr": "aile-odasi", "en": "family-room", "de": "familienzimmer", "ru": "semeynyy-nomer"}, ["Familienzimmer", "Семейный номер"]],
+    ["/uploads/81/81c1da0b9f3069230bf40d1ac4ff48a3157968091af7373ced3403994dca30c2/3145-960.jpg", "Standart Engelli Odası", "Standard Handicapped Room", {"tr": "standart-engelli-odasi", "en": "standard-accessible-room", "de": "barrierefreies-standardzimmer", "ru": "standartnyy-nomer-dlya-gostey-s-ogranichennymi-vozmozhnostyami"}, ["Behindertengerechtes Zimmer", "Номер для людей с ограниченными"]],
+  ],
+  "delphin-diva": [
+    ["65276e59-1354-4b57-9d14-a5d427178188", "Standart Kara Manzaralı Oda", "Standard Land View", {"tr": "standart-kara-manzarali-oda", "en": "standard-land-view-room", "de": "standardzimmer-mit-landblick", "ru": "standartnyy-nomer-s-vidom-na-sushu"}, ["Standard Landblick Zimmer", "Стандартный номер с видом на окрестности"]],
+    ["d485eef0-13c8-48ef-a56c-dc4f79909354", "Standart Yandan Deniz Manzaralı Oda", "Standard Side Sea View", {"tr": "standart-yandan-deniz-manzarali-oda", "en": "standard-side-sea-view-room", "de": "standardzimmer-mit-seitlichem-meerblick", "ru": "standartnyy-nomer-s-bokovym-vidom-na-more"}, ["Standard Seitlicher Meerblick Zimmer", "Стандартный номер с частичным видом на море"]],
+    ["4cfcf035-6617-4f17-97af-40c8f4b5f092", "Standart Direkt Deniz Manzaralı Oda", "", {"tr": "standart-deniz-manzarali-oda", "en": "standard-sea-view-room", "de": "standardzimmer-mit-meerblick", "ru": "standartnyy-nomer-s-vidom-na-more"}, []],
+    ["5d0ddfb5-0ca9-420c-9868-e391cf12b6db", "Dubleks Aile Odası", "Dublex Family Room", {"tr": "dublex-aile-odasi", "en": "duplex-family-room", "de": "duplex-familienzimmer", "ru": "dvukhurovnevyy-semeynyy-nomer"}, ["Duplex Familienzimmer", "Семейный номер Дуплекс"]],
+    ["/uploads/6d/6d6e3fd42ec8e0f2e7eaae08a3e59a2199029c50ad7221c0e409e2e04faf0e3f/4915-960.jpg", "Standart Deniz Manzaralı Oda", "Standard Direct Sea View Room", {"tr": "standart-deniz-manzarali-oda", "en": "standard-sea-view-room", "de": "standardzimmer-mit-meerblick", "ru": "standartnyy-nomer-s-vidom-na-more"}, ["Standard Meerblick Zimmer", "Стандартный номер с прямым видом на море"]],
+    ["/uploads/79/79197d8863dd9fd8ae766c4c92843ad239ea6d9b372deb1fbadc520dcd38a9a9/4958-960.jpg", "Standart Engelli Odası", "Standard Handicapped Rooms", {"tr": "standart-engelli-odasi", "en": "standard-accessible-room", "de": "barrierefreies-standardzimmer", "ru": "standartnyy-nomer-dlya-gostey-s-ogranichennymi-vozmozhnostyami"}, ["Behindertengerechtes Zimmer", "Номер для людей с ограниченными"]],
+    ["/uploads/15/153075b6b990e95c9768b08ce3ac08d02dddd3baae281929ff1d31c4621c2aa3/4920-960.jpg", "Aile Odası", "Family Room", {"tr": "aile-odasi", "en": "family-room", "de": "familienzimmer", "ru": "semeynyy-nomer"}, ["Familienzimmer", "Семейный номер"]],
+    ["/uploads/16/16ec568b5b896cb488f86f198847cfa4088ba3db1fa8dcd23f7468083697d593/5049-960.jpg", "Suit Oda", "Suite Room", {"tr": "black-suit-oda", "en": "black-suite", "de": "black-suite", "ru": "lyuks-black"}, ["Suite Zimmer", "Сьют Room"]],
+    ["/uploads/53/5315b53604b133eb4aa6eb5b6c61a72c413600157494eeb59ff51a83b68148b8/5075-960.jpg", "Lagoon Oda", "Lagoon Room", {"tr": "deluxe-aile-odasi", "en": "deluxe-family-room", "de": "deluxe-familienzimmer", "ru": "semeynyy-nomer-delyuks"}, ["Lagoon Zimmer", "Lagoon номер"]],
+    ["/uploads/ea/eafb39c1b04f6b72ff59bee700a7dbcfb7204564c51df60fc84608b84ecb4e57/5057-960.jpg", "Dubleks Large Oda", "Large Dublex Room", {"tr": "presidential-suit", "en": "presidential-suite", "de": "praesidentensuite", "ru": "prezidentskiy-lyuks"}, ["Grobes Duplex Zimmer", "Просторный дуплекс"]],
+  ],
+  "botanik-hotel-resort": [
+    ["9886fa50-4447-4618-99c0-fc5a6f585ceb", "Standart Oda", "Standard Room", {"tr": "standart-oda", "en": "standard-room", "de": "standardzimmer", "ru": "standartnyy-nomer"}, ["Standard Zimmer", "Стандартный номер"]],
+    ["3a8973ae-8a3d-4347-bda9-b24497d7633c", "Aile Odası", "Family Room", {"tr": "aile-odasi", "en": "family-room", "de": "familienzimmer", "ru": "semeynyy-nomer"}, ["Familienzimmer", "Семейный номер"]],
+    ["/uploads/33/33319e5468dbab578334e023014c698c9ba58e957645718269ded3b760626fd2/4777-960.jpg", "Standart Engelli Odası", "Standard Handicapped Room", {"tr": "standart-engelli-odasi", "en": "standard-accessible-room", "de": "barrierefreies-standardzimmer", "ru": "standartnyy-nomer-dlya-gostey-s-ogranichennymi-vozmozhnostyami"}, ["Behindertengerechtes Zimmer", "Номер для людей с ограниченными"]],
+  ],
+  "botanik-platinum": [
+    ["11d3f51a-dce3-443d-a982-7bf194a49f6f", "Standart Kara Manzaralı Oda", "Standard Land View", {"tr": "standart-kara-manzarali-oda", "en": "standard-land-view-room", "de": "standardzimmer-mit-landblick", "ru": "standartnyy-nomer-s-vidom-na-sushu"}, ["Standard Landblick Zimmer", "Стандартный номер с видом на окрестности"]],
+    ["928b116a-215d-40c8-934f-366eafd93f21", "Standart Yandan Deniz Manzaralı Oda", "", {"tr": "standart-deniz-manzarali-oda", "en": "standard-sea-view-room", "de": "standardzimmer-mit-meerblick", "ru": "standartnyy-nomer-s-vidom-na-more"}, []],
+    ["a94e560e-7121-473a-930c-6dee20f9207d", "Standart Direkt Deniz Manzaralı Oda", "", {"tr": "standart-deniz-manzarali-oda", "en": "standard-sea-view-room", "de": "standardzimmer-mit-meerblick", "ru": "standartnyy-nomer-s-vidom-na-more"}, []],
+    ["cca847db-57a5-4910-ad77-424fdc889a5b", "Aile Odası", "Family Room", {"tr": "aile-odasi", "en": "family-room", "de": "familienzimmer", "ru": "semeynyy-nomer"}, ["Familienzimmer", "Семейный номер"]],
+    ["/uploads/47/474de9b9ad36249744a770ba9192919c7a57cd8c562723643602da75f8eb1822/4752-960.jpg", "Standart Deniz Manzaralı Oda", "Standard Sea View Room", {"tr": "standart-deniz-manzarali-oda", "en": "standard-sea-view-room", "de": "standardzimmer-mit-meerblick", "ru": "standartnyy-nomer-s-vidom-na-more"}, ["Standard Meerblick Zimmer", "Стандартный номер с прямым видом на море"]],
+    ["/uploads/fa/fa629c872b5c16008ed0b075c26e9ee9b02416e9c0b14e2189fccfa4494a026f/4765-960.jpg", "Standart Engelli Odası", "Standard Handicapped Room", {"tr": "standart-engelli-odasi", "en": "standard-accessible-room", "de": "barrierefreies-standardzimmer", "ru": "standartnyy-nomer-dlya-gostey-s-ogranichennymi-vozmozhnostyami"}, ["Behindertengerechtes Zimmer", "Номер для людей с ограниченными"]],
+  ],
+};
+
+// --- 2027 Early Booking campaign: discount per market, by booking date (stays: whole 2027 season) ---
+// Markets from "Ülke Pazar.xlsx". Countries not listed (other markets) see the campaign without a rate.
+const EB_MARKETS = {
+  europe: "DE AT BE FR NL LU LI CH MC US IT ES PL CZ SK HU RO MD AL BA BG HR ME XK MK RS SI GR MT EE LV LT SE NO DK FI IS GL FO",
+  uk: "GB IE",
+  cis: "AZ AM GE KZ KG BY UZ TJ TM RU UA MN",
+  domestic: "TR CY",
+  me: "AF BH AE IR IQ QA KW LB EG OM PK SA SY JO YE LY IL PS",
+};
+const EB_STD = [["2026-11-30", 35], ["2026-12-31", 30], ["2027-01-31", 25]];
+const EB_TIERS = { europe: EB_STD, uk: EB_STD, me: EB_STD, cis: [["2026-11-30", 38], ["2026-12-31", 33], ["2027-01-31", 28]], domestic: [["2026-11-30", 41]] };
+const EB_LAST_DAY = "2027-01-31";
+const EB_SHOW_RATES = false;   // true brings the per-market percentages back
+const ebDeadline = (day) => new Date(`${day}T23:59:59+03:00`);   // end of the day, Turkey time
+function ebState(country) {
+  const market = Object.keys(EB_MARKETS).find((m) => EB_MARKETS[m].split(" ").includes(country)) || "other";
+  const now = Date.now();
+  if (ebDeadline(EB_LAST_DAY) < now) return null;
+  // Rates are no longer shown (EB_SHOW_RATES): every market sees the generic "Early Booking deals" card.
+  const tiers = EB_SHOW_RATES ? (EB_TIERS[market] || []).filter(([d]) => ebDeadline(d) >= now) : [];
+  return { market, tiers };
+}
+
+const I18N = {
+  tr: {
+    pickRoom: "Bu odayı seç", roomDetails: "Odayı incele",
+    newChat: "Yeni sohbet", recent: "Sohbetler", welcomeTitle: "Size nasıl yardımcı olabilirim?",
+    welcomeSub: "Ben Flipper, Delphin Hotels misafir asistanınız. Konaklamanızla ilgili her şeyi sorabilirsiniz.",
+    tagline: "Delphin Hotels misafir asistanı", menu: "Menü",
+    placeholder: "Mesajınızı yazın…", hint: "Enter ile gönderin · Shift+Enter yeni satır",
+    online: "Bağlı", offline: "Bağlantı yok", untitled: "Yeni sohbet", ended: "Sohbet sonlandırıldı.",
+    handoff: "Sizi bir ekip arkadaşımıza aktarıyoruz, kısa süre içinde yanıt verilecek.", resumed: "Asistan tekrar devrede.",
+    error: "Mesaj gönderilemedi: ", del: "Sil", sound: "Yunus sesi", send: "Gönder",
+    rateLimited: "Çok hızlı mesaj gönderiyorsunuz. Lütfen {s} saniye sonra tekrar deneyin.",
+    rateLimitedDay: "Bugünlük mesaj sınırına ulaştınız. Lütfen daha sonra tekrar deneyin.",
+    tooLong: "Mesaj çok uzun (en fazla {n} karakter).",
+    privacyShort: "Mesajlarınız size yanıt verebilmek için işlenir.", privacyLink: "Aydınlatma metni",
+    privacyTitle: "Kişisel verilerin işlenmesi", privacyMore: "Gizlilik politikası", close: "Kapat",
+    privacy: [
+      "Bu sohbet asistanı Delphin Hotels tarafından sunulur. Yazdıklarınız; sorularınızı yanıtlamak ve talep ettiğiniz rezervasyon işlemlerini yürütmek amacıyla işlenir.",
+      "Mesajlar, yapay zekâ hizmet sağlayıcımızın sunucularında işlenir; bu sunucular yurt dışında bulunabilir.",
+      "Sohbet geçmişi ayrıca bu tarayıcıda saklanır; sol menüden silebilirsiniz.",
+      "Yazdığınız sorular, e-posta ve telefon/rezervasyon numaraları maskelenerek en sık sorulan konuları belirlemek için 90 gün saklanır.",
+      "Hizmeti geliştirmek için sohbet adımları (ör. tarih seçildi, fiyat gösterildi) ve IP adresinizden belirlenen ülke/şehir, çerez kullanılmadan istatistik olarak kaydedilir; IP adresiniz saklanmaz.",
+      "👍/👎 ile değerlendirdiğiniz cevaplar, ilgili sorunuzla birlikte hizmeti geliştirmek amacıyla Delphin Hotels sunucusunda saklanır.",
+      "Lütfen kart bilgisi veya şifre gibi hassas bilgileri sohbete yazmayın.",
+      "Analiz ve pazarlama çerezleri (Google Tag Manager üzerinden) yalnızca onay verirseniz kullanılır; tercihinizi \"Çerez ayarları\"ndan değiştirebilirsiniz.",
+      "KVKK ve GDPR kapsamındaki haklarınızı kullanmak için Delphin Hotels ile iletişime geçebilirsiniz.",
+    ],
+    pickDates: "📅 Tarihleri seç", checkIn: "Giriş", checkOut: "Çıkış", pickGuests: "👨‍👩‍👧 Kişi sayısı", adults: "Yetişkin", children: "Çocuk",
+    datesMsg: (a, b) => `Giriş: ${a}, Çıkış: ${b}`, guestsMsg: (a, c) => `${a} yetişkin` + (c ? `, ${c} çocuk` : ""), openLink: "Bağlantıyı aç",
+    cookieTitle: "Çerez tercihleriniz", cookieLink: "Çerez ayarları",
+    cookieText: "Sohbetin çalışması için zorunlu kayıtları kullanırız. İzin verirseniz siteyi geliştirmek için analiz, size uygun teklifler göstermek için pazarlama çerezleri de kullanırız. Tercihinizi istediğiniz zaman değiştirebilirsiniz.",
+    cookieAccept: "Tümünü kabul et", cookieReject: "Reddet", cookieSettings: "Tercihleri yönet", cookieSave: "Seçimi kaydet",
+    cookieNecessary: "Zorunlu", cookieNecessaryDesc: "Sohbet geçmişi, dil ve ses tercihi. Her zaman açık.",
+    cookieAnalytics: "Analiz", cookieAnalyticsDesc: "Sohbetin nasıl kullanıldığını anonim olarak ölçer (ör. Google Analytics). Mesaj içerikleri gönderilmez.",
+    cookieMarketing: "Pazarlama", cookieMarketingDesc: "Reklam ölçümü ve kişiselleştirilmiş teklifler (ör. Google Ads, Meta).",
+    askPrice: (h) => `${h} için fiyat almak istiyorum.`, askPriceBtn: "Fiyat sor", details: "İncele",
+    fbUp: "Faydalı", fbDown: "Faydalı değil", fbThanks: "Teşekkürler!", fbWhy: "Ne eksikti?",
+    fbReasons: [["wrong_info", "Yanlış bilgi"], ["incomplete", "Eksik cevap"], ["misunderstood", "Soruyu anlamadı"], ["other", "Diğer"]],
+    offerTotal: "Toplam", offerNight: "gece başı", offerNights: (n) => `${n} gece`, offerDeposit: "Ön ödeme", offerBook: "Rezervasyon yap", offerChoose: "Bu seçeneği seç",
+    offerPick: (room, rate) => `${[room, rate].filter(Boolean).join(" – ")} seçeneğini seçiyorum.`,
+    help: "Temsilciyle görüş", helpTitle: "Bir temsilciyle görüşmek ister misiniz?", helpText: "Ekibimiz size WhatsApp'tan yazabilir ya da sizi arayabilir.",
+    helpWa: "WhatsApp'tan devam et", helpCall: "Sizi arayalım", helpPhone: "Çağrı merkezi", waText: "Merhaba, web sitesindeki Flipper sohbetinden yazıyorum.",
+    today: "Bugün", yesterday: "Dün", week: "Son 7 gün", older: "Daha eski", typingText: "Flipper yazıyor…", typingSlow: ["Bilgileri kontrol ediyorum…", "Fiyat ve müsaitliğe bakıyorum, birkaç saniye daha…"], toBottom: "En alta in",
+  },
+  en: {
+    pickRoom: "Choose this room", roomDetails: "Room details",
+    newChat: "New chat", recent: "Chats", welcomeTitle: "How can I help you today?",
+    welcomeSub: "I'm Flipper, your Delphin Hotels guest assistant. Ask me anything about your stay.",
+    tagline: "Delphin Hotels guest assistant", menu: "Menu",
+    placeholder: "Message Flipper…", hint: "Enter to send · Shift+Enter for a new line",
+    online: "Connected", offline: "Offline", untitled: "New chat", ended: "Conversation ended.",
+    handoff: "Transferring you to a team member, you'll get a reply shortly.", resumed: "The assistant is back.",
+    error: "Message could not be sent: ", del: "Delete", sound: "Dolphin sound", send: "Send",
+    rateLimited: "You're sending messages too quickly. Please try again in {s} seconds.",
+    rateLimitedDay: "You've reached today's message limit. Please try again later.",
+    tooLong: "Message too long (max {n} characters).",
+    privacyShort: "Your messages are processed to answer you.", privacyLink: "Privacy notice",
+    privacyTitle: "How we process your data", privacyMore: "Privacy policy", close: "Close",
+    privacy: [
+      "This chat assistant is provided by Delphin Hotels. What you write is processed to answer your questions and to handle the reservation requests you make.",
+      "Messages are processed on the servers of our AI service provider, which may be located outside your country.",
+      "Your chat history is also stored in this browser; you can delete it from the side menu.",
+      "Your questions are kept for 90 days, with e-mail addresses and phone/booking numbers masked, to find the most frequently asked topics.",
+      "To improve the service, chat steps (e.g. dates chosen, price shown) and the country/city derived from your IP address are recorded as statistics without cookies; your IP address is not stored.",
+      "Answers you rate with 👍/👎 are stored together with your question on Delphin Hotels' server to improve the service.",
+      "Please do not share sensitive information such as card details or passwords in the chat.",
+      "Analytics and marketing cookies (via Google Tag Manager) are only used with your consent; you can change this under \"Cookie settings\".",
+      "To exercise your rights under GDPR / KVKK, please contact Delphin Hotels.",
+    ],
+    pickDates: "📅 Choose dates", checkIn: "Check-in", checkOut: "Check-out", pickGuests: "👨‍👩‍👧 Guests", adults: "Adults", children: "Children",
+    datesMsg: (a, b) => `Check-in: ${a}, check-out: ${b}`, guestsMsg: (a, c) => `${a} adult${a > 1 ? "s" : ""}` + (c ? `, ${c} child${c > 1 ? "ren" : ""}` : ""), openLink: "Open link",
+    cookieTitle: "Your cookie choices", cookieLink: "Cookie settings",
+    cookieText: "We use strictly necessary storage to run the chat. With your consent we also use analytics cookies to improve the site and marketing cookies to show you relevant offers. You can change your choice at any time.",
+    cookieAccept: "Accept all", cookieReject: "Reject", cookieSettings: "Manage preferences", cookieSave: "Save choice",
+    cookieNecessary: "Necessary", cookieNecessaryDesc: "Chat history, language and sound preference. Always on.",
+    cookieAnalytics: "Analytics", cookieAnalyticsDesc: "Measures anonymously how the chat is used (e.g. Google Analytics). Message contents are never sent.",
+    cookieMarketing: "Marketing", cookieMarketingDesc: "Ad measurement and personalised offers (e.g. Google Ads, Meta).",
+    askPrice: (h) => `I'd like a price for ${h}.`, askPriceBtn: "Get price", details: "Details",
+    fbUp: "Helpful", fbDown: "Not helpful", fbThanks: "Thank you!", fbWhy: "What was wrong?",
+    fbReasons: [["wrong_info", "Wrong information"], ["incomplete", "Incomplete"], ["misunderstood", "Misunderstood me"], ["other", "Other"]],
+    offerTotal: "Total", offerNight: "per night", offerNights: (n) => `${n} night${n == 1 ? "" : "s"}`, offerDeposit: "Prepayment", offerBook: "Book now", offerChoose: "Choose this option",
+    offerPick: (room, rate) => `I'll take ${[room, rate].filter(Boolean).join(" – ")}.`,
+    help: "Talk to a person", helpTitle: "Would you like to talk to our team?", helpText: "Our team can continue on WhatsApp or call you back.",
+    helpWa: "Continue on WhatsApp", helpCall: "Call me back", helpPhone: "Call centre", waText: "Hello, I'm writing from the Flipper chat on your website.",
+    today: "Today", yesterday: "Yesterday", week: "Last 7 days", older: "Older", typingText: "Flipper is typing…", typingSlow: ["Checking the details…", "Looking up prices and availability, a few more seconds…"], toBottom: "Jump to latest",
+  },
+  de: {
+    pickRoom: "Dieses Zimmer wählen", roomDetails: "Zimmerdetails",
+    newChat: "Neuer Chat", recent: "Chats", welcomeTitle: "Wie kann ich Ihnen helfen?",
+    welcomeSub: "Ich bin Flipper, Ihr Gästeassistent von Delphin Hotels. Fragen Sie mich alles rund um Ihren Aufenthalt.",
+    tagline: "Gästeassistent von Delphin Hotels", menu: "Menü",
+    placeholder: "Nachricht an Flipper…", hint: "Enter zum Senden · Umschalt+Enter für neue Zeile",
+    online: "Verbunden", offline: "Offline", untitled: "Neuer Chat", ended: "Gespräch beendet.",
+    handoff: "Wir verbinden Sie mit einem Teammitglied, Sie erhalten in Kürze eine Antwort.", resumed: "Der Assistent ist wieder da.",
+    error: "Nachricht konnte nicht gesendet werden: ", del: "Löschen", sound: "Delfinlaut", send: "Senden",
+    rateLimited: "Sie senden zu schnell. Bitte versuchen Sie es in {s} Sekunden erneut.",
+    rateLimitedDay: "Sie haben das heutige Nachrichtenlimit erreicht. Bitte versuchen Sie es später erneut.",
+    tooLong: "Nachricht zu lang (max. {n} Zeichen).",
+    privacyShort: "Ihre Nachrichten werden verarbeitet, um Ihnen zu antworten.", privacyLink: "Datenschutzhinweis",
+    privacyTitle: "Verarbeitung Ihrer Daten", privacyMore: "Datenschutzerklärung", close: "Schließen",
+    privacy: [
+      "Dieser Chat-Assistent wird von Delphin Hotels bereitgestellt. Ihre Eingaben werden verarbeitet, um Ihre Fragen zu beantworten und Ihre Reservierungsanfragen zu bearbeiten.",
+      "Nachrichten werden auf Servern unseres KI-Dienstleisters verarbeitet, die sich außerhalb Ihres Landes befinden können.",
+      "Ihr Chatverlauf wird zusätzlich in diesem Browser gespeichert; Sie können ihn im Seitenmenü löschen.",
+      "Ihre Fragen werden mit maskierten E-Mail-Adressen und Telefon-/Buchungsnummern 90 Tage gespeichert, um die häufigsten Themen zu ermitteln.",
+      "Zur Verbesserung des Service werden Chat-Schritte (z. B. Daten gewählt, Preis angezeigt) und das aus Ihrer IP-Adresse ermittelte Land/die Stadt ohne Cookies statistisch erfasst; Ihre IP-Adresse wird nicht gespeichert.",
+      "Mit 👍/👎 bewertete Antworten werden zusammen mit Ihrer Frage auf dem Server von Delphin Hotels gespeichert, um den Service zu verbessern.",
+      "Bitte teilen Sie keine sensiblen Daten wie Kartendaten oder Passwörter im Chat.",
+      "Analyse- und Marketing-Cookies (über Google Tag Manager) werden nur mit Ihrer Einwilligung verwendet; Sie können dies unter \"Cookie-Einstellungen\" ändern.",
+      "Zur Wahrnehmung Ihrer Rechte nach DSGVO wenden Sie sich bitte an Delphin Hotels.",
+    ],
+    pickDates: "📅 Daten wählen", checkIn: "Anreise", checkOut: "Abreise", pickGuests: "👨‍👩‍👧 Personen", adults: "Erwachsene", children: "Kinder",
+    datesMsg: (a, b) => `Anreise: ${a}, Abreise: ${b}`, guestsMsg: (a, c) => `${a} Erwachsene` + (c ? `, ${c} Kind${c > 1 ? "er" : ""}` : ""), openLink: "Link öffnen",
+    cookieTitle: "Ihre Cookie-Einstellungen", cookieLink: "Cookie-Einstellungen",
+    cookieText: "Für den Chat nutzen wir technisch notwendige Speicherung. Mit Ihrer Einwilligung verwenden wir außerdem Analyse-Cookies zur Verbesserung der Website und Marketing-Cookies für passende Angebote. Sie können Ihre Wahl jederzeit ändern.",
+    cookieAccept: "Alle akzeptieren", cookieReject: "Ablehnen", cookieSettings: "Einstellungen", cookieSave: "Auswahl speichern",
+    cookieNecessary: "Notwendig", cookieNecessaryDesc: "Chatverlauf, Sprache und Ton-Einstellung. Immer aktiv.",
+    cookieAnalytics: "Analyse", cookieAnalyticsDesc: "Misst anonym, wie der Chat genutzt wird (z. B. Google Analytics). Nachrichteninhalte werden nie übertragen.",
+    cookieMarketing: "Marketing", cookieMarketingDesc: "Werbemessung und personalisierte Angebote (z. B. Google Ads, Meta).",
+    askPrice: (h) => `Ich möchte einen Preis für ${h}.`, askPriceBtn: "Preis anfragen", details: "Details",
+    fbUp: "Hilfreich", fbDown: "Nicht hilfreich", fbThanks: "Danke!", fbWhy: "Was hat gefehlt?",
+    fbReasons: [["wrong_info", "Falsche Info"], ["incomplete", "Unvollständig"], ["misunderstood", "Nicht verstanden"], ["other", "Sonstiges"]],
+    offerTotal: "Gesamt", offerNight: "pro Nacht", offerNights: (n) => `${n} Nacht${n == 1 ? "" : "e"}`, offerDeposit: "Anzahlung", offerBook: "Jetzt buchen", offerChoose: "Diese Option wählen",
+    offerPick: (room, rate) => `Ich nehme ${[room, rate].filter(Boolean).join(" – ")}.`,
+    help: "Mit Mitarbeiter sprechen", helpTitle: "Möchten Sie mit unserem Team sprechen?", helpText: "Unser Team kann per WhatsApp weiterhelfen oder Sie zurückrufen.",
+    helpWa: "Weiter per WhatsApp", helpCall: "Rückruf anfordern", helpPhone: "Callcenter", waText: "Hallo, ich schreibe aus dem Flipper-Chat auf Ihrer Website.",
+    today: "Heute", yesterday: "Gestern", week: "Letzte 7 Tage", older: "Älter", typingText: "Flipper schreibt…", typingSlow: ["Ich prüfe die Details…", "Ich prüfe Preise und Verfügbarkeit, noch einen Moment…"], toBottom: "Zum Ende",
+  },
+  ru: {
+    pickRoom: "Выбрать этот номер", roomDetails: "О номере",
+    newChat: "Новый чат", recent: "Чаты", welcomeTitle: "Чем я могу помочь?",
+    welcomeSub: "Я Флиппер, ассистент гостей Delphin Hotels. Спрашивайте всё о вашем отдыхе.",
+    tagline: "Ассистент гостей Delphin Hotels", menu: "Меню",
+    placeholder: "Напишите Флипперу…", hint: "Enter — отправить · Shift+Enter — новая строка",
+    online: "В сети", offline: "Нет связи", untitled: "Новый чат", ended: "Чат завершён.",
+    handoff: "Переводим вас на сотрудника, скоро вам ответят.", resumed: "Ассистент снова на связи.",
+    error: "Не удалось отправить сообщение: ", del: "Удалить", sound: "Звук дельфина", send: "Отправить",
+    rateLimited: "Вы отправляете сообщения слишком быстро. Попробуйте через {s} с.",
+    rateLimitedDay: "Достигнут дневной лимит сообщений. Попробуйте позже.",
+    tooLong: "Сообщение слишком длинное (макс. {n} символов).",
+    privacyShort: "Ваши сообщения обрабатываются, чтобы ответить вам.", privacyLink: "Уведомление о конфиденциальности",
+    privacyTitle: "Обработка ваших данных", privacyMore: "Политика конфиденциальности", close: "Закрыть",
+    privacy: [
+      "Этот чат-ассистент предоставляется Delphin Hotels. Ваши сообщения обрабатываются, чтобы отвечать на вопросы и выполнять ваши запросы на бронирование.",
+      "Сообщения обрабатываются на серверах нашего поставщика услуг ИИ, которые могут находиться за пределами вашей страны.",
+      "История чата также хранится в этом браузере; её можно удалить в боковом меню.",
+      "Ваши вопросы хранятся 90 дней (адреса e-mail и номера телефонов/бронирований скрываются), чтобы определить самые частые темы.",
+      "Для улучшения сервиса этапы чата (например, выбор дат, показ цены) и страна/город, определённые по IP-адресу, записываются как статистика без cookie; сам IP-адрес не сохраняется.",
+      "Ответы, оценённые 👍/👎, сохраняются вместе с вашим вопросом на сервере Delphin Hotels для улучшения сервиса.",
+      "Пожалуйста, не сообщайте в чате конфиденциальные данные, например данные карты или пароли.",
+      "Аналитические и маркетинговые cookie (через Google Tag Manager) используются только с вашего согласия; изменить выбор можно в «Настройках cookie».",
+      "Чтобы воспользоваться своими правами по GDPR / KVKK, свяжитесь с Delphin Hotels.",
+    ],
+    pickDates: "📅 Выбрать даты", checkIn: "Заезд", checkOut: "Выезд", pickGuests: "👨‍👩‍👧 Гости", adults: "Взрослые", children: "Дети",
+    datesMsg: (a, b) => `Заезд: ${a}, выезд: ${b}`, guestsMsg: (a, c) => `Взрослых: ${a}` + (c ? `, детей: ${c}` : ""), openLink: "Открыть ссылку",
+    cookieTitle: "Настройки cookie", cookieLink: "Настройки cookie",
+    cookieText: "Для работы чата мы используем строго необходимое хранилище. С вашего согласия мы также используем аналитические cookie для улучшения сайта и маркетинговые cookie для подходящих предложений. Выбор можно изменить в любое время.",
+    cookieAccept: "Принять все", cookieReject: "Отклонить", cookieSettings: "Настроить", cookieSave: "Сохранить выбор",
+    cookieNecessary: "Необходимые", cookieNecessaryDesc: "История чата, язык и настройка звука. Всегда включены.",
+    cookieAnalytics: "Аналитика", cookieAnalyticsDesc: "Анонимно измеряет, как используется чат (например, Google Analytics). Тексты сообщений не передаются.",
+    cookieMarketing: "Маркетинг", cookieMarketingDesc: "Измерение рекламы и персональные предложения (например, Google Ads, Meta).",
+    askPrice: (h) => `Хочу узнать цену в ${h}.`, askPriceBtn: "Узнать цену", details: "Подробнее",
+    fbUp: "Полезно", fbDown: "Бесполезно", fbThanks: "Спасибо!", fbWhy: "Что было не так?",
+    fbReasons: [["wrong_info", "Неверная информация"], ["incomplete", "Неполный ответ"], ["misunderstood", "Не понял вопрос"], ["other", "Другое"]],
+    offerTotal: "Итого", offerNight: "за ночь", offerNights: (n) => `ночей: ${n}`, offerDeposit: "Предоплата", offerBook: "Забронировать", offerChoose: "Выбрать этот вариант",
+    offerPick: (room, rate) => `Выбираю: ${[room, rate].filter(Boolean).join(" – ")}.`,
+    help: "Связаться с сотрудником", helpTitle: "Хотите поговорить с нашей командой?", helpText: "Наши сотрудники могут продолжить в WhatsApp или перезвонить вам.",
+    helpWa: "Продолжить в WhatsApp", helpCall: "Перезвоните мне", helpPhone: "Колл-центр", waText: "Здравствуйте, пишу из чата Flipper на вашем сайте.",
+    today: "Сегодня", yesterday: "Вчера", week: "Последние 7 дней", older: "Ранее", typingText: "Флиппер печатает…", typingSlow: ["Проверяю детали…", "Смотрю цены и наличие мест, ещё несколько секунд…"], toBottom: "К последнему",
+  },
+  pl: {
+    pickRoom: "Wybierz ten pokój", roomDetails: "Szczegóły pokoju",
+    newChat: "Nowy czat", recent: "Czaty", welcomeTitle: "W czym mogę pomóc?",
+    welcomeSub: "Jestem Flipper, asystent gości Delphin Hotels. Zapytaj mnie o wszystko, co dotyczy Twojego pobytu.",
+    tagline: "Asystent gości Delphin Hotels", menu: "Menu",
+    placeholder: "Napisz do Flippera…", hint: "Enter, aby wysłać · Shift+Enter, nowa linia",
+    online: "Połączono", offline: "Brak połączenia", untitled: "Nowy czat", ended: "Rozmowa zakończona.",
+    handoff: "Przekazujemy Cię do członka zespołu, wkrótce otrzymasz odpowiedź.", resumed: "Asystent wrócił.",
+    error: "Nie udało się wysłać wiadomości: ", del: "Usuń", sound: "Dźwięk delfina", send: "Wyślij",
+    rateLimited: "Wysyłasz wiadomości zbyt szybko. Spróbuj ponownie za {s} s.",
+    rateLimitedDay: "Osiągnięto dzienny limit wiadomości. Spróbuj ponownie później.",
+    tooLong: "Wiadomość jest za długa (maks. {n} znaków).",
+    privacyShort: "Twoje wiadomości są przetwarzane, aby Ci odpowiedzieć.", privacyLink: "Informacja o prywatności",
+    privacyTitle: "Przetwarzanie Twoich danych", privacyMore: "Polityka prywatności", close: "Zamknij",
+    privacy: [
+      "Ten asystent czatu jest udostępniany przez Delphin Hotels. Twoje wiadomości są przetwarzane, aby odpowiadać na pytania i realizować Twoje prośby o rezerwację.",
+      "Wiadomości są przetwarzane na serwerach naszego dostawcy usług AI, które mogą znajdować się poza Twoim krajem.",
+      "Historia czatu jest także przechowywana w tej przeglądarce; możesz ją usunąć w menu bocznym.",
+      "Twoje pytania są przechowywane przez 90 dni (z ukrytymi adresami e-mail i numerami telefonów/rezerwacji), aby ustalić najczęstsze tematy.",
+      "Aby ulepszać usługę, etapy czatu (np. wybór dat, pokazanie ceny) oraz kraj/miasto ustalone na podstawie adresu IP są zapisywane jako statystyki bez plików cookie; sam adres IP nie jest przechowywany.",
+      "Odpowiedzi ocenione 👍/👎 są zapisywane wraz z Twoim pytaniem na serwerze Delphin Hotels w celu ulepszania usługi.",
+      "Nie podawaj w czacie danych wrażliwych, takich jak dane karty czy hasła.",
+      "Analityczne i marketingowe pliki cookie (przez Google Tag Manager) są używane tylko za Twoją zgodą; możesz to zmienić w \"Ustawieniach cookie\".",
+      "Aby skorzystać z praw wynikających z RODO, skontaktuj się z Delphin Hotels.",
+    ],
+    pickDates: "📅 Wybierz daty", checkIn: "Przyjazd", checkOut: "Wyjazd", pickGuests: "👨‍👩‍👧 Liczba osób", adults: "Dorośli", children: "Dzieci",
+    datesMsg: (a, b) => `Przyjazd: ${a}, wyjazd: ${b}`, guestsMsg: (a, c) => `Dorośli: ${a}` + (c ? `, dzieci: ${c}` : ""), openLink: "Otwórz link",
+    cookieTitle: "Twoje ustawienia cookie", cookieLink: "Ustawienia cookie",
+    cookieText: "Do działania czatu używamy niezbędnego przechowywania danych. Za Twoją zgodą używamy też analitycznych plików cookie do ulepszania strony i marketingowych do dopasowanych ofert. Wybór możesz zmienić w każdej chwili.",
+    cookieAccept: "Akceptuj wszystkie", cookieReject: "Odrzuć", cookieSettings: "Zarządzaj", cookieSave: "Zapisz wybór",
+    cookieNecessary: "Niezbędne", cookieNecessaryDesc: "Historia czatu, język i ustawienie dźwięku. Zawsze włączone.",
+    cookieAnalytics: "Analityczne", cookieAnalyticsDesc: "Anonimowo mierzą, jak używany jest czat (np. Google Analytics). Treść wiadomości nie jest przesyłana.",
+    cookieMarketing: "Marketingowe", cookieMarketingDesc: "Pomiar reklam i spersonalizowane oferty (np. Google Ads, Meta).",
+    askPrice: (h) => `Poproszę o cenę w ${h}.`, askPriceBtn: "Zapytaj o cenę", details: "Szczegóły",
+    fbUp: "Pomocne", fbDown: "Niepomocne", fbThanks: "Dziękujemy!", fbWhy: "Co było nie tak?",
+    fbReasons: [["wrong_info", "Błędna informacja"], ["incomplete", "Niepełna odpowiedź"], ["misunderstood", "Nie zrozumiał"], ["other", "Inne"]],
+    offerTotal: "Razem", offerNight: "za noc", offerNights: (n) => `noce: ${n}`, offerDeposit: "Przedpłata", offerBook: "Zarezerwuj", offerChoose: "Wybierz tę opcję",
+    offerPick: (room, rate) => `Wybieram: ${[room, rate].filter(Boolean).join(" – ")}.`,
+    help: "Porozmawiaj z konsultantem", helpTitle: "Chcesz porozmawiać z naszym zespołem?", helpText: "Nasz zespół może kontynuować na WhatsApp lub oddzwonić.",
+    helpWa: "Kontynuuj na WhatsApp", helpCall: "Oddzwońcie do mnie", helpPhone: "Infolinia", waText: "Dzień dobry, piszę z czatu Flipper na Waszej stronie.",
+    today: "Dzisiaj", yesterday: "Wczoraj", week: "Ostatnie 7 dni", older: "Starsze", typingText: "Flipper pisze…", typingSlow: ["Sprawdzam szczegóły…", "Sprawdzam ceny i dostępność, jeszcze chwila…"], toBottom: "Do najnowszych",
+  },
+  ro: {
+    pickRoom: "Aleg această cameră", roomDetails: "Detalii cameră",
+    newChat: "Conversație nouă", recent: "Conversații", welcomeTitle: "Cu ce vă pot ajuta astăzi?",
+    welcomeSub: "Sunt Flipper, asistentul pentru oaspeți Delphin Hotels. Întrebați-mă orice despre sejurul dumneavoastră.",
+    tagline: "Asistentul oaspeților Delphin Hotels", menu: "Meniu",
+    placeholder: "Scrieți-i lui Flipper…", hint: "Enter pentru trimitere · Shift+Enter pentru rând nou",
+    online: "Conectat", offline: "Fără conexiune", untitled: "Conversație nouă", ended: "Conversația s-a încheiat.",
+    handoff: "Vă transferăm către un coleg din echipă, veți primi un răspuns în curând.", resumed: "Asistentul a revenit.",
+    error: "Mesajul nu a putut fi trimis: ", del: "Șterge", sound: "Sunet de delfin", send: "Trimite",
+    rateLimited: "Trimiteți mesaje prea repede. Vă rugăm să încercați din nou peste {s} secunde.",
+    rateLimitedDay: "Ați atins limita de mesaje pentru astăzi. Vă rugăm să încercați mai târziu.",
+    tooLong: "Mesaj prea lung (maximum {n} caractere).",
+    privacyShort: "Mesajele dumneavoastră sunt procesate pentru a vă răspunde.", privacyLink: "Notă de confidențialitate",
+    privacyTitle: "Cum vă prelucrăm datele", privacyMore: "Politica de confidențialitate", close: "Închide",
+    privacy: [
+      "Acest asistent de chat este oferit de Delphin Hotels. Ceea ce scrieți este procesat pentru a răspunde întrebărilor și pentru a gestiona cererile de rezervare pe care le faceți.",
+      "Mesajele sunt procesate pe serverele furnizorului nostru de servicii AI, care se pot afla în afara țării dumneavoastră.",
+      "Istoricul conversațiilor este păstrat și în acest browser; îl puteți șterge din meniul lateral.",
+      "Întrebările dumneavoastră sunt păstrate 90 de zile, cu adresele de e-mail și numerele de telefon/rezervare mascate, pentru a afla subiectele cele mai frecvente.",
+      "Pentru îmbunătățirea serviciului, pașii conversației (de ex. datele alese, prețul afișat) și țara/orașul deduse din adresa IP sunt înregistrate statistic fără cookie-uri; adresa IP nu este stocată.",
+      "Răspunsurile evaluate cu 👍/👎 sunt stocate împreună cu întrebarea pe serverul Delphin Hotels pentru îmbunătățirea serviciului.",
+      "Vă rugăm să nu împărtășiți în chat informații sensibile, cum ar fi datele cardului sau parole.",
+      "Cookie-urile de analiză și marketing (prin Google Tag Manager) sunt folosite doar cu consimțământul dumneavoastră; îl puteți modifica din „Setări cookie”.",
+      "Pentru exercitarea drepturilor conform GDPR / KVKK, vă rugăm să contactați Delphin Hotels.",
+    ],
+    pickDates: "📅 Alegeți datele", checkIn: "Check-in", checkOut: "Check-out", pickGuests: "👨‍👩‍👧 Oaspeți", adults: "Adulți", children: "Copii",
+    datesMsg: (a, b) => `Check-in: ${a}, check-out: ${b}`, guestsMsg: (a, c) => `${a} ${a > 1 ? "adulți" : "adult"}` + (c ? `, ${c} ${c > 1 ? "copii" : "copil"}` : ""), openLink: "Deschide linkul",
+    cookieTitle: "Opțiunile dumneavoastră privind cookie-urile", cookieLink: "Setări cookie",
+    cookieText: "Folosim stocarea strict necesară pentru funcționarea chatului. Cu acordul dumneavoastră folosim și cookie-uri de analiză pentru a îmbunătăți site-ul și cookie-uri de marketing pentru a vă arăta oferte relevante. Vă puteți schimba alegerea oricând.",
+    cookieAccept: "Accept toate", cookieReject: "Refuz", cookieSettings: "Gestionați preferințele", cookieSave: "Salvează alegerea",
+    cookieNecessary: "Necesare", cookieNecessaryDesc: "Istoricul conversațiilor, limba și preferința de sunet. Mereu active.",
+    cookieAnalytics: "Analiză", cookieAnalyticsDesc: "Măsoară anonim modul de folosire a chatului (de ex. Google Analytics). Conținutul mesajelor nu este trimis niciodată.",
+    cookieMarketing: "Marketing", cookieMarketingDesc: "Măsurarea reclamelor și oferte personalizate (de ex. Google Ads, Meta).",
+    askPrice: (h) => `Aș dori un preț pentru ${h}.`, askPriceBtn: "Cere preț", details: "Detalii",
+    fbUp: "Util", fbDown: "Nu a fost util", fbThanks: "Mulțumim!", fbWhy: "Ce nu a fost în regulă?",
+    fbReasons: [["wrong_info", "Informație greșită"], ["incomplete", "Incomplet"], ["misunderstood", "Nu m-a înțeles"], ["other", "Altceva"]],
+    offerTotal: "Total", offerNight: "pe noapte", offerNights: (n) => `${n} ${n == 1 ? "noapte" : "nopți"}`, offerDeposit: "Plată în avans", offerBook: "Rezervă acum", offerChoose: "Aleg această opțiune",
+    offerPick: (room, rate) => `Aleg ${[room, rate].filter(Boolean).join(" – ")}.`,
+    help: "Vorbiți cu o persoană", helpTitle: "Doriți să vorbiți cu echipa noastră?", helpText: "Echipa noastră poate continua pe WhatsApp sau vă poate suna înapoi.",
+    helpWa: "Continuă pe WhatsApp", helpCall: "Sunați-mă", helpPhone: "Call center", waText: "Bună ziua, vă scriu din chatul Flipper de pe site-ul dumneavoastră.",
+    today: "Astăzi", yesterday: "Ieri", week: "Ultimele 7 zile", older: "Mai vechi", typingText: "Flipper scrie…", typingSlow: ["Verific detaliile…", "Verific prețurile și disponibilitatea, încă puțin…"], toBottom: "Mergi la ultimele",
+  },
+  ar: {
+    pickRoom: "اختر هذه الغرفة", roomDetails: "تفاصيل الغرفة",
+    newChat: "محادثة جديدة", recent: "المحادثات", welcomeTitle: "كيف يمكنني مساعدتك اليوم؟",
+    welcomeSub: "أنا فليبر، مساعد ضيوف فنادق دلفين. اسألني عن أي شيء يخص إقامتك.",
+    tagline: "مساعد ضيوف فنادق دلفين", menu: "القائمة",
+    placeholder: "اكتب رسالتك إلى فليبر…", hint: "Enter للإرسال · Shift+Enter لسطر جديد",
+    online: "متصل", offline: "غير متصل", untitled: "محادثة جديدة", ended: "انتهت المحادثة.",
+    handoff: "نقوم بتحويلك إلى أحد أعضاء فريقنا، وستصلك الإجابة قريبًا.", resumed: "عاد المساعد.",
+    error: "تعذّر إرسال الرسالة: ", del: "حذف", sound: "صوت الدلفين", send: "إرسال",
+    rateLimited: "أنت ترسل الرسائل بسرعة كبيرة. يرجى المحاولة مرة أخرى بعد {s} ثانية.",
+    rateLimitedDay: "لقد وصلت إلى الحد اليومي للرسائل. يرجى المحاولة لاحقًا.",
+    tooLong: "الرسالة طويلة جدًا (الحد الأقصى {n} حرف).",
+    privacyShort: "تتم معالجة رسائلك للرد عليك.", privacyLink: "إشعار الخصوصية",
+    privacyTitle: "كيف نعالج بياناتك", privacyMore: "سياسة الخصوصية", close: "إغلاق",
+    privacy: [
+      "يقدّم فنادق دلفين مساعد المحادثة هذا. تتم معالجة ما تكتبه للإجابة عن أسئلتك والتعامل مع طلبات الحجز التي تقدّمها.",
+      "تتم معالجة الرسائل على خوادم مزوّد خدمة الذكاء الاصطناعي لدينا، وقد تكون خارج بلدك.",
+      "يُحفظ سجل محادثاتك أيضًا في هذا المتصفح، ويمكنك حذفه من القائمة الجانبية.",
+      "تُحفظ أسئلتك لمدة 90 يومًا مع إخفاء عناوين البريد الإلكتروني وأرقام الهاتف والحجز، لمعرفة أكثر المواضيع سؤالًا.",
+      "لتحسين الخدمة، تُسجَّل خطوات المحادثة (مثل التواريخ المختارة والسعر المعروض) والبلد/المدينة المستنتجة من عنوان IP كإحصاءات دون ملفات تعريف الارتباط، ولا يُحفظ عنوان IP.",
+      "تُحفظ الإجابات التي تقيّمها بـ 👍/👎 مع سؤالك على خادم فنادق دلفين لتحسين الخدمة.",
+      "يرجى عدم مشاركة معلومات حساسة مثل بيانات البطاقة أو كلمات المرور في المحادثة.",
+      "لا تُستخدم ملفات تعريف الارتباط التحليلية والتسويقية (عبر Google Tag Manager) إلا بموافقتك، ويمكنك تغيير ذلك من \"إعدادات ملفات تعريف الارتباط\".",
+      "لممارسة حقوقك بموجب GDPR / KVKK، يرجى التواصل مع فنادق دلفين.",
+    ],
+    pickDates: "📅 اختر التواريخ", checkIn: "تاريخ الوصول", checkOut: "تاريخ المغادرة", pickGuests: "👨‍👩‍👧 عدد الضيوف", adults: "بالغون", children: "أطفال",
+    datesMsg: (a, b) => `تاريخ الوصول: ${a}، تاريخ المغادرة: ${b}`, guestsMsg: (a, c) => `${a} بالغ` + (c ? `، ${c} طفل` : ""), openLink: "فتح الرابط",
+    cookieTitle: "خياراتك لملفات تعريف الارتباط", cookieLink: "إعدادات ملفات تعريف الارتباط",
+    cookieText: "نستخدم التخزين الضروري فقط لتشغيل المحادثة. وبموافقتك نستخدم أيضًا ملفات تعريف ارتباط تحليلية لتحسين الموقع وملفات تسويقية لعرض عروض تناسبك. يمكنك تغيير اختيارك في أي وقت.",
+    cookieAccept: "قبول الكل", cookieReject: "رفض", cookieSettings: "إدارة التفضيلات", cookieSave: "حفظ الاختيار",
+    cookieNecessary: "ضرورية", cookieNecessaryDesc: "سجل المحادثات واللغة وتفضيل الصوت. مفعّلة دائمًا.",
+    cookieAnalytics: "تحليلية", cookieAnalyticsDesc: "تقيس استخدام المحادثة بشكل مجهول (مثل Google Analytics). لا يتم إرسال محتوى الرسائل أبدًا.",
+    cookieMarketing: "تسويقية", cookieMarketingDesc: "قياس الإعلانات والعروض المخصصة (مثل Google Ads وMeta).",
+    askPrice: (h) => `أرغب في معرفة سعر ${h}.`, askPriceBtn: "اطلب السعر", details: "التفاصيل",
+    fbUp: "مفيد", fbDown: "غير مفيد", fbThanks: "شكرًا لك!", fbWhy: "ما المشكلة؟",
+    fbReasons: [["wrong_info", "معلومة خاطئة"], ["incomplete", "غير مكتملة"], ["misunderstood", "لم يفهمني"], ["other", "أخرى"]],
+    offerTotal: "الإجمالي", offerNight: "لليلة", offerNights: (n) => `${n} ${n == 1 ? "ليلة" : n == 2 ? "ليلتان" : n <= 10 ? "ليالٍ" : "ليلة"}`, offerDeposit: "الدفع المسبق", offerBook: "احجز الآن", offerChoose: "اختر هذا الخيار",
+    offerPick: (room, rate) => `أختار ${[room, rate].filter(Boolean).join(" – ")}.`,
+    help: "تحدث مع شخص", helpTitle: "هل تود التحدث مع فريقنا؟", helpText: "يمكن لفريقنا متابعة المحادثة عبر واتساب أو الاتصال بك.",
+    helpWa: "تابع عبر واتساب", helpCall: "اتصلوا بي", helpPhone: "مركز الاتصال", waText: "مرحبًا، أكتب لكم من محادثة فليبر على موقعكم.",
+    today: "اليوم", yesterday: "أمس", week: "آخر 7 أيام", older: "أقدم", typingText: "فليبر يكتب…", typingSlow: ["أتحقق من التفاصيل…", "أتحقق من الأسعار والتوفر، بضع ثوانٍ أخرى…"], toBottom: "الانتقال إلى الأحدث",
+  },
+};
+// Early Booking announcement, voice dictation and language hint texts.
+const I18N_EXTRA = {
+  tr: {
+    wxPrice: (m) => `${m} için fiyat al`,
+    wxTitle: "Antalya'da hava", wxLara: "Lara, Antalya", wxAlanya: "Okurcalar, Alanya", wxSea: "Deniz", wxBeach: "Deniz ve plaj için ideal", wxMild: "Gezmek için ılık", wxDay: "Gündüz", wxNight: "Gece", wxRain: "Yağışlı gün", wxSun: "Güneş (sa)", wxChip: "Hava durumu", wxSource: "Kaynak:", wxAsk: (m) => `${m} ayında tatil yapmak istiyorum, fiyat alabilir miyim?`,
+    ebTag: "Erken Rezervasyon", ebLblDate: "Son tarih", ebLblLeft: "Kalan", ebLblOff: "İndirim", ebDays: (n) => `${n} gün`,
+    ebUnits: ["Gün", "Saat", "Dakika", "Saniye"], ebEnds: "Kampanyanın bitmesine",
+    ebBadge: "Erken Rezervasyon 2027", ebOff: "indirim", ebUntil: (d) => `${d} tarihine kadar yapılan rezervasyonlarda`,
+    ebLeft: (n) => `Son ${n} gün`, ebThen: (d, p) => `${d} tarihine kadar ${p}`, ebSeason: "Konaklama: 2027 sezonunun tamamı",
+    ebCta: "Erken rezervasyon fiyatımı al", ebLater: "Daha sonra", ebGeneric: "2027 Erken Rezervasyon fırsatları başladı!",
+    ebGenericSub: "Size özel indirimli fiyat için Flipper'a sorun.", ebAsk: "2027 erken rezervasyon kampanyasıyla fiyat almak istiyorum.",
+    micStart: "Sesle yaz", micStop: "Dinlemeyi durdur", micDenied: "Mikrofon izni verilmedi. Tarayıcı ayarlarından izin verebilirsiniz.",
+    micPrivacy: "Sesli dikte, tarayıcınızın konuşma tanıma hizmetini kullanır (ör. Chrome'da Google); ses kaydı bizim sunucumuza gelmez.",
+    speaks: (n) => `Flipper şu dili de konuşur: ${n}. Kendi dilinizde yazabilirsiniz.`,
+    ebCta: "Teklif Al", ebLater: "Daha Sonra Gör",
+  },
+  en: {
+    wxPrice: (m) => `Get prices for ${m}`,
+    wxTitle: "Weather in Antalya", wxLara: "Lara, Antalya", wxAlanya: "Okurcalar, Alanya", wxSea: "Sea", wxBeach: "Best for beach & sea", wxMild: "Mild, good for sightseeing", wxDay: "Day", wxNight: "Night", wxRain: "Rainy days", wxSun: "Sun (h)", wxChip: "Weather", wxSource: "Source:", wxAsk: (m) => `I'd like to go on holiday in ${m}. Could I get a price?`,
+    ebTag: "Early Booking", ebLblDate: "Book by", ebLblLeft: "Left", ebLblOff: "Discount", ebDays: (n) => `${n} day${n == 1 ? "" : "s"}`,
+    ebUnits: ["Days", "Hours", "Min", "Sec"], ebEnds: "Offer ends in",
+    ebBadge: "Early Booking 2027", ebOff: "off", ebUntil: (d) => `on bookings made until ${d}`,
+    ebLeft: (n) => `${n} day${n == 1 ? "" : "s"} left`, ebThen: (d, p) => `${p} until ${d}`, ebSeason: "Stays: the whole 2027 season",
+    ebCta: "Get my early booking price", ebLater: "Maybe later", ebGeneric: "2027 Early Booking deals are here!",
+    ebGenericSub: "Ask Flipper for your discounted price.", ebAsk: "I'd like a price with the 2027 Early Booking offer.",
+    micStart: "Dictate", micStop: "Stop listening", micDenied: "Microphone permission was not granted. You can allow it in your browser settings.",
+    micPrivacy: "Voice dictation uses your browser's speech recognition service (e.g. Google in Chrome); the audio does not reach our server.",
+    speaks: (n) => `Flipper also speaks ${n} – feel free to write in your language.`,
+    ebCta: "Get an offer", ebLater: "See later",
+  },
+  de: {
+    wxPrice: (m) => `Preise für ${m}`,
+    wxTitle: "Wetter in Antalya", wxLara: "Lara, Antalya", wxAlanya: "Okurcalar, Alanya", wxSea: "Meer", wxBeach: "Ideal für Strand & Meer", wxMild: "Mild, gut für Ausflüge", wxDay: "Tag", wxNight: "Nacht", wxRain: "Regentage", wxSun: "Sonne (Std.)", wxChip: "Wetter", wxSource: "Quelle:", wxAsk: (m) => `Ich möchte im ${m} Urlaub machen. Kann ich einen Preis bekommen?`,
+    ebTag: "Frühbucher", ebLblDate: "Buchbar bis", ebLblLeft: "Noch", ebLblOff: "Rabatt", ebDays: (n) => `${n} Tag${n == 1 ? "" : "e"}`,
+    ebUnits: ["Tage", "Std.", "Min.", "Sek."], ebEnds: "Angebot endet in",
+    ebBadge: "Frühbucher 2027", ebOff: "Rabatt", ebUntil: (d) => `bei Buchung bis ${d}`,
+    ebLeft: (n) => `Noch ${n} Tag${n == 1 ? "" : "e"}`, ebThen: (d, p) => `${p} bis ${d}`, ebSeason: "Aufenthalt: gesamte Saison 2027",
+    ebCta: "Meinen Frühbucherpreis anfragen", ebLater: "Später", ebGeneric: "Die Frühbucher-Angebote 2027 sind da!",
+    ebGenericSub: "Fragen Sie Flipper nach Ihrem rabattierten Preis.", ebAsk: "Ich möchte einen Preis mit dem Frühbucherangebot 2027.",
+    micStart: "Diktieren", micStop: "Zuhören beenden", micDenied: "Keine Mikrofonberechtigung. Sie können sie in den Browsereinstellungen erlauben.",
+    micPrivacy: "Die Sprachdiktierfunktion nutzt die Spracherkennung Ihres Browsers (z. B. Google in Chrome); die Aufnahme erreicht unseren Server nicht.",
+    speaks: (n) => `Flipper spricht auch ${n} – schreiben Sie gern in Ihrer Sprache.`,
+    ebCta: "Angebot anfordern", ebLater: "Später ansehen",
+  },
+  ru: {
+    wxPrice: (m) => `Цены на ${m}`,
+    wxTitle: "Погода в Анталье", wxLara: "Лара, Анталья", wxAlanya: "Окурджалар, Аланья", wxSea: "Море", wxBeach: "Лучшее время для моря и пляжа", wxMild: "Тепло, хорошо для экскурсий", wxDay: "Днём", wxNight: "Ночью", wxRain: "Дождливых дней", wxSun: "Солнце (ч)", wxChip: "Погода", wxSource: "Источник:", wxAsk: (m) => `Хочу поехать в отпуск, месяц: ${m}. Можно узнать цену?`,
+    ebTag: "Раннее бронирование", ebLblDate: "Бронировать до", ebLblLeft: "Осталось", ebLblOff: "Скидка", ebDays: (n) => `${n} дн.`,
+    ebUnits: ["дней", "часов", "мин", "сек"], ebEnds: "До конца акции",
+    ebBadge: "Раннее бронирование 2027", ebOff: "скидка", ebUntil: (d) => `при бронировании до ${d}`,
+    ebLeft: (n) => `Осталось дней: ${n}`, ebThen: (d, p) => `${p} до ${d}`, ebSeason: "Проживание: весь сезон 2027",
+    ebCta: "Узнать мою цену раннего бронирования", ebLater: "Позже", ebGeneric: "Стартовали акции раннего бронирования 2027!",
+    ebGenericSub: "Спросите у Flipper вашу цену со скидкой.", ebAsk: "Хочу узнать цену по акции раннего бронирования 2027.",
+    micStart: "Голосовой ввод", micStop: "Остановить", micDenied: "Нет доступа к микрофону. Разрешите его в настройках браузера.",
+    micPrivacy: "Голосовой ввод использует службу распознавания речи вашего браузера (например, Google в Chrome); запись не попадает на наш сервер.",
+    speaks: (n) => `Flipper говорит и на языке: ${n} – пишите на своём языке.`,
+    ebCta: "Получить предложение", ebLater: "Позже",
+  },
+  pl: {
+    wxPrice: (m) => `Ceny na ${m}`,
+    wxTitle: "Pogoda w Antalyi", wxLara: "Lara, Antalya", wxAlanya: "Okurcalar, Alanya", wxSea: "Morze", wxBeach: "Najlepiej na plażę i morze", wxMild: "Ciepło, dobrze na zwiedzanie", wxDay: "Dzień", wxNight: "Noc", wxRain: "Dni z deszczem", wxSun: "Słońce (godz.)", wxChip: "Pogoda", wxSource: "Źródło:", wxAsk: (m) => `Chciałbym pojechać na urlop (miesiąc: ${m}). Czy mogę poznać cenę?`,
+    ebTag: "Wczesna rezerwacja", ebLblDate: "Rezerwuj do", ebLblLeft: "Zostało", ebLblOff: "Zniżka", ebDays: (n) => `${n} ${n == 1 ? "dzień" : "dni"}`,
+    ebUnits: ["dni", "godz.", "min", "sek"], ebEnds: "Oferta kończy się za",
+    ebBadge: "Wczesna rezerwacja 2027", ebOff: "zniżka", ebUntil: (d) => `przy rezerwacji do ${d}`,
+    ebLeft: (n) => `Pozostało dni: ${n}`, ebThen: (d, p) => `${p} do ${d}`, ebSeason: "Pobyty: cały sezon 2027",
+    ebCta: "Poznaj moją cenę wczesnej rezerwacji", ebLater: "Później", ebGeneric: "Ruszyły oferty wczesnej rezerwacji 2027!",
+    ebGenericSub: "Zapytaj Flippera o cenę ze zniżką.", ebAsk: "Chciałbym poznać cenę z ofertą wczesnej rezerwacji 2027.",
+    micStart: "Dyktuj", micStop: "Zatrzymaj", micDenied: "Brak dostępu do mikrofonu. Możesz go włączyć w ustawieniach przeglądarki.",
+    micPrivacy: "Dyktowanie głosowe korzysta z usługi rozpoznawania mowy przeglądarki (np. Google w Chrome); nagranie nie trafia na nasz serwer.",
+    speaks: (n) => `Flipper mówi także w języku: ${n} – pisz w swoim języku.`,
+    ebCta: "Poproś o ofertę", ebLater: "Zobacz później",
+  },
+  ro: {
+    wxPrice: (m) => `Prețuri pentru ${m}`,
+    wxTitle: "Vremea în Antalya", wxLara: "Lara, Antalya", wxAlanya: "Okurcalar, Alanya", wxSea: "Mare", wxBeach: "Ideal pentru plajă și mare", wxMild: "Blând, bun pentru plimbări", wxDay: "Zi", wxNight: "Noapte", wxRain: "Zile ploioase", wxSun: "Soare (ore)", wxChip: "Vremea", wxSource: "Sursa:", wxAsk: (m) => `Aș dori să merg în vacanță în ${m}. Pot primi un preț?`,
+    ebTag: "Early Booking", ebLblDate: "Rezervă până la", ebLblLeft: "Rămas", ebLblOff: "Reducere", ebDays: (n) => `${n} ${n == 1 ? "zi" : "zile"}`,
+    ebUnits: ["zile", "ore", "min", "sec"], ebEnds: "Oferta se încheie în",
+    ebBadge: "Early Booking 2027", ebOff: "reducere", ebUntil: (d) => `la rezervările făcute până la ${d}`,
+    ebLeft: (n) => `${n == 1 ? "A mai rămas 1 zi" : `Au mai rămas ${n} zile`}`, ebThen: (d, p) => `${p} până la ${d}`, ebSeason: "Sejururi: întregul sezon 2027",
+    ebCta: "Vreau prețul meu Early Booking", ebLater: "Mai târziu", ebGeneric: "Au început ofertele Early Booking 2027!",
+    ebGenericSub: "Întrebați-l pe Flipper prețul cu reducere.", ebAsk: "Aș dori un preț cu oferta Early Booking 2027.",
+    micStart: "Dictare", micStop: "Oprește ascultarea", micDenied: "Accesul la microfon nu a fost permis. Îl puteți activa din setările browserului.",
+    micPrivacy: "Dictarea vocală folosește serviciul de recunoaștere vocală al browserului (de ex. Google în Chrome); înregistrarea nu ajunge pe serverul nostru.",
+    speaks: (n) => `Flipper vorbește și ${n} – puteți scrie în limba dumneavoastră.`,
+    ebCta: "Cere o ofertă", ebLater: "Vezi mai târziu",
+  },
+  ar: {
+    wxPrice: (m) => `أسعار شهر ${m}`,
+    wxTitle: "الطقس في أنطاليا", wxLara: "لارا، أنطاليا", wxAlanya: "أوكورجالار، ألانيا", wxSea: "البحر",
+    wxBeach: "الأفضل للبحر والشاطئ", wxMild: "معتدل، مناسب للتجول", wxDay: "النهار", wxNight: "الليل", wxRain: "أيام ممطرة", wxSun: "الشمس (ساعة)",
+    wxChip: "الطقس", wxSource: "المصدر:", wxAsk: (m) => `أرغب في قضاء عطلتي في شهر ${m}. هل يمكنني معرفة السعر؟`,
+    ebTag: "الحجز المبكر", ebLblDate: "آخر موعد", ebLblLeft: "المتبقي", ebLblOff: "الخصم", ebDays: (n) => `${n} يوم`,
+    ebUnits: ["أيام", "ساعات", "دقائق", "ثوانٍ"], ebEnds: "ينتهي العرض خلال",
+    ebBadge: "الحجز المبكر 2027", ebOff: "خصم", ebUntil: (d) => `على الحجوزات حتى ${d}`,
+    ebLeft: (n) => `متبقٍ ${n} يوم`, ebThen: (d, p) => `${p} حتى ${d}`, ebSeason: "الإقامة: موسم 2027 بالكامل",
+    ebCta: "اطلب عرضًا", ebLater: "لاحقًا", ebGeneric: "بدأت عروض الحجز المبكر لعام 2027!",
+    ebGenericSub: "اسأل فليبر عن سعرك المخفّض.", ebAsk: "أرغب في معرفة السعر مع عرض الحجز المبكر 2027.",
+    micStart: "إملاء صوتي", micStop: "إيقاف الاستماع", micDenied: "لم يتم السماح بالوصول إلى الميكروفون. يمكنك السماح به من إعدادات المتصفح.",
+    micPrivacy: "يستخدم الإملاء الصوتي خدمة التعرّف على الكلام في متصفحك (مثل Google في Chrome)، ولا يصل التسجيل الصوتي إلى خادمنا.",
+    speaks: (n) => `يتحدث فليبر أيضًا ${n} – يمكنك الكتابة بلغتك.`,
+  },
+};
+for (const [l, x] of Object.entries(I18N_EXTRA)) { Object.assign(I18N[l], x); I18N[l].privacy.splice(-2, 0, x.micPrivacy); }
+// Staying-guest sign-in strings.
+const I18N_STAY = {
+  tr: {
+    staySignin: (h, r, d) => `Misafir girişi: ${h}, oda ${r}, doğum tarihi ${d}`, stayLoginShort: "Misafir girişi", stayWelcome: "Otelde mi konaklıyorsunuz? Giriş yapın", stayLogin: "Konaklayan misafir girişi", stayIntro: "Otelde konaklıyorsanız giriş yapın; size adınızla ve odanıza özel yardımcı olayım.", stayHotelLbl: "Otel", stayRoomLbl: "Oda numarası", stayNeed: "Lütfen otel ve oda numarasını girin.", stayDone: "Konaklayan misafir girişimi yaptım.",
+    stayRoom: (h, r) => `${h} · Oda ${r}`, stayLbl: "Doğum tarihiniz",
+    stayHint: "Bu odada kayıtlı misafirlerden birinin doğum tarihi.", stayGo: "Devam et", staySkip: "Şimdilik geç",
+    stayNo: "Bu odada bu doğum tarihiyle kayıtlı bir misafir bulamadık.", stayBusy: "Otel sistemine şu an ulaşılamıyor. Biraz sonra tekrar deneyin ya da resepsiyona sorun.",
+    stayLimit: "Çok fazla deneme yapıldı. Lütfen biraz sonra tekrar deneyin.", stayBad: "Lütfen tarihi GG AA YYYY olarak girin.",
+    stayPrivacy: "Doğum tarihiniz yalnızca doğrulama için otelin sistemine sorulur, saklanmaz.",
+    stayHi: (n) => `Hoş geldiniz, ${n}`, staySub: "Konaklamanız boyunca restoranlar, spa, aktiviteler ve otelle ilgili her şeyi sorabilirsiniz.",
+    stayPill: (r) => `Oda ${r}`, stayEndQ: "Otel içi moddan çıkılsın mı?", stayD: "GG", stayM: "AA", stayY: "YYYY",
+    staySug: ["Restoranlar kaçta açık?", "Bugün hangi aktiviteler var?", "Spa randevusu almak istiyorum", "Geç çıkış yapabilir miyim?"],
+  },
+  en: {
+    staySignin: (h, r, d) => `Guest sign-in: ${h}, room ${r}, date of birth ${d}`, stayLoginShort: "Guest sign-in", stayWelcome: "Staying with us? Sign in", stayLogin: "Staying guest sign-in", stayIntro: "Staying with us? Sign in and I can help you by name and with your room.", stayHotelLbl: "Hotel", stayRoomLbl: "Room number", stayNeed: "Please choose the hotel and enter the room number.", stayDone: "I've signed in as a staying guest.",
+    stayRoom: (h, r) => `${h} · Room ${r}`, stayLbl: "Your date of birth",
+    stayHint: "The date of birth of one of the guests registered in this room.", stayGo: "Continue", staySkip: "Skip for now",
+    stayNo: "We couldn't find a guest in this room with that date of birth.", stayBusy: "The hotel system can't be reached right now. Please try again shortly or ask reception.",
+    stayLimit: "Too many attempts. Please try again a little later.", stayBad: "Please enter the date as DD MM YYYY.",
+    stayPrivacy: "Your date of birth is only checked against the hotel's system and is not stored.",
+    stayHi: (n) => `Welcome, ${n}`, staySub: "Ask me anything during your stay: restaurants, spa, activities and more.",
+    stayPill: (r) => `Room ${r}`, stayEndQ: "Leave in-stay mode?", stayD: "DD", stayM: "MM", stayY: "YYYY",
+    staySug: ["When are the restaurants open?", "What activities are on today?", "I'd like to book the spa", "Can I have a late check-out?"],
+  },
+  de: {
+    staySignin: (h, r, d) => `Gäste-Login: ${h}, Zimmer ${r}, Geburtsdatum ${d}`, stayLoginShort: "Gäste-Login", stayWelcome: "Sie wohnen bei uns? Anmelden", stayLogin: "Anmeldung für Hotelgäste", stayIntro: "Sie wohnen bei uns? Melden Sie sich an, dann helfe ich Ihnen persönlich und zu Ihrem Zimmer.", stayHotelLbl: "Hotel", stayRoomLbl: "Zimmernummer", stayNeed: "Bitte wählen Sie das Hotel und geben Sie die Zimmernummer ein.", stayDone: "Ich habe mich als Hotelgast angemeldet.",
+    stayRoom: (h, r) => `${h} · Zimmer ${r}`, stayLbl: "Ihr Geburtsdatum",
+    stayHint: "Das Geburtsdatum eines in diesem Zimmer gemeldeten Gastes.", stayGo: "Weiter", staySkip: "Später",
+    stayNo: "Wir haben in diesem Zimmer keinen Gast mit diesem Geburtsdatum gefunden.", stayBusy: "Das Hotelsystem ist gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal oder fragen Sie an der Rezeption.",
+    stayLimit: "Zu viele Versuche. Bitte versuchen Sie es etwas später erneut.", stayBad: "Bitte geben Sie das Datum als TT MM JJJJ ein.",
+    stayPrivacy: "Ihr Geburtsdatum wird nur mit dem Hotelsystem abgeglichen und nicht gespeichert.",
+    stayHi: (n) => `Willkommen, ${n}`, staySub: "Fragen Sie mich während Ihres Aufenthalts alles: Restaurants, Spa, Aktivitäten und mehr.",
+    stayPill: (r) => `Zimmer ${r}`, stayEndQ: "Hotelmodus verlassen?", stayD: "TT", stayM: "MM", stayY: "JJJJ",
+    staySug: ["Wann haben die Restaurants geöffnet?", "Welche Aktivitäten gibt es heute?", "Ich möchte einen Spa-Termin", "Kann ich spät auschecken?"],
+  },
+  ru: {
+    staySignin: (h, r, d) => `Вход гостя: ${h}, номер ${r}, дата рождения ${d}`, stayLoginShort: "Вход для гостей", stayWelcome: "Вы живёте в отеле? Войдите", stayLogin: "Вход для гостей отеля", stayIntro: "Вы проживаете у нас? Войдите, и я помогу лично вам и по вашему номеру.", stayHotelLbl: "Отель", stayRoomLbl: "Номер комнаты", stayNeed: "Выберите отель и введите номер комнаты.", stayDone: "Я вошёл как гость отеля.",
+    stayRoom: (h, r) => `${h} · Номер ${r}`, stayLbl: "Ваша дата рождения",
+    stayHint: "Дата рождения одного из гостей, проживающих в этом номере.", stayGo: "Продолжить", staySkip: "Пропустить",
+    stayNo: "В этом номере нет гостя с такой датой рождения.", stayBusy: "Система отеля сейчас недоступна. Попробуйте чуть позже или обратитесь на ресепшен.",
+    stayLimit: "Слишком много попыток. Попробуйте немного позже.", stayBad: "Введите дату в формате ДД ММ ГГГГ.",
+    stayPrivacy: "Дата рождения сверяется только с системой отеля и не сохраняется.",
+    stayHi: (n) => `Добро пожаловать, ${n}`, staySub: "Спрашивайте всё во время отдыха: рестораны, спа, развлечения и многое другое.",
+    stayPill: (r) => `Номер ${r}`, stayEndQ: "Выйти из режима гостя отеля?", stayD: "ДД", stayM: "ММ", stayY: "ГГГГ",
+    staySug: ["Когда открыты рестораны?", "Какие сегодня развлечения?", "Хочу записаться в спа", "Можно поздний выезд?"],
+  },
+  pl: {
+    staySignin: (h, r, d) => `Logowanie gościa: ${h}, pokój ${r}, data urodzenia ${d}`, stayLoginShort: "Logowanie gościa", stayWelcome: "Mieszkasz u nas? Zaloguj się", stayLogin: "Logowanie dla gości hotelu", stayIntro: "Mieszkasz u nas? Zaloguj się, a pomogę Ci osobiście i w sprawie Twojego pokoju.", stayHotelLbl: "Hotel", stayRoomLbl: "Numer pokoju", stayNeed: "Wybierz hotel i wpisz numer pokoju.", stayDone: "Zalogowałem się jako gość hotelu.",
+    stayRoom: (h, r) => `${h} · Pokój ${r}`, stayLbl: "Data urodzenia",
+    stayHint: "Data urodzenia jednego z gości zameldowanych w tym pokoju.", stayGo: "Dalej", staySkip: "Pomiń",
+    stayNo: "Nie znaleźliśmy w tym pokoju gościa z taką datą urodzenia.", stayBusy: "System hotelu jest teraz niedostępny. Spróbuj za chwilę lub zapytaj w recepcji.",
+    stayLimit: "Zbyt wiele prób. Spróbuj ponownie trochę później.", stayBad: "Wpisz datę jako DD MM RRRR.",
+    stayPrivacy: "Data urodzenia jest tylko sprawdzana w systemie hotelu i nie jest zapisywana.",
+    stayHi: (n) => `Witamy, ${n}`, staySub: "Pytaj o wszystko podczas pobytu: restauracje, spa, atrakcje i więcej.",
+    stayPill: (r) => `Pokój ${r}`, stayEndQ: "Wyjść z trybu gościa hotelu?", stayD: "DD", stayM: "MM", stayY: "RRRR",
+    staySug: ["Kiedy otwarte są restauracje?", "Jakie atrakcje są dzisiaj?", "Chcę umówić się do spa", "Czy mogę później się wymeldować?"],
+  },
+  ro: {
+    staySignin: (h, r, d) => `Autentificare oaspete: ${h}, camera ${r}, data nașterii ${d}`, stayLoginShort: "Autentificare", stayWelcome: "Sunteți cazat la noi? Autentificați-vă", stayLogin: "Autentificare oaspeți cazați", stayIntro: "Sunteți cazat la noi? Autentificați-vă și vă ajut personal și cu camera dumneavoastră.", stayHotelLbl: "Hotel", stayRoomLbl: "Numărul camerei", stayNeed: "Alegeți hotelul și introduceți numărul camerei.", stayDone: "M-am autentificat ca oaspete cazat.",
+    stayRoom: (h, r) => `${h} · Camera ${r}`, stayLbl: "Data nașterii",
+    stayHint: "Data nașterii unuia dintre oaspeții înregistrați în această cameră.", stayGo: "Continuă", staySkip: "Mai târziu",
+    stayNo: "Nu am găsit în această cameră un oaspete cu această dată de naștere.", stayBusy: "Sistemul hotelului nu este disponibil acum. Încercați din nou puțin mai târziu sau întrebați la recepție.",
+    stayLimit: "Prea multe încercări. Încercați din nou puțin mai târziu.", stayBad: "Introduceți data ca ZZ LL AAAA.",
+    stayPrivacy: "Data nașterii este verificată doar în sistemul hotelului și nu este păstrată.",
+    stayHi: (n) => `Bine ați venit, ${n}`, staySub: "Întrebați-mă orice în timpul sejurului: restaurante, spa, activități și altele.",
+    stayPill: (r) => `Camera ${r}`, stayEndQ: "Ieșiți din modul oaspete?", stayD: "ZZ", stayM: "LL", stayY: "AAAA",
+    staySug: ["Când sunt deschise restaurantele?", "Ce activități sunt azi?", "Aș dori o programare la spa", "Pot face check-out mai târziu?"],
+  },
+  ar: {
+    staySignin: (h, r, d) => `تسجيل دخول ضيف: ${h}، غرفة ${r}، تاريخ الميلاد ${d}`, stayLoginShort: "دخول الضيوف", stayWelcome: "هل تقيم لدينا؟ سجّل الدخول", stayLogin: "تسجيل دخول ضيوف الفندق", stayIntro: "هل تقيم لدينا؟ سجّل الدخول لأساعدك باسمك وفيما يخص غرفتك.", stayHotelLbl: "الفندق", stayRoomLbl: "رقم الغرفة", stayNeed: "يرجى اختيار الفندق وإدخال رقم الغرفة.", stayDone: "سجّلت الدخول كضيف مقيم.",
+    stayRoom: (h, r) => `${h} · غرفة ${r}`, stayLbl: "تاريخ ميلادك",
+    stayHint: "تاريخ ميلاد أحد الضيوف المسجلين في هذه الغرفة.", stayGo: "متابعة", staySkip: "لاحقًا",
+    stayNo: "لم نجد ضيفًا في هذه الغرفة بتاريخ الميلاد هذا.", stayBusy: "لا يمكن الوصول إلى نظام الفندق الآن. حاول مرة أخرى بعد قليل أو اسأل الاستقبال.",
+    stayLimit: "محاولات كثيرة. يرجى المحاولة لاحقًا.", stayBad: "يرجى إدخال التاريخ: يوم شهر سنة.",
+    stayPrivacy: "يُستخدم تاريخ ميلادك للتحقق في نظام الفندق فقط ولا يُحفظ.",
+    stayHi: (n) => `أهلًا بك، ${n}`, staySub: "اسألني عن أي شيء خلال إقامتك: المطاعم والسبا والأنشطة وغيرها.",
+    stayPill: (r) => `غرفة ${r}`, stayEndQ: "الخروج من وضع ضيف الفندق؟", stayD: "يوم", stayM: "شهر", stayY: "سنة",
+    staySug: ["متى تفتح المطاعم؟", "ما الأنشطة المتاحة اليوم؟", "أرغب في حجز موعد في السبا", "هل يمكنني تأخير موعد المغادرة؟"],
+  },
+};
+for (const [l, x] of Object.entries(I18N_STAY)) Object.assign(I18N[l], x);
+
+const $ = (id) => document.getElementById(id);
+const winterOfferElement = $("winterOffer");
+const selectedWinterOffer = winterOfferElement ? JSON.parse(winterOfferElement.textContent) : null;
+const OFFERS_LABEL = { tr: "Fırsatlar", en: "Offers", de: "Angebote", ru: "Предложения", pl: "Oferty", ro: "Oferte", ar: "العروض" };
+const input = $("input"), thread = $("thread"), scroll = $("scroll"), sendBtn = $("send");
+
+// --- storage (all chat history is kept locally in the browser) ---
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+
+// --- analytics: events for Google Tag Manager (dataLayer). Tags in GTM decide what to do with
+// them and honour Consent Mode. Never send message text: guests type names, dates, booking codes.
+function track(event, params = {}) {
+  try { window.dataLayer.push({ event, flipper_language: lang, ...params }); } catch {}
+}
+
+// --- language: remembered choice, else the browser language, else English ---
+const ABOUT_LABEL = { tr: "Flipper hakkında", en: "About Flipper", de: "Über Flipper", ru: "О Flipper", pl: "O Flipperze", ro: "Despre Flipper", ar: "عن Flipper" };
+const browserLang = (navigator.languages || [navigator.language || "en"]).map((l) => l.slice(0, 2).toLowerCase()).find((l) => I18N[l]);
+// A ?lang= link (search results, shared links) opens in that language.
+const urlLang = new URLSearchParams(location.search).get("lang");
+let lang = I18N[urlLang] ? urlLang : I18N[store.get("delphin.lang")] ? store.get("delphin.lang") : browserLang || "en";
+let t = I18N[lang];
+function applyLang() {
+  t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t[el.dataset.i18n]));
+  $("aboutLink").textContent = ABOUT_LABEL[lang]; $("aboutLink").href = `/about?lang=${lang}`;
+  document.querySelectorAll(".offers-link").forEach((link) => {
+    link.textContent = OFFERS_LABEL[lang];
+    link.href = `/fırsatlar?lang=${lang}`;
+  });
+  input.placeholder = t.placeholder;
+  $("privacyList").innerHTML = "";
+  t.privacy.forEach((p) => { const li = document.createElement("li"); li.textContent = p; $("privacyList").append(li); });
+  $("privacyMore").classList.toggle("hidden-el", !PRIVACY_URL);
+  if (PRIVACY_URL) $("privacyMore").href = PRIVACY_URL;
+  $("langSel").value = lang;
+  $("toggleSide").title = t.menu; $("newChatTop").title = t.newChat; $("soundBtn").title = t.sound; sendBtn.title = t.send; $("helpBtn").title = t.help;
+  if ($("micBtn")) $("micBtn").title = typeof rec !== "undefined" && rec ? t.micStop : t.micStart;
+  if (typeof renderEbBits === "function") { renderEbBits(); renderSpeaks(); renderWxLine(); }
+  try { renderStay(); } catch {}   // not ready on the very first call
+  if (typeof current !== "undefined" && current) { renderHistory(); refreshSuggestions(); }
+}
+
+let convs = store.get("delphin.convs", []);   // [{id, title, updated, messages:[{role,text,ts}]}]
+let current = null;
+let es = null;
+const save = () => store.set("delphin.convs", convs);
+// chatId carries the visitor's country ("web-DE-…-<sig>"): the Pearl uses it for countryIsoCode
+// where the WhatsApp version reads it from the phone number. The server issues it from the
+// visitor's IP and signs it, so it is fetched when the first message of a chat is sent.
+async function assignId(conv = current) {
+  const r = await fetch("/api/new-chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang: conv.offerBooking ? lang : guestLang() }) });
+  if (!r.ok) throw new Error(r.status);
+  const { chatId } = await r.json();
+  conv.id = chatId; conv.since = 0;
+  if (convs.includes(conv)) save();
+  if (current === conv) connect(chatId);
+}
+
+// --- markdown (escape first, then a small safe subset) ---
+const LINK = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/;
+function md(src) {
+  const esc = src.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const inline = (s) => s
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/!\[([^\]]*)\]\((https:\/\/[^\s)]+)\)/g, '<img class="md-img" src="$2" alt="$1" loading="lazy" />')
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
+    .replace(/(^|\W)_([^_\n]+)_(?=\W|$)/g, "$1<em>$2</em>")
+    .replace(new RegExp(LINK.source, "g"), '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  const out = []; let list = null;
+  for (const line of esc.split("\n")) {
+    // A link alone on its line (payment, booking, map…) becomes a button.
+    const soloLink = line.match(new RegExp("^\\s*" + LINK.source + "\\s*$")), soloUrl = line.match(/^\s*(https?:\/\/\S+)\s*$/);
+    if (soloLink || soloUrl) {
+      if (list) { out.push(`</${list}>`); list = null; }
+      const [href, label] = soloLink ? [soloLink[2], soloLink[1]] : [soloUrl[1], t.openLink];
+      out.push(`<p><a class="cta" href="${href}" target="_blank" rel="noopener">${label}</a></p>`); continue;
+    }
+    const ul = line.match(/^\s*[-*•]\s+(.*)/), ol = line.match(/^\s*\d+[.)]\s+(.*)/);
+    if (ul || ol) {
+      const tag = ul ? "ul" : "ol";
+      if (list !== tag) { if (list) out.push(`</${list}>`); out.push(`<${tag}>`); list = tag; }
+      out.push(`<li>${inline((ul || ol)[1])}</li>`); continue;
+    }
+    if (list) { out.push(`</${list}>`); list = null; }
+    out.push(line.trim() ? `<p>${inline(line)}</p>` : "");
+  }
+  if (list) out.push(`</${list}>`);
+  return out.join("");
+}
+
+// --- price cards: the Pearl writes each priced option as a [[offer]] … [[/offer]] block of
+// "key: value" lines (see WEB_INSTRUCTIONS in scripts/clone-pearl.mjs) ---
+const OFFER_RE = /\[\[offer\]\]([\s\S]*?)\[\[\/offer\]\]/gi;
+const escHtml = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+// "1.540 €", "1,540.50 EUR", "€ 980" -> { value, currency }
+function parseMoney(s) {
+  const m = String(s || "").match(/(€|₺|\$|£|₽)?\s*(\d[\d.,\s]*\d|\d)\s*(€|₺|\$|£|₽|[A-Za-zł]{2,4})?/);
+  if (!m) return null;
+  let num = m[2].replace(/\s/g, "");
+  const lastDot = num.lastIndexOf("."), lastComma = num.lastIndexOf(",");
+  const sep = Math.max(lastDot, lastComma);
+  if (sep > -1) {
+    const decimals = num.length - sep - 1;
+    const both = lastDot > -1 && lastComma > -1;
+    num = both || decimals !== 3 ? num.slice(0, sep).replace(/[.,]/g, "") + "." + num.slice(sep + 1) : num.replace(/[.,]/g, "");
+  }
+  const value = Number(num);
+  return Number.isFinite(value) ? { value, currency: (m[1] || m[3] || "").trim() } : null;
+}
+function offerCard(body) {
+  const f = {};
+  for (const line of body.split("\n")) { const m = line.match(/^\s*([a-z_]+)\s*:\s*(.+?)\s*$/i); if (m) f[m[1].toLowerCase()] = m[2]; }
+  if (!f.total && !f.room) return null;
+  const nights = parseInt(f.nights, 10);
+  const total = parseMoney(f.total);
+  const perNight = total && nights > 0
+    ? `≈ ${new Intl.NumberFormat(lang, { maximumFractionDigits: 0 }).format(total.value / nights)} ${total.currency} ${t.offerNight}` : "";
+  const dates = [[f.checkin, f.checkout].filter(Boolean).join(" – "), nights ? t.offerNights(nights) : ""].filter(Boolean).join(" · ");
+  const meta = [dates && `📅 ${dates}`, f.guests && `👥 ${f.guests}`, f.board && `🍽️ ${f.board}`].filter(Boolean);
+  const link = /^https:\/\/\S+$/.test(f.link || "") ? f.link : "";
+  const hotel = HOTELS.find((h) => h.match.test(f.hotel || "")) || contextHotel("");
+  const room = hotel && f.room ? matchRoom(hotel, f.room) : null;
+  return `<div class="offer">
+    ${room ? `<img class="o-img" src="${roomImg(room)}" alt="${escHtml(f.room)}" loading="lazy" onerror="this.remove()">` : ""}
+    <div class="o-head"><b>${escHtml(f.room || f.hotel || "")}</b>${f.rate ? `<span class="o-rate">${escHtml(f.rate)}</span>` : ""}</div>
+    ${f.hotel && f.room ? `<div class="o-hotel">🏨 ${escHtml(f.hotel)}</div>` : ""}
+    ${meta.length ? `<ul class="o-meta">${meta.map((x) => `<li>${escHtml(x)}</li>`).join("")}</ul>` : ""}
+    ${f.total ? `<div class="o-price"><span>${t.offerTotal}</span><b>${escHtml(f.total)}</b>${perNight ? `<small>${escHtml(perNight)}</small>` : ""}</div>` : ""}
+    ${f.deposit ? `<div class="o-dep">${t.offerDeposit}: ${escHtml(f.deposit)}</div>` : ""}
+    ${f.cancel ? `<div class="o-cancel">ℹ️ ${escHtml(f.cancel)}</div>` : ""}
+    ${link ? `<a class="cta" href="${escHtml(link)}" target="_blank" rel="noopener">${t.offerBook}</a>`
+      : `<button class="o-pick" data-room="${escHtml(f.room || "")}" data-rate="${escHtml(f.rate || "")}">${t.offerChoose}</button>`}
+  </div>`;
+}
+// Answer text with price blocks turned into cards; everything else goes through md().
+function renderBot(text) {
+  text = text.replace(VERIFY_RE, "");
+  let html = "", last = 0;
+  for (const m of text.matchAll(OFFER_RE)) {
+    html += md(text.slice(last, m.index));
+    html += offerCard(m[1]) ?? md(m[1]);
+    last = m.index + m[0].length;
+  }
+  return html + md(text.slice(last));
+}
+// The Pearl's own text minus the blocks, for option chips / hotel cards / picker detection.
+const withoutOffers = (text) => text.replace(OFFER_RE, "").replace(VERIFY_RE, "");
+
+// --- talk to a person: WhatsApp call centre, call-back form, phone ---
+const CALL_CENTER_WA = "905423784963";                                   // from the Pearl's instructions
+const CALLBACK_URL = "https://www.delphinhotel.com/home/callbackform";   // delphinhotel.com "Call me back"
+const CALL_CENTER_PHONE = "+908505320700";                               // delphinhotel.com header
+const HUMAN_RE = /temsilci|yetkili|operatör|canlı destek|gerçek (bir )?(kişi|insan)|insanla|biriyle görüş|human|real person|an agent|representative|operator|talk to (a |someone)|mitarbeiter|menschen|оператор|живой человек|менеджер|konsultant|człowiek|pracownik/i;
+function showHelp(trigger) {
+  thread.querySelector(".help-card")?.remove();
+  const card = document.createElement("div"); card.className = "help-card";
+  const wa = `https://wa.me/${CALL_CENTER_WA}?text=${encodeURIComponent(t.waText)}`;
+  card.innerHTML = `<b>${escHtml(t.helpTitle)}</b><p>${escHtml(t.helpText)}</p><div class="acts">
+    <a class="wa" data-ch="whatsapp" href="${wa}" target="_blank" rel="noopener">💬 ${escHtml(t.helpWa)}</a>
+    <a data-ch="callback" href="${CALLBACK_URL}" target="_blank" rel="noopener">📞 ${escHtml(t.helpCall)}</a>
+    <a data-ch="phone" href="tel:${CALL_CENTER_PHONE}">☎️ ${escHtml(t.helpPhone)}: 0850 532 07 00</a></div>`;
+  card.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+    track("flipper_handoff_click", { channel: a.dataset.ch, trigger });
+    serverEvent("handoff_click", { channel: a.dataset.ch, trigger });
+  }));
+  showThread(true);
+  thread.append(card); scroll.scrollTop = scroll.scrollHeight;
+  track("flipper_handoff_offer", { trigger });
+}
+function maybeHelp(trigger) {
+  current.helpShown = current.helpShown || {};
+  if (current.helpShown[trigger]) return;
+  current.helpShown[trigger] = 1; save();
+  showHelp(trigger);
+}
+
+// --- rich replies: options from the last list of the latest answer, plus date / guest pickers ---
+const plain = (s) => s.replace(new RegExp(LINK.source, "g"), "$1").replace(/[*_`]/g, "").replace(/\s+/g, " ").trim();
+function options(text) {
+  const blocks = []; let cur = null;
+  for (const line of text.split("\n")) {
+    const m = line.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);
+    if (m) (cur = cur || (blocks.push([]), blocks.at(-1))).push(plain(m[1]));
+    else if (line.trim()) cur = null;
+  }
+  const items = blocks.at(-1) || [];
+  return items.length >= 2 && items.length <= 8 && items.every((s) => s && s.length <= 60) ? items : [];
+}
+const ASKS_DATES = /(tarih|giriş|çıkış|check-?in|check-?out|\bdates?\b|anreise|abreise|datum|дат|заезд|выезд|termin|przyjazd|wyjazd)/i;
+const ASKS_GUESTS = /(kaç kişi|yetişkin|çocuk|how many (guests|people|adults)|adults?\b|erwachsene|personen|взросл|гост|сколько (человек|гостей)|dorosł|ile osób)/i;
+const fmtDate = (v) => v.split("-").reverse().join(".");
+
+function refreshSuggestions() {
+  thread.querySelector(".suggest")?.remove();
+  const last = current?.messages.at(-1);
+  if (!last || last.role !== "bot") return;
+  const box = document.createElement("div"); box.className = "suggest";
+  const text = withoutOffers(last.text);
+  const asks = /\?\s*$|\?\s*\n/.test(text) || /\?/.test(text.slice(-200));
+  // Two or more hotels named: cards replace the matching option chips.
+  const hotels = HOTELS.filter((h) => h.match.test(text)).sort((a, b) => text.search(a.match) - text.search(b.match));
+  const carded = hotels.length >= 2 ? hotels : [];
+  if (carded.length) box.append(hotelCards(carded));
+  // Room types named in a list: photo cards from delphinhotel.com replace the matching chips.
+  const rooms = carded.length ? { rooms: [] } : roomsIn(text);
+  if (rooms.rooms.length) box.append(roomCards(rooms.hotel, rooms.rooms));
+  const roomLabels = new Set(rooms.rooms.map((x) => x.label));
+  options(text).filter((o) => !carded.some((h) => h.match.test(o)) && !roomLabels.has(o)).forEach((o) => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => send(o, "option", { option_text: o }); box.append(b); });
+  const prevUser = current.messages.findLast((m) => m.role === "user");
+  if (WX_RE.test(text) || (prevUser && WX_RE.test(prevUser.text))) {
+    const b = document.createElement("button"); b.className = "tool"; b.textContent = t.wxChip; b.onclick = () => showWx("chat"); box.append(b);
+  }
+  if (wantsStay(last.text)) {
+    const b = document.createElement("button"); b.className = "tool stay-chip"; b.textContent = t.stayLogin; b.onclick = () => showStayForm(/\[\[verify\]\]/i.test(last.text) ? "pearl" : "keywords"); box.append(b);
+  }
+  if (asks && ASKS_DATES.test(last.text)) box.append(toolButton(t.pickDates, datePicker));
+  if (asks && ASKS_GUESTS.test(last.text)) box.append(toolButton(t.pickGuests, guestPicker));
+  if (box.children.length) { thread.append(box); scroll.scrollTop = scroll.scrollHeight; }
+}
+const hotelUrl = (h) => `https://www.delphinhotel.com/${["tr", "en", "de", "ru"].includes(lang) ? lang : "en"}/${h.slug}`;
+function hotelCards(list) {
+  const wrap = document.createElement("div"); wrap.className = "cards";
+  for (const h of list) {
+    const card = document.createElement("div"); card.className = "card";
+    const img = Object.assign(document.createElement("img"), { src: h.img, alt: h.name, loading: "lazy" });
+    img.onerror = () => img.remove();
+    const body = document.createElement("div"); body.className = "body";
+    const name = document.createElement("b"); name.textContent = h.name;
+    const meta = document.createElement("span"); meta.className = "meta"; meta.textContent = "📍 " + h.area;
+    const stars = document.createElement("span"); stars.className = "stars"; stars.textContent = "★".repeat(h.stars || 0) + (h.rating ? ` · ${h.rating}` : "");
+    const acts = document.createElement("div"); acts.className = "acts";
+    const price = Object.assign(document.createElement("button"), { textContent: t.askPriceBtn });
+    price.onclick = () => { track("flipper_hotel_card_click", { hotel: h.name, action: "price" }); serverEvent("hotel_card_click", { hotel: h.name, action: "price" }); send(t.askPrice(h.name), "hotel_card", { hotel: h.name }); };
+    const more = Object.assign(document.createElement("a"), { href: hotelUrl(h), target: "_blank", rel: "noopener", textContent: t.details, className: "card-link" });
+    more.dataset.hotel = h.name;
+    acts.append(price, more);
+    body.append(name, meta, stars, acts);
+    card.append(img, body); wrap.append(card);
+  }
+  return wrap;
+}
+
+// --- room photos: match the room names the Pearl writes to the rooms on delphinhotel.com ---
+const ROOM_SYN = { standart: "std", standard: "std", kara: "land", land: "land", deniz: "sea", sea: "sea", yandan: "side", side: "side", tarafi: "side",
+  direkt: "direct", direk: "direct", direct: "direct", aile: "family", family: "family", engelli: "acc", handicapped: "acc", disabled: "acc", accessible: "acc",
+  suit: "suite", suite: "suite", suiti: "suite", dubleks: "duplex", dublex: "duplex", duplex: "duplex", baglantili: "connection" };
+const ROOM_STOP = new Set(["oda", "odasi", "odalar", "room", "rooms", "zimmer", "view", "manzarali", "be", "the", "with", "ile", "ve", "and"]);
+const roomTokens = (s) => new Set(s.toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .split(/[^a-z0-9]+/).filter((w) => w && !ROOM_STOP.has(w)).map((w) => ROOM_SYN[w] || w));
+// Name variants per room: full Turkish / English names, the part before "(…)" and the part inside it.
+const ROOM_INDEX = Object.fromEntries(Object.entries(ROOMS).map(([slug, list]) => [slug, list.map(([id, tr, en, slugs, other]) => {
+  const names = [tr, en, ...other].filter(Boolean).flatMap((n) => [n, n.replace(/\(.*?\)/g, ""), (n.match(/\((.*?)\)/) || [])[1]]).filter(Boolean);
+  return { id, tr, en, slugs, variants: names.map(roomTokens).filter((v) => v.size) };
+})]));
+function matchRoom(hotel, text) {
+  const words = roomTokens(text); let best = null, score = 0;
+  for (const r of ROOM_INDEX[hotel.slug] || [])
+    for (const v of r.variants)
+      if (v.size > score && [...v].every((w) => words.has(w))) { best = r; score = v.size; }
+  if (best) return best;
+  // A shorter name ("Engelli Odası") is fine when it fits exactly one room of the hotel.
+  const key = [...words].filter((w) => w !== "std");
+  const fits = key.length ? (ROOM_INDEX[hotel.slug] || []).filter((r) => r.variants.some((v) => key.every((w) => v.has(w)))) : [];
+  return fits.length === 1 ? fits[0] : null;
+}
+// The hotel the conversation is about: named in this text, else the latest message that names exactly one hotel.
+function contextHotel(text) {
+  const inText = HOTELS.filter((h) => h.match.test(text));
+  if (inText.length === 1) return inText[0];
+  if (inText.length > 1) return null;
+  for (const m of [...(current?.messages || [])].reverse()) {
+    const hs = HOTELS.filter((h) => h.match.test(m.text || ""));
+    if (hs.length === 1) return hs[0];
+  }
+  return null;
+}
+// Booking-engine photos (an image id) are resized by its image service; others are delphinhotel.com paths.
+const roomImg = (r) => r.id.startsWith("/") ? `https://www.delphinhotel.com${r.id}`
+  : `https://images.flowotech.com/fit-in/600x450/filters:no_upscale()/filters:format(webp)/files/${r.id}`;
+const roomName = (r) => (lang === "tr" ? r.tr || r.en : r.en || r.tr);
+function roomUrl(h, r) {
+  // delphinhotel.com has tr, en, de and ru pages, each with its own slug; no page -> the hotel page.
+  const l = ["tr", "en", "de", "ru"].find((x) => x === lang && r.slugs[x]) || (r.slugs.en ? "en" : r.slugs.tr ? "tr" : null);
+  return l ? `https://www.delphinhotel.com/${l}/${h.slug}/${r.slugs[l]}` : hotelUrl(h);
+}
+// Rooms named in the list lines of an answer -> [{room, label}] in order, each room once.
+function roomsIn(text) {
+  const h = contextHotel(text); if (!h) return { hotel: null, rooms: [] };
+  const seen = new Set(), rooms = [];
+  for (const line of text.split("\n")) {
+    const m = line.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/) || line.match(/^\s*\*\*(.+?)\*\*/);
+    if (!m) continue;
+    const label = plain(m[1]), r = matchRoom(h, label.split(/[:–—]| - /)[0]);
+    if (r && !seen.has(r.id)) { seen.add(r.id); rooms.push({ room: r, label }); }
+  }
+  return { hotel: h, rooms };
+}
+function roomCards(hotel, rooms) {
+  const wrap = document.createElement("div"); wrap.className = "cards";
+  for (const { room: r, label } of rooms) {
+    const card = document.createElement("div"); card.className = "card room";
+    const img = Object.assign(document.createElement("img"), { src: roomImg(r), alt: roomName(r), loading: "lazy" });
+    img.onerror = () => img.remove();
+    const body = document.createElement("div"); body.className = "body";
+    const name = document.createElement("b"); name.textContent = label.length <= 60 ? label : roomName(r);
+    const meta = document.createElement("span"); meta.className = "meta"; meta.textContent = "🏨 " + hotel.name;
+    const acts = document.createElement("div"); acts.className = "acts";
+    const pick = Object.assign(document.createElement("button"), { textContent: t.pickRoom });
+    pick.onclick = () => { track("flipper_room_card_click", { hotel: hotel.name, room: roomName(r), action: "pick" }); send(label.length <= 60 ? label : roomName(r), "option", { option_text: roomName(r) }); };
+    const more = Object.assign(document.createElement("a"), { href: roomUrl(hotel, r), target: "_blank", rel: "noopener", textContent: t.roomDetails, className: "room-link" });
+    more.onclick = () => track("flipper_room_card_click", { hotel: hotel.name, room: roomName(r), action: "details" });
+    acts.append(pick, more);
+    body.append(name, meta, acts);
+    card.append(img, body); wrap.append(card);
+  }
+  return wrap;
+}
+
+// --- 👍 / 👎 on answers: stored on the server (with the question) for improving the Pearl ---
+function feedbackBar(m) {
+  const bar = document.createElement("div"); bar.className = "fb";
+  const btn = (val, label, emoji) => {
+    const b = Object.assign(document.createElement("button"), { textContent: emoji, title: label });
+    b.setAttribute("aria-label", label); b.dataset.val = val;
+    b.classList.toggle("on", m.rating === val);
+    b.onclick = () => rate(m, val, bar);
+    return b;
+  };
+  bar.append(btn("up", t.fbUp, "👍"), btn("down", t.fbDown, "👎"));
+  return bar;
+}
+function rate(m, val, bar) {
+  if (m.rating === val) return;
+  m.rating = val; save();
+  bar.querySelectorAll(":scope > button").forEach((b) => b.classList.toggle("on", b.dataset.val === val));
+  bar.querySelector(".why")?.remove(); bar.querySelector(".thanks")?.remove();
+  postFeedback(m, val);
+  const bots = current.messages.filter((x) => x.role === "bot");
+  track("flipper_feedback", { rating: val, message_index: bots.indexOf(m) + 1 });
+  const thanks = () => Object.assign(document.createElement("span"), { className: "thanks", textContent: t.fbThanks });
+  if (val === "up") return bar.append(thanks());
+  const why = document.createElement("span"); why.className = "why"; why.append(t.fbWhy);
+  t.fbReasons.forEach(([code, label]) => {
+    const b = Object.assign(document.createElement("button"), { textContent: label });
+    b.onclick = () => { postFeedback(m, val, code); track("flipper_feedback_reason", { reason: code }); why.replaceWith(thanks()); maybeHelp("feedback"); };
+    why.append(b);
+  });
+  bar.append(why);
+}
+function postFeedback(m, rating, reason) {
+  const i = current.messages.indexOf(m);
+  const question = current.messages.slice(0, i).reverse().find((x) => x.role === "user")?.text || "";
+  fetch("/api/feedback", {
+    method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+    body: JSON.stringify({ chatId: current.id, messageId: m.id || String(m.ts), rating, reason, lang, question, answer: m.text }),
+  }).catch(() => {});
+}
+
+// --- conversion funnel: each step fires once per conversation ---
+// 1 flipper_chat_start → 2 flipper_dates_selected → 3 flipper_price_shown → 4 flipper_booking_click
+const DATE_RE = /\b\d{1,2}\s*[./]\s*\d{1,2}(?:\s*[./]\s*\d{2,4})?\b|\b\d{1,2}\s+(?:oca|şub|mar|nis|may|haz|tem|ağu|agu|eyl|eki|kas|ara|jan|feb|apr|jun|jul|aug|sep|oct|nov|dec|mär|okt|dez|янв|фев|мар|апр|мая|июн|июл|авг|сен|окт|ноя|дек|sty|lut|kwi|cze|lip|sie|wrz|paź|lis|gru)/i;
+const PRICE_RE = /(?:€|₺|\$|£|₽)\s?\d|\d[\d.,]*\s?(?:€|₺|\$|£|₽|eur\b|euro|tl\b|try\b|usd\b|gbp\b|rub|руб|zł|pln\b)/i;
+const BOOKING_RE = /rezerv|book|buch|брон|ödeme|odeme|pay|zahl|оплат|płat|checkout|reservation/i;
+function funnel(step, event, params = {}) {
+  current.funnel = current.funnel || {};
+  if (current.funnel[step]) return;
+  current.funnel[step] = Date.now(); save();
+  track(event, { funnel_step: step, ...params });
+  serverEvent(event.replace(/^flipper_/, ""), step === 1 ? { lang, source: trafficSource } : params);
+}
+
+// The same funnel also goes to our own server for the /admin dashboard (no cookies; the server
+// turns the IP into country / city and does not store it). Set to true to send it only after
+// the visitor accepts analytics cookies.
+const SERVER_STATS_NEED_CONSENT = false;
+function serverEvent(event, params = {}) {
+  if (SERVER_STATS_NEED_CONSENT && !store.get("delphin.consent", null)?.analytics) return;
+  fetch("/api/event", {
+    method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+    body: JSON.stringify({ chatId: current.id, event, params }),
+  }).catch(() => {});
+}
+// Where the visitor came from, captured on the first page view of this tab:
+// utm_source (e.g. from a campaign link), else the referring site, else "direct".
+const trafficSource = (() => {
+  try {
+    const saved = sessionStorage.getItem("delphin.src");
+    if (saved) return saved;
+    const q = new URLSearchParams(location.search);
+    let ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch {}
+    const src = q.get("utm_source") ? [q.get("utm_source"), q.get("utm_medium"), q.get("utm_campaign")].filter(Boolean).join(" / ")
+      : ref && ref !== location.hostname ? ref : "direct";
+    sessionStorage.setItem("delphin.src", src);
+    return src;
+  } catch { return "direct"; }
+})();
+
+function toolButton(label, build) {
+  const b = document.createElement("button"); b.className = "tool"; b.textContent = label;
+  b.onclick = () => { const box = b.parentElement; box.querySelector(".picker")?.remove(); box.append(build()); scroll.scrollTop = scroll.scrollHeight; };
+  return b;
+}
+function field(label, el) { const l = document.createElement("label"); l.append(label, el); return l; }
+function datePicker() {
+  const p = document.createElement("div"); p.className = "picker";
+  const today = new Date().toISOString().slice(0, 10);
+  const a = Object.assign(document.createElement("input"), { type: "date", min: today });
+  const b = Object.assign(document.createElement("input"), { type: "date", min: today });
+  const ok = Object.assign(document.createElement("button"), { textContent: t.send, disabled: true });
+  const check = () => { if (a.value) b.min = a.value; ok.disabled = !(a.value && b.value && b.value > a.value); };
+  a.onchange = () => { if (b.value && b.value <= a.value) b.value = ""; check(); };
+  b.onchange = check;
+  const days = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / 86400e3);
+  ok.onclick = () => send(t.datesMsg(fmtDate(a.value), fmtDate(b.value)), "dates", {
+    stay_nights: days(a.value, b.value), days_until_checkin: days(today, a.value), checkin_month: a.value.slice(0, 7),
+  });
+  p.append(field(t.checkIn, a), field(t.checkOut, b), ok);
+  return p;
+}
+function guestPicker() {
+  const p = document.createElement("div"); p.className = "picker";
+  const sel = (from, to, val) => { const s = document.createElement("select"); for (let i = from; i <= to; i++) s.add(new Option(i, i, i === val, i === val)); return s; };
+  const a = sel(1, 10, 2), c = sel(0, 6, 0);
+  const ok = Object.assign(document.createElement("button"), { textContent: t.send });
+  ok.onclick = () => send(t.guestsMsg(+a.value, +c.value), "guests", { adults: +a.value, children: +c.value });
+  p.append(field(t.adults, a), field(t.children, c), ok);
+  return p;
+}
+
+// --- rendering ---
+function renderHistory() {
+  const h = $("history"); h.innerHTML = "";
+  const midnight = new Date().setHours(0, 0, 0, 0);
+  const groupOf = (ts) => ts >= midnight ? t.today : ts >= midnight - 86400e3 ? t.yesterday : ts >= midnight - 6 * 86400e3 ? t.week : t.older;
+  let lastGroup = null;
+  [...convs].sort((a, b) => b.updated - a.updated).forEach((c) => {
+    const g = groupOf(c.updated);
+    if (g !== lastGroup) { h.append(Object.assign(document.createElement("div"), { className: "group", textContent: g })); lastGroup = g; }
+    const row = document.createElement("div");
+    row.className = "conv" + (current && c.id === current.id ? " active" : "");
+    const title = document.createElement("button"); title.className = "title"; title.textContent = c.title || t.untitled;
+    title.onclick = () => open(c.id);
+    const del = document.createElement("button"); del.className = "del"; del.title = t.del; del.textContent = "✕";
+    del.onclick = (e) => { e.stopPropagation(); remove(c.id); };
+    row.append(title, del); h.append(row);
+  });
+}
+
+function addRow(role, text, m) {
+  const row = document.createElement("div"); row.className = "row " + role;
+  const msg = document.createElement("div"); msg.className = "msg";
+  const time = () => Object.assign(document.createElement("span"), { className: "time", textContent: fmtTime(m.ts) });
+  if (role === "bot") {
+    msg.innerHTML = renderBot(text);
+    const col = document.createElement("div"); col.className = "col";
+    col.append(msg);
+    if (m) { const bar = feedbackBar(m); bar.append(time()); col.append(bar); }
+    row.append(col);
+  } else {
+    msg.textContent = text; row.append(msg);
+    if (role === "user" && m?.ts) row.append(time());
+  }
+  thread.append(row);
+  scroll.scrollTop = scroll.scrollHeight;
+}
+// Today: "14:32"; earlier days: "5 Kas 14:32"
+function fmtTime(ts) {
+  const d = new Date(ts), today = new Date().toDateString() === d.toDateString();
+  return new Intl.DateTimeFormat(lang, today ? { hour: "2-digit", minute: "2-digit" } : { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(d);
+}
+
+function showThread(show) {
+  $("welcome").classList.toggle("hidden-el", show);
+  scroll.classList.toggle("hidden-el", !show);
+}
+
+let typingEl = null, typingTimer = null;
+let typingSlowTimers = [];
+function setTyping(on) {
+  clearTimeout(typingTimer);
+  if (on && !typingEl) {
+    typingEl = document.createElement("div"); typingEl.className = "row bot";
+    typingEl.innerHTML = `<div class="msg typing"><span></span><span></span><span></span><em>${escHtml(t.typingText)}</em></div>`;
+    thread.append(typingEl); scroll.scrollTop = scroll.scrollHeight;
+    // Long answers (availability, prices) can take a while: say so, and keep waiting up to 2 minutes.
+    const el = typingEl, em = el.querySelector("em");
+    typingSlowTimers = [6000, 16000].map((ms, i) => setTimeout(() => { if (typingEl === el && t.typingSlow) em.textContent = t.typingSlow[i]; }, ms));
+    typingTimer = setTimeout(() => setTyping(false), 120000);
+  } else if (!on && typingEl) { typingEl.remove(); typingEl = null; typingSlowTimers.forEach(clearTimeout); }
+}
+
+function push(role, text, extra = {}) {
+  if (role === "bot") stayResult(text);
+  const m = { role, text, ts: Date.now(), ...extra };
+  current.messages.push(m);
+  current.updated = Date.now();
+  if (role === "user" && (!current.title || current.title === t.untitled)) current.title = text.slice(0, 40);
+  if (!convs.includes(current)) convs.push(current);
+  save(); renderHistory();
+  thread.querySelector(".suggest")?.remove();
+  addRow(role, text, m);
+  refreshSuggestions();
+}
+// Notices that should not be stored in the conversation (rate limits, validation).
+function notice(text) { addRow("system", text); }
+
+// --- live connection to the server (long polling: works through any proxy/tunnel) ---
+function handle(ev) {
+  // After a server restart events can be replayed; skip the ones already shown.
+  const key = ev.data?.messageId || `${ev.type}@${ev.timestamp}`;
+  current.seen = current.seen || [];
+  if (ev.type !== "typing") {
+    if (current.seen.includes(key)) return;
+    current.seen.push(key);
+    if (current.seen.length > 300) current.seen.shift();
+  }
+  if (ev.type === "typing") setTyping(true);
+  else if (ev.type === "message") {
+    setTyping(false);
+    const text = ev.data?.text || "";
+    push("bot", text, ev.data?.messageId ? { id: ev.data.messageId } : {}); squeak();
+    const hasPrice = PRICE_RE.test(text);
+    track("flipper_reply_received", {
+      response_time_sec: current.sentAt ? Math.round((Date.now() - current.sentAt) / 100) / 10 : undefined,
+      has_options: options(text).length > 0, has_link: /https?:\/\//.test(text), has_price: hasPrice,
+    });
+    if (hasPrice) funnel(3, "flipper_price_shown");
+    current.sentAt = 0;
+    // The Pearl sends guests to the call centre (existing bookings, transfers): offer the buttons.
+    if (/905423784963|542\s?378\s?49\s?63/.test(text.replace(/[\s-]/g, ""))) maybeHelp("bot_redirect");
+  }
+  else if (ev.type === "handoff") { setTyping(false); push("system", t.handoff); track("flipper_handoff"); maybeHelp("handoff"); }
+  else if (ev.type === "ai_resumed") push("system", t.resumed);
+  else if (ev.type === "conversation_ended") { setTyping(false); push("system", t.ended); track("flipper_conversation_ended"); }
+}
+
+async function connect(chatId) {
+  if (!chatId) return;
+  const token = (es = {});   // a newer connect() replaces the token and ends this loop
+  const conv = current;
+  let since = conv.since ?? -1;
+  while (es === token) {
+    try {
+      const r = await fetch(`/api/poll?chatId=${encodeURIComponent(chatId)}&since=${since}`);
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json();
+      if (es !== token) return;
+      setStatus(true);
+      $("demoBadge").classList.toggle("show", d.demo);
+      for (const e of d.events) handle(e.event);
+      since = conv.since = d.seq;
+      save();
+    } catch {
+      setStatus(false);
+      await new Promise((r) => setTimeout(r, 2000));
+    }
+  }
+}
+function setStatus(on) { $("dot").classList.toggle("on", on); $("statusText").textContent = on ? t.online : t.offline; }
+
+const closeDrawer = () => document.body.classList.remove("drawer");
+function open(id) {
+  current = convs.find((c) => c.id === id);
+  thread.innerHTML = ""; typingEl = null;
+  current.messages.forEach((m) => addRow(m.role, m.text, m));
+  refreshSuggestions();
+  showThread(current.messages.length > 0);
+  connect(current.id); renderHistory(); closeDrawer(); renderStay();
+  if (!mobile.matches) input.focus();
+}
+
+function startNew() {
+  current = { id: null, title: "", updated: Date.now(), messages: [] };
+  thread.innerHTML = ""; typingEl = null; es = null;
+  showThread(false); renderHistory(); closeDrawer(); try { renderStay(); } catch {}
+  if (!mobile.matches) input.focus();
+}
+
+function remove(id) {
+  fetch("/api/end", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chatId: id }) }).catch(() => {});
+  convs = convs.filter((c) => c.id !== id); save();
+  track("flipper_chat_delete");
+  if (current?.id === id) startNew(); else renderHistory();
+}
+
+// kind: how the message was made (typed / option chip / date or guest picker), for analytics.
+async function send(text, kind = "typed", extra = {}, offerId) {
+  text = text.trim(); if (!text) return;
+  if (text.length > 2000) { track("flipper_error", { error_type: "too_long" }); return notice(t.tooLong.replace("{n}", 2000)); }
+  const userCount = current.messages.filter((m) => m.role === "user").length;
+  if (!current.id) try { await assignId(); } catch (err) { track("flipper_error", { error_type: "send_failed" }); return notice(t.error + err.message); }
+  showThread(true); push("user", text);
+  input.value = ""; autosize(); sendBtn.disabled = true;
+  if (!userCount) funnel(1, "flipper_chat_start", { message_type: kind });
+  track("flipper_message_sent", { message_type: kind, message_index: userCount + 1, message_length: text.length, ...extra });
+  if (kind === "typed" && HUMAN_RE.test(text)) maybeHelp("asked");
+  if (kind === "guests") serverEvent("guests_selected", extra);
+  if (kind === "dates") funnel(2, "flipper_dates_selected", { date_source: "picker", ...extra });
+  else if (kind === "typed" && DATE_RE.test(text)) funnel(2, "flipper_dates_selected", { date_source: "typed" });
+  current.sentAt = Date.now();
+  try {
+    const post = () => fetch("/api/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chatId: current.id, text, lang, kind, offerId, stay: current.offerBooking ? undefined : stay?.token, ticket: kind === "stay_signin" ? signinTicket : undefined }) });
+    let r = await post();
+    // A chat from before signed ids: continue it under a new id from this server.
+    if (r.status === 409) { await assignId(); r = await post(); }
+    if (r.status === 410 && kind === "winter_offer") return notice(winterOfferUnavailable());
+    if (r.status === 429) {
+      const { retryAfter = 60 } = await r.json().catch(() => ({}));
+      track("flipper_error", { error_type: retryAfter > 120 ? "daily_limit" : "rate_limited" });
+      if (retryAfter > 120) maybeHelp("limit");
+      return notice(retryAfter > 120 ? t.rateLimitedDay : t.rateLimited.replace("{s}", retryAfter));
+    }
+    if (r.status === 413) { track("flipper_error", { error_type: "too_long" }); return notice(t.tooLong.replace("{n}", 2000)); }
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.status);
+    setTyping(true);
+  } catch (err) { track("flipper_error", { error_type: "send_failed" }); push("system", t.error + err.message); maybeHelp("error"); }
+}
+
+// --- wiring ---
+const mobile = matchMedia("(max-width: 760px)");
+function autosize() { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 200) + "px"; sendBtn.disabled = !input.value.trim(); }
+input.addEventListener("input", autosize);
+// On phones Enter inserts a new line; the send button sends.
+const sendInput = () => { stopDictation(); const v = dictated; dictated = false; send(input.value, "typed", v ? { input_method: "voice" } : {}); };
+input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && !mobile.matches) { e.preventDefault(); sendInput(); } });
+$("form").addEventListener("submit", (e) => { e.preventDefault(); sendInput(); });
+$("newChat").onclick = $("newChatTop").onclick = startNew;
+$("toggleSide").onclick = () => mobile.matches ? document.body.classList.toggle("drawer") : $("sidebar").classList.toggle("hidden");
+$("scrim").onclick = closeDrawer;
+$("langSel").onchange = (e) => { lang = e.target.value; store.set("delphin.lang", lang); if (urlLang) history.replaceState(null, "", `?lang=${lang}`); applyLang(); track("flipper_language_change"); };
+$("privacyOpen").onclick = $("cookiePrivacy").onclick = () => { $("privacy").showModal(); track("flipper_privacy_open"); };
+
+// --- 2027 Early Booking announcement: the visitor's market rate, once per visit, in their language ---
+// Only the discount on sale today is shown; later steps appear once the current one has ended.
+let eb = null;   // { market, tiers } for the visitor's IP country, null when the campaign is over
+const ebPct = (p) => new Intl.NumberFormat(lang, { style: "percent" }).format(p / 100);
+const ebDate = (d) => new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Istanbul" }).format(ebDeadline(d));
+const ebDaysLeft = (d) => Math.max(0, Math.floor((ebDeadline(d) - Date.now()) / 864e5));
+// The hotel on the card: the one being discussed in this chat, else one of the six (fixed for this page view).
+const ebRandomHotel = HOTELS[Math.floor(Math.random() * HOTELS.length)];
+function ebHotel() {
+  const last = current?.messages.at(-1);
+  return (last && contextHotel(last.text)) || ebRandomHotel;
+}
+const ebPhoto = (h) => `<img class="eb-photo" src="${h.banner || h.img}" alt="${escHtml(h.name)}" onerror="this.style.visibility='hidden'">`;
+function ebBody() {
+  const tier = eb.tiers[0];
+  const stats = tier
+    ? `<div class="eb-stats"><div><small>${escHtml(t.ebLblDate)}</small><b>${escHtml(ebDate(tier[0]))}</b></div>
+        <div><small>${escHtml(t.ebLblLeft)}</small><b>${escHtml(t.ebDays(ebDaysLeft(tier[0])))}</b></div>
+        <div><small>${escHtml(t.ebLblOff)}</small><b>${ebPct(tier[1])}</b></div></div>
+       <p class="eb-note">${escHtml(t.ebSeason)}</p>`
+    : `<p class="eb-note">${escHtml(t.ebGeneric)} ${escHtml(t.ebGenericSub)}</p>`;
+  const h = ebHotel();
+  return `${ebPhoto(h)}<button class="eb-x" id="ebX" aria-label="${escHtml(t.close)}">✕</button>
+    <div class="eb-main"><div class="eb-head"><h2 class="eb-title">${escHtml(h.name)}</h2><span class="eb-tag">${escHtml(t.ebTag)}</span></div>
+    ${stats}<div class="eb-acts"><button class="eb-cta" id="ebCta">${escHtml(t.ebCta)}</button><button class="eb-later" id="ebLater">${escHtml(t.ebLater)}</button></div></div>`;
+}
+function showEb(source) {
+  if (!eb) return;
+  const dlg = $("ebDlg"), body = $("ebBody");
+  body.className = "eb";
+  body.innerHTML = ebBody();
+  $("ebLater").onclick = $("ebX").onclick = () => dlg.close();
+  $("ebCta").onclick = () => {
+    dlg.close();
+    track("flipper_promo_click", { promo: "eb2027", market: eb.market, discount: eb.tiers[0]?.[1] || 0 });
+    if (current.messages.length) startNew();
+    const h = ebHotel();
+    send(`${t.ebAsk} (${h.name})`, "promo", { promo: "eb2027", hotel: h.name });
+  };
+  dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
+  if (!dlg.open) dlg.showModal();
+  track("flipper_promo_view", { promo: "eb2027", market: eb.market, discount: eb.tiers[0]?.[1] || 0, source });
+}
+// Header button and the card on the welcome screen.
+function renderEbBits() {
+  const pill = $("ebPill"), mini = $("ebMini");
+  pill.classList.toggle("hidden-el", !eb); mini.classList.toggle("hidden-el", !eb);
+  if (!eb) return;
+  const tier = eb.tiers[0];
+  pill.innerHTML = tier ? `${ebPct(tier[1])}<span class="l"> · ${escHtml(t.ebTag)}</span>` : escHtml(t.ebTag);
+  pill.title = t.ebBadge;
+  mini.className = "eb-mini";
+  mini.innerHTML = ebPhoto(ebHotel()) + `<span class="txt"><small>${escHtml(t.ebTag)}</small>` + (tier
+    ? `<strong>${ebPct(tier[1])} ${escHtml(t.ebOff)}</strong><span>${escHtml(t.ebDays(ebDaysLeft(tier[0])))} · ${escHtml(ebDate(tier[0]))}</span>`
+    : `<strong>${escHtml(t.ebGeneric)}</strong>`) + `</span>`;
+}
+$("ebPill").onclick = () => showEb("pill");
+$("ebMini").onclick = () => showEb("welcome");
+// Shown once per visit, after the cookie banner has been answered.
+function maybeShowEb() {
+  if (!eb || winterOfferElement || !$("cookie").classList.contains("hidden-el") || document.body.classList.contains("in-stay")) return;
+  try { if (sessionStorage.getItem("delphin.eb")) return; sessionStorage.setItem("delphin.eb", "1"); } catch {}
+  setTimeout(() => showEb("auto"), 600);
+}
+fetch("/api/geo").then((r) => r.json()).then(({ country }) => {
+  eb = ebState(country);
+  renderEbBits(); maybeShowEb();
+}).catch(() => {});
+
+// --- voice dictation (Web Speech API: Chrome, Edge, Safari) ---
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, dictated = false;
+const SPEECH = { tr: "tr-TR", en: "en-GB", de: "de-DE", ru: "ru-RU", pl: "pl-PL", ro: "ro-RO", ar: "ar-SA" };
+const speechLang = () => (navigator.languages || []).find((l) => l.includes("-") && l.slice(0, 2).toLowerCase() === lang) || SPEECH[lang] || "en-GB";
+if (!SpeechRec) $("micBtn").remove();
+else $("micBtn").onclick = () => {
+  if (rec) return rec.stop();
+  rec = new SpeechRec();
+  rec.lang = speechLang(); rec.interimResults = true; rec.continuous = true;
+  const base = input.value.trim() ? input.value.replace(/\s*$/, " ") : "";
+  let heard = "";
+  rec.onresult = (e) => {
+    let interim = "";
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (e.results[i].isFinal) heard += e.results[i][0].transcript;
+      else interim += e.results[i][0].transcript;
+    }
+    input.value = base + heard + interim; dictated = true; autosize();
+  };
+  rec.onerror = (e) => { if (/not-allowed|service-not-allowed/.test(e.error)) notice(t.micDenied); };
+  rec.onend = () => { rec = null; $("micBtn").classList.remove("on"); $("micBtn").title = t.micStart; input.focus(); };
+  try { rec.start(); } catch { rec = null; return; }
+  $("micBtn").classList.add("on"); $("micBtn").title = t.micStop;
+  track("flipper_voice_start", { speech_lang: rec.lang });
+};
+const stopDictation = () => { if (rec) rec.stop(); };
+
+// The guest's language for the Pearl: an explicit choice in the menu, else the browser language
+// (also when the interface has no translation for it, e.g. Dutch: the Pearl still answers in Dutch).
+const guestLang = () => store.get("delphin.lang") || (navigator.languages?.[0] || navigator.language || lang).slice(0, 2).toLowerCase();
+function renderSpeaks() {
+  const g = guestLang(), el = $("speaks");
+  let name = "";
+  if (!I18N[g]) try { name = new Intl.DisplayNames([g], { type: "language" }).of(g); } catch {}
+  el.classList.toggle("hidden-el", !name || name === g);
+  if (name && name !== g) el.textContent = "🗣️ " + t.speaks(name.charAt(0).toLocaleUpperCase(g) + name.slice(1));
+}
+
+// --- Antalya weather: live data from /api/weather, monthly climate from climate.json ---
+let wx = null, climate = null, wxArea = "lara", wxMonth = new Date().getMonth();
+const WX_RE = /hava durumu|hava nasıl|sıcaklık|yağmur|deniz suyu|ne zaman gid|hangi ay|weather|temperature|rain|sea temp|when to (go|visit)|best time|wetter|temperatur|regen|wann reisen|beste reisezeit|погод|температур|дожд|когда ехать|pogod|deszcz|kiedy jechać|vreme|ploaie|când să|طقس|الطقس|حرارة|درجة|مطر|أفضل وقت/i;
+// Thin line icons (WMO weather codes).
+const WX_SVG = {
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  part: '<path d="M8 4v1M3.8 6.8l.7.7M2 11h1M12.2 6.8l-.7.7"/><path d="M5.5 11a3 3 0 0 1 5.6-1.5"/><path d="M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+  cloud: '<path d="M7 19h10a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.8A3.6 3.6 0 0 0 7 19z"/>',
+  fog: '<path d="M4 9h16M2 13h20M5 17h14"/>',
+  rain: '<path d="M7 15h10a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.8A3.6 3.6 0 0 0 7 15z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
+  snow: '<path d="M7 15h10a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.8A3.6 3.6 0 0 0 7 15z"/><path d="M8 19h.01M12 21h.01M16 19h.01"/>',
+  storm: '<path d="M7 15h10a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.8A3.6 3.6 0 0 0 7 15z"/><path d="M12 15l-2 4h3l-2 4"/>',
+};
+function wxIcon(code, day = 1) {
+  const k = code === 0 ? (day ? "sun" : "moon") : code <= 2 ? (day ? "part" : "moon") : code === 3 ? "cloud" : code <= 48 ? "fog"
+    : code <= 67 || (code >= 80 && code <= 82) ? "rain" : code <= 77 || code === 85 || code === 86 ? "snow" : "storm";
+  return `<svg class="wi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WX_SVG[k]}</svg>`;
+}
+const deg = (v) => (v == null ? "–" : `${Math.round(v)}°`);
+const monthName = (m, style = "long") => new Intl.DateTimeFormat(lang, { month: style, timeZone: "UTC" }).format(new Date(Date.UTC(2027, m, 15)));
+const dayName = (d) => new Intl.DateTimeFormat(lang, { weekday: "short", timeZone: "UTC" }).format(new Date(d + "T12:00:00Z"));
+// Beach months: warm days, warm sea, little rain.
+const wxBeachMonth = (c) => c.hi >= 26 && c.sea >= 23 && c.rainDays <= 5;
+function wxBody() {
+  const area = climate?.areas[wxArea], live = wx?.[wxArea];
+  const tabs = ["lara", "alanya"].map((k) => `<button class="${k === wxArea ? "on" : ""}" data-area="${k}">${escHtml((k === "lara" ? t.wxLara : t.wxAlanya).split(/[,،]/)[0])}</button>`).join("");
+  const now = live ? `<div class="wx-now">${wxIcon(live.now.code, live.now.day)}<b>${deg(live.now.t)}</b>
+      <dl><dt>${escHtml(t.wxSea)}</dt><dd>${deg(live.sea)}</dd></dl></div>
+    <div class="wx-days">${live.days.map((d) => `<div><small>${escHtml(dayName(d.d))}</small>${wxIcon(d.code)}<b>${deg(d.hi)}</b><small>${deg(d.lo)}</small></div>`).join("")}</div>` : "";
+  let year = "";
+  if (area) {
+    const max = Math.max(...area.months.map((c) => c.hi)), c = area.months[wxMonth];
+    year = `<div class="wx-chart">${area.months.map((m, i) => `<button class="m${wxBeachMonth(m) ? " beach" : ""}${i === wxMonth ? " on" : ""}" data-m="${i}" aria-label="${escHtml(monthName(i))}">
+        <span class="bar" style="height:${Math.round((m.hi / max) * 100)}%"></span><span class="n">${escHtml(monthName(i, "narrow"))}</span></button>`).join("")}</div>
+      <div class="wx-month"><span class="name">${escHtml(monthName(wxMonth))}</span>
+        <dl><div><dt>${escHtml(t.wxDay)}</dt><dd>${deg(c.hi)}</dd></div><div><dt>${escHtml(t.wxNight)}</dt><dd>${deg(c.lo)}</dd></div>
+        <div><dt>${escHtml(t.wxSea)}</dt><dd>${deg(c.sea)}</dd></div><div><dt>${escHtml(t.wxRain)}</dt><dd>${Math.round(c.rainDays)}</dd></div></dl>
+        <button class="wx-cta" id="wxCta">${escHtml(t.wxPrice(monthName(wxMonth)))} ${lang === "ar" ? "←" : "→"}</button></div>
+      <p class="wx-src"><i></i>${escHtml(t.wxBeach)} · ${escHtml(t.wxSource)} Open-Meteo</p>`;
+  }
+  return `<button class="wx-x" id="wxX" aria-label="${escHtml(t.close)}">✕</button>
+    <div class="wx-head"><h2>${escHtml(t.wxTitle)}</h2><div class="wx-tabs">${tabs}</div></div>${now}${year}`;
+}
+async function wxLoad() {
+  const [w, c] = await Promise.all([
+    wx || fetch("/api/weather").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    climate || fetch("/climate.json").then((r) => r.json()).catch(() => null),
+  ]);
+  wx = w; climate = c;
+}
+async function showWx(source) {
+  const dlg = $("wxDlg");
+  await wxLoad();
+  const draw = () => {
+    $("wxBody").innerHTML = wxBody();
+    $("wxX").onclick = () => dlg.close();
+    $("wxBody").querySelectorAll("[data-area]").forEach((b) => (b.onclick = () => { wxArea = b.dataset.area; draw(); }));
+    $("wxBody").querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => { wxMonth = +b.dataset.m; draw(); }));
+    const cta = $("wxCta");
+    if (cta) cta.onclick = () => {
+      dlg.close();
+      track("flipper_weather_month", { month: wxMonth + 1, area: wxArea });
+      send(t.wxAsk(monthName(wxMonth)), "weather", { month: wxMonth + 1 });
+    };
+  };
+  draw();
+  dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
+  if (!dlg.open) dlg.showModal();
+  track("flipper_weather_open", { source });
+}
+// Quiet line on the welcome screen: "Lara 18° · Deniz 24°"
+async function renderWxLine() {
+  await wxLoad();
+  const el = $("wxLine"), live = wx?.lara;
+  el.classList.toggle("hidden-el", !live);
+  if (live) el.innerHTML = `${wxIcon(live.now.code, live.now.day)}<span>${escHtml(t.wxLara.split(/[,،]/)[0])} ${deg(live.now.t)}</span><span class="sep"></span><span>${escHtml(t.wxSea)} ${deg(live.sea)}</span>`;
+}
+$("wxLine").onclick = () => showWx("welcome");
+
+// --- Staying guests: when a question is about a stay in progress (the guest's room, towels,
+// "we're at the hotel"…) or the Pearl ends its reply with [[verify]], the chat offers
+// "Staying guest sign-in": hotel + room number + birth date, checked by the server against the
+// hotel's front-office system. The chat then knows who they are and where they stay; the
+// token lasts a few days on this device.
+const STAY_HOTELS = { "be-grand": /be\s*grand/i, diva: /diva/i, palace: /palace/i, imperial: /imperial/i, platinum: /platinum/i };
+// The Pearl ends a reply with [[verify]] to offer the sign-in; the marker is hidden.
+// Pearl markers: [[verify]] offers the sign-in; [[stay-ok: First name]] / [[stay-fail]] answer a
+// sign-in the Pearl checked itself (when our server can't reach the hotel). All are hidden.
+const VERIFY_RE = /[ \t]*\[\[(?:verify|stay-(?:ok|fail))[^\]\n]*\]\][ \t]*\n?/gi;
+const STAY_RESULT_RE = /\[\[stay-(ok|fail)(?::\s*([^\]\n]{1,40}))?\]\]/i;
+let pendingStay = null, signinTicket = null;   // the ticket goes to /api/send only, never to analytics
+function stayResult(text) {
+  const m = pendingStay && STAY_RESULT_RE.exec(text);
+  if (!m) return;
+  if (m[1].toLowerCase() === "ok") {
+    // No token here: the Pearl knows the guest from this chat, so the sign-in holds for this chat.
+    stay = { chatId: pendingStay.chatId, hotel: pendingStay.hotel, room: pendingStay.room, name: (m[2] || "").trim(), exp: Date.now() + 7 * 864e5 };
+    store.set("delphin.stay", stay);
+    track("flipper_stay_verified", { hotel: pendingStay.hotel, source: "pearl" });
+  } else track("flipper_stay_fail", { reason: "pearl_no_match" });
+  pendingStay = null;
+  renderStay();
+}
+// Phrases only a guest who is at the hotel now would write.
+const STAY_RE = /odam(ız)?\b|odamda|odamız(da|daki)|odadayım|odamıza|konaklıyor(um|uz)|otelde(yim|yiz)|oteldeyiz|kalıyor(um|uz)|resepsiyon|havlu|temizlik|klima|minibar|oda servisi|geç çıkış|my room|our room|in the room|we are staying|i am staying|i'm staying|we're staying|at the hotel now|housekeeping|towel|room service|late check-?out|reception|mein zimmer|unser zimmer|im zimmer|wir wohnen|handtuch|handtücher|zimmerservice|rezeption|мой номер|в номере|нашем номере|живём|живем|полотенц|ресепшн|ресепшен|mój pokój|naszym pokoju|w pokoju|ręcznik|recepcj|camera mea|camera noastră|în cameră|prosoape|recepți|غرفتي|غرفتنا|مناشف|الاستقبال|أقيم في/i;
+let stay = store.get("delphin.stay", null);
+if (stay && !(stay.exp > Date.now())) { stay = null; store.set("delphin.stay", null); }
+const firstName = (n) => String(n || "").split(" ")[0];
+// Offer sign-in after this bot reply? (not when already signed in)
+// Signed in on this device (checked by our server; the token holds for a few days).
+const stayHere = () => !!stay && (!!stay.token || stay.chatId === current?.id);
+function wantsStay(botText) {
+  if (stayHere() || pendingStay) return false;
+  if (/\[\[verify\]\]/i.test(botText)) return true;
+  const prevUser = current?.messages.findLast((m) => m.role === "user");
+  return !!prevUser && STAY_RE.test(prevUser.text);
+}
+function renderStay() {
+  const on = stayHere();
+  document.body.classList.toggle("in-stay", on);
+  $("stayPill").classList.toggle("hidden-el", !on);
+  $("stayLoginLbl").textContent = t.stayLoginShort; $("stayLoginBtn").title = t.stayLogin;
+  $("stayWelcome").textContent = t.stayWelcome;
+  $("staySug").innerHTML = "";
+  if (!on) return;
+  $("stayPill").textContent = t.stayPill(stay.room);
+  $("stayPill").title = stay.hotel;
+  for (const q of t.staySug) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = q;
+    b.onclick = () => send(q, "stay_suggestion");
+    $("staySug").append(b);
+  }
+}
+$("stayLoginBtn").onclick = () => showStayForm("header");
+$("stayWelcome").onclick = () => showStayForm("welcome");
+$("stayPill").onclick = () => {
+  if (!confirm(t.stayEndQ)) return;
+  stay = null; store.set("delphin.stay", null); track("flipper_stay_end"); renderStay(); refreshSuggestions();
+};
+function showStayForm(source) {
+  const dlg = $("stayDlg");
+  // Preselect the hotel the conversation is about.
+  const ctx = contextHotel("");
+  let hotel = Object.keys(STAY_HOTELS).find((k) => ctx && STAY_HOTELS[k].test(ctx.name)) || "";
+  const hotelOf = (k) => HOTELS.find((x) => STAY_HOTELS[k]?.test(x.name));
+  const photo = (k) => { const h = hotelOf(k); return h ? h.banner || h.img : HOTELS[0].banner; };
+  $("stayBody").innerHTML = `
+    <img class="stay-photo" id="stayPhoto" src="${escHtml(photo(hotel))}" alt="" />
+    <div class="stay-in">
+      <h2>${escHtml(t.stayLogin)}</h2>
+      <p class="stay-sub">${escHtml(t.stayIntro)}</p>
+      <form id="stayForm" novalidate>
+        <div class="stay-row">
+          <label><span class="stay-lbl">${escHtml(t.stayHotelLbl)}</span>
+            <select id="stayHotel"><option value="">–</option>${Object.keys(STAY_HOTELS).map((k) => `<option value="${k}"${k === hotel ? " selected" : ""}>${escHtml(hotelOf(k)?.name || k)}</option>`).join("")}</select></label>
+          <label><span class="stay-lbl">${escHtml(t.stayRoomLbl)}</span>
+            <input id="stayRoomNo" inputmode="numeric" maxlength="8" autocomplete="off" /></label>
+        </div>
+        <span class="stay-lbl">${escHtml(t.stayLbl)}</span>
+        <div class="stay-date" dir="ltr">
+          <input id="stayD" inputmode="numeric" maxlength="10" placeholder="${escHtml(t.stayD)}" autocomplete="bday-day" aria-label="${escHtml(t.stayLbl)}" />
+          <input id="stayM" inputmode="numeric" maxlength="2" placeholder="${escHtml(t.stayM)}" autocomplete="bday-month" />
+          <input id="stayY" inputmode="numeric" maxlength="4" placeholder="${escHtml(t.stayY)}" autocomplete="bday-year" />
+        </div>
+        <p class="stay-hint">${escHtml(t.stayHint)}</p>
+        <p class="stay-err hidden-el" id="stayErr" role="alert"></p>
+        <button class="stay-go" type="submit" id="stayGo">${escHtml(t.stayGo)}</button>
+        <button class="stay-skip" type="button" id="staySkip">${escHtml(t.staySkip)}</button>
+        <p class="stay-priv">${escHtml(t.stayPrivacy)}</p>
+      </form>
+    </div>`;
+  const [d, m, y] = ["stayD", "stayM", "stayY"].map($);
+  $("stayHotel").onchange = (e) => { hotel = e.target.value; $("stayPhoto").src = photo(hotel); };
+  // Jump to the next box once one is full; a pasted "12021974" or "12.02.1974" is spread out.
+  const fill = (digits) => { d.value = digits.slice(0, 2); m.value = digits.slice(2, 4); y.value = digits.slice(4, 8); (digits.length >= 4 ? y : digits.length >= 2 ? m : d).focus(); };
+  d.oninput = () => { const v = d.value.replace(/\D/g, ""); if (v.length > 2) fill(v); else { d.value = v; if (v.length === 2) m.focus(); } };
+  m.oninput = () => { m.value = m.value.replace(/\D/g, "").slice(0, 2); if (m.value.length === 2) y.focus(); };
+  y.oninput = () => { y.value = y.value.replace(/\D/g, ""); };
+  const err = (msg) => { $("stayErr").textContent = msg; $("stayErr").classList.toggle("hidden-el", !msg); };
+  $("staySkip").onclick = () => { dlg.close(); track("flipper_stay_skip"); };
+  $("stayForm").onsubmit = async (e) => {
+    e.preventDefault(); err("");
+    const room = $("stayRoomNo").value.trim();
+    if (!hotel || !/^[0-9A-Za-z-]{1,8}$/.test(room)) return err(t.stayNeed);
+    const dd = +d.value, mm = +m.value, yy = +y.value;
+    const date = new Date(Date.UTC(yy, mm - 1, dd));
+    if (!(yy > 1900 && date.getUTCMonth() === mm - 1 && date.getUTCDate() === dd && date < new Date())) return err(t.stayBad);
+    // Our server asks the hotel's front-office system; only the matching guest's name comes back.
+    $("stayGo").disabled = true;
+    try {
+      const r = await fetch("/api/stay", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ hotel, room, birth: date.toISOString().slice(0, 10) }) });
+      if (!r.ok) {
+        track("flipper_stay_fail", { reason: r.status });
+        return err(r.status === 404 ? t.stayNo : r.status === 429 ? t.stayLimit : t.stayBusy);
+      }
+      const v = await r.json();
+      if (v.via === "pearl") {
+        // The hotel couldn't be reached from our server: the Pearl checks it and answers [[stay-ok]] / [[stay-fail]].
+        dlg.close();
+        pendingStay = { chatId: current.id, hotel: v.hotel, room: v.room }; signinTicket = v.ticket;
+        track("flipper_stay_submit", { hotel: v.hotel, source, via: "pearl" });
+        return send(t.staySignin(v.hotel, v.room, `${String(dd).padStart(2, "0")}.${String(mm).padStart(2, "0")}.${yy}`), "stay_signin");
+      }
+      stay = { token: v.token, hotel: v.hotel, room: v.room, name: v.name, exp: v.exp };
+      store.set("delphin.stay", stay);
+      track("flipper_stay_verified", { hotel: v.hotel, source });
+      dlg.close(); renderStay();
+      // Carry on in the same chat: this message takes the guest's details to the Pearl,
+      // which then answers the earlier question for this guest.
+      send(t.stayDone, "stay");
+    } catch { err(t.stayBusy); }
+    finally { $("stayGo").disabled = false; }
+  };
+  if (!dlg.open) dlg.showModal();
+  if (!mobile.matches) (hotel ? $("stayRoomNo") : $("stayHotel")).focus();
+  track("flipper_stay_open", { source });
+}
+
+// --- cookie consent (Consent Mode v2; the default "denied" state is set in <head>) ---
+function setConsent(analytics, marketing) {
+  const m = marketing ? "granted" : "denied";
+  gtag("consent", "update", { analytics_storage: analytics ? "granted" : "denied", ad_storage: m, ad_user_data: m, ad_personalization: m });
+  store.set("delphin.consent", { analytics, marketing, ts: Date.now(), v: 1 });
+  $("cookie").classList.add("hidden-el");
+  maybeShowEb();
+  track("cookie_consent_update", { consent_analytics: analytics, consent_marketing: marketing });
+}
+function showCookie(withOptions) {
+  const c = store.get("delphin.consent", null);
+  $("cookieAnalytics").checked = !!c?.analytics; $("cookieMarketing").checked = !!c?.marketing;
+  $("cookieOpts").classList.toggle("hidden-el", !withOptions);
+  $("cookieSave").classList.toggle("hidden-el", !withOptions);
+  $("cookieSettings").classList.toggle("hidden-el", withOptions);
+  $("cookie").classList.remove("hidden-el");
+}
+$("cookieAccept").onclick = () => setConsent(true, true);
+$("cookieReject").onclick = () => setConsent(false, false);
+$("cookieSettings").onclick = () => showCookie(true);
+$("cookieSave").onclick = () => setConsent($("cookieAnalytics").checked, $("cookieMarketing").checked);
+$("cookieOpen").onclick = () => showCookie(true);
+if (!store.get("delphin.consent", null)) showCookie(false);
+
+// "Choose this option" on a price card without a payment link yet.
+thread.addEventListener("click", (e) => {
+  const pick = e.target.closest(".o-pick");
+  if (!pick) return;
+  track("flipper_offer_pick", { room: pick.dataset.room, rate: pick.dataset.rate });
+  send(t.offerPick(pick.dataset.room, pick.dataset.rate), "offer_pick", { room: pick.dataset.room, rate: pick.dataset.rate });
+});
+$("helpBtn").onclick = () => { showHelp("header"); closeDrawer(); };
+
+// "Jump to latest" when the guest has scrolled up.
+scroll.addEventListener("scroll", () => {
+  $("toBottom").classList.toggle("show", scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight > 240);
+}, { passive: true });
+$("toBottom").onclick = () => scroll.scrollTo({ top: scroll.scrollHeight, behavior: "smooth" });
+
+// Character counter near the 2000 limit.
+input.addEventListener("input", () => {
+  const n = input.value.length, c = $("count");
+  c.classList.toggle("hidden-el", n < 1700);
+  c.textContent = `${n} / 2000`;
+});
+
+// Links in Flipper's answers (booking / payment buttons and inline links).
+thread.addEventListener("click", (e) => {
+  const a = e.target.closest("a[href]");
+  if (!a) return;
+  let domain = ""; try { domain = new URL(a.href).hostname; } catch {}
+  if (a.classList.contains("room-link")) return;
+  if (a.classList.contains("card-link")) {
+    serverEvent("hotel_card_click", { hotel: a.dataset.hotel, action: "details" });
+    return track("flipper_hotel_card_click", { hotel: a.dataset.hotel, action: "details" });
+  }
+  track("flipper_link_click", { link_type: a.classList.contains("cta") ? "button" : "inline", link_domain: domain, link_text: a.textContent.slice(0, 60) });
+  if (BOOKING_RE.test(a.textContent + " " + a.href)) funnel(4, "flipper_booking_click", { link_domain: domain });
+});
+$("privacyClose").onclick = () => $("privacy").close();
+$("privacy").onclick = (e) => { if (e.target === $("privacy")) $("privacy").close(); };
+
+// --- sea: bubbles drifting up from the waves (fewer on phones) ---
+for (let i = 0; i < (mobile.matches ? 12 : 24); i++) {
+  const b = document.createElement("span"); b.className = "bubble";
+  const size = 4 + Math.random() * 16, dur = 9 + Math.random() * 14;
+  b.style.cssText = `width:${size}px;height:${size}px;left:${Math.random() * 100}%;--dx:${(Math.random() * 60 - 30).toFixed(0)}px;` +
+    `animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random() * dur).toFixed(1)}s`;
+  $("bubbles").append(b);
+}
+
+// --- dolphin sound: synthesized chirps + a whistle (no audio file). Browsers only allow it
+// after the visitor has interacted with the page, which sending a message already is. ---
+let soundOn = store.get("delphin.sound", true), audio = null;
+function squeak() {
+  if (!soundOn) return;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === "suspended") audio.resume();
+    const now = audio.currentTime, out = audio.createGain();
+    out.gain.value = 0.12; out.connect(audio.destination);
+    // Pure sine sweeps sound like a bird. The familiar dolphin "laugh" is a buzzy pulse train:
+    // a sawtooth chopped ~50 times a second, pushed through a nasal band-pass.
+    const chatter = (t0, len, freqs, pulse) => {
+      const o = audio.createOscillator(), chop = audio.createGain(), env = audio.createGain();
+      const lfo = audio.createOscillator(), depth = audio.createGain(), bp = audio.createBiquadFilter();
+      o.type = "sawtooth";
+      freqs.forEach(([f, at], i) => (i ? o.frequency.exponentialRampToValueAtTime(f, t0 + at * len) : o.frequency.setValueAtTime(f, t0)));
+      lfo.type = "square"; lfo.frequency.setValueAtTime(pulse, t0); lfo.frequency.linearRampToValueAtTime(pulse * 1.4, t0 + len);
+      chop.gain.value = 0.5; depth.gain.value = 0.5; lfo.connect(depth).connect(chop.gain);
+      bp.type = "bandpass"; bp.frequency.value = 1700; bp.Q.value = 3;
+      env.gain.setValueAtTime(0.0001, t0);
+      env.gain.exponentialRampToValueAtTime(1, t0 + 0.02);
+      env.gain.setValueAtTime(1, t0 + len * 0.7);
+      env.gain.exponentialRampToValueAtTime(0.0001, t0 + len);
+      o.connect(chop).connect(bp).connect(env).connect(out);
+      o.start(t0); lfo.start(t0); o.stop(t0 + len + 0.02); lfo.stop(t0 + len + 0.02);
+    };
+    // "e-e-e-e-eh!": three chattering bursts, each a little higher, the last one falling away
+    chatter(now, 0.22, [[750, 0], [1050, 1]], 38);
+    chatter(now + 0.27, 0.2, [[900, 0], [1250, 1]], 44);
+    chatter(now + 0.52, 0.45, [[1100, 0], [1500, 0.3], [800, 1]], 50);
+  } catch {}
+}
+const soundBtn = $("soundBtn");
+soundBtn.setAttribute("aria-pressed", soundOn);
+soundBtn.onclick = () => { soundOn = !soundOn; store.set("delphin.sound", soundOn); soundBtn.setAttribute("aria-pressed", soundOn); squeak(); track("flipper_sound_toggle", { sound_on: soundOn }); };
+// Flipper's spin, looping (AI video, green screen keyed out). Transparent WebM where supported;
+// WebKit (Safari and every iOS browser) cannot render WebM alpha, so it gets the animated WebP.
+// With "reduce motion" on, the still poster stays until the mascot is clicked.
+const ua = navigator.userAgent;
+const isWebKit = /iPhone|iPad|iPod/.test(ua) || (/AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg|Android/.test(ua));
+let mascot = document.querySelector(".mascot");
+let spin;
+if (!isWebKit) {
+  const v = document.createElement("video");
+  Object.assign(v, { muted: true, loop: true, playsInline: true, preload: "auto", poster: "flipper-spin-poster.webp", src: "flipper-spin.webm", className: "mascot" });
+  v.setAttribute("aria-label", "Flipper");
+  mascot.replaceWith(v);
+  mascot = v;
+  spin = () => v.play().catch(() => {});
+} else {
+  spin = () => { if (!mascot.src.endsWith("flipper-spin.webp")) mascot.src = "flipper-spin.webp"; };
+}
+mascot.onclick = () => { const was = soundOn; soundOn = true; squeak(); soundOn = was; spin(); track("flipper_mascot_click"); };
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) spin();
+
+function winterOfferUnavailable() {
+  return lang === "tr" ? "Bu fırsat ülkeniz için artık geçerli değil. Güncel teklifleri Fırsatlar sayfasında görebilirsiniz."
+    : lang === "de" ? "Dieses Angebot ist für Ihr Land nicht mehr verfügbar. Aktuelle Angebote finden Sie auf der Seite Angebote."
+    : "This offer is no longer available for your country. See the Offers page for current offers.";
+}
+
+applyLang();
+{
+  convs = convs.filter((c) => c.id);   // chats that never got an id have no messages
+  const last = [...convs].sort((a, b) => b.updated - a.updated)[0];
+  if (winterOfferElement) {
+    const url = new URL(location.href);
+    url.searchParams.delete("offer");
+    window.history.replaceState(window.history.state, "", url);
+    startNew();
+    showThread(true);
+    if (selectedWinterOffer) {
+      const { id, hotel, start, end, season } = selectedWinterOffer;
+      const summer = season === "summer";
+      current.offerBooking = true;
+      const dates = `${fmtDate(start)} – ${fmtDate(end)}`;
+      const text = lang === "tr" ? `${hotel} ${summer ? "yaz" : "kış"} fırsatı (${dates}) için müsaitliği öğrenmek istiyorum.`
+        : lang === "de" ? `Ich möchte die Verfügbarkeit für das ${summer ? "Sommerangebot" : "Winterangebot"} im ${hotel} (${dates}) prüfen.`
+        : `I'd like to check availability for the ${summer ? "summer" : "winter"} offer at ${hotel} (${dates}).`;
+      const conv = current;
+      input.disabled = true;
+      (async () => {
+        try {
+          await assignId(conv);
+          if (current === conv) await send(text, "winter_offer", {}, id);
+        } catch (err) {
+          if (current === conv) notice(t.error + err.message);
+        } finally {
+          input.disabled = false;
+          if (current === conv && !mobile.matches) input.focus();
+        }
+      })();
+    } else {
+      notice(winterOfferUnavailable());
+    }
+  } else if (last) {
+    open(last.id);
+  } else {
+    startNew();
+  }
+}
+</script>
+</body>
+</html>

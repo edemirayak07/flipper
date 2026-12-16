@@ -1,0 +1,4 @@
+.env
+pearl-source.json
+pearl-web.json
+node_modules/

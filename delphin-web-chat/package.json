@@ -1,0 +1,18 @@
+{
+  "name": "delphin-web-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Desktop web chat for the Delphin Guest Assistant NLPearl Pearl (Generic text channel).",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node --env-file=.env server.mjs",
+    "demo": "node scripts/demo.mjs",
+    "clone-pearl": "node --env-file=.env scripts/clone-pearl.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.6.0"
+  }
+}
